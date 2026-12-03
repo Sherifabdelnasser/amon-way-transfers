@@ -1,0 +1,23 @@
+{
+  "name": "Amon Way Transfers | LUXOR TRANSPORT",
+  "short_name": "Amon Way",
+  "description": "نقل خاص ورحلات سياحية في الأقصر ومختلف المدن مع حجز فوري عبر واتساب",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#111827",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "1796312364607.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "1796312364607.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
