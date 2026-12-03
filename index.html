@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" id="htmlRoot">
+<html lang="ar" dir="rtl" id="htmlRoot">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="pageTitle">Amon Way Transfers | LUXOR TRANSPORT - Private Transfers & Tours</title>
+  <title id="pageTitle">Amon Way Transfers | LUXOR TRANSPORT - نقل خاص ورحلات سياحية</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="Amon Way Transfers (LUXOR TRANSPORT) - Private transfers and tours in Luxor and to Aswan, Hurghada, Cairo, Marsa Alam, and Sharm El Sheikh with clear per-vehicle USD pricing and instant WhatsApp booking." />
-  <meta name="keywords" content="Amon Way Transfers, Luxor Transport, Luxor private transfers, Luxor Airport transfer, Luxor to Aswan, Luxor to Hurghada, Luxor to Cairo, Egypt private driver" />
+  <meta name="description" content="Amon Way Transfers (LUXOR TRANSPORT) - نقل خاص ورحلات سياحية في الأقصر وإلى أسوان والغردقة والقاهرة ومرسى علم وشرم الشيخ بأسعار واضحة لكل سيارة وحجز فوري عبر واتساب." />
+  <meta name="keywords" content="Amon Way Transfers, Luxor Transport, نقل خاص الأقصر, رحلات الأقصر, توصيل مطار الأقصر, Luxor to Aswan, Luxor to Hurghada, Luxor to Cairo" />
   <style>
     :root {
       --bg: #f1f5f9;
@@ -513,4 +513,708 @@
       background-color: #16a34a;
       color: #ffffff;
       text-decoration: none;
-      padding: 11
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: bold;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
+      z-index: 999;
+    }
+
+    html[dir="rtl"] .wa-float {
+      left: 18px;
+    }
+
+    html[dir="ltr"] .wa-float {
+      right: 18px;
+    }
+
+    .wa-float:hover {
+      background-color: #15803d;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 24px 16px 36px;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 26px;
+      }
+      .hero-wrap {
+        grid-template-columns: 1fr;
+      }
+      .hero-img {
+        height: 230px;
+      }
+      section.box {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand-badge" id="brandBadge">LUXOR TRANSPORT • PRIVATE TRANSFERS & TOURS</div>
+      <button type="button" class="lang-switch-btn" id="langToggleBtn" onclick="toggleLanguage()">English (EN)</button>
+    </div>
+
+    <h1 id="heroTitle">Amon Way Transfers</h1>
+    <p id="heroSubtitle">نقل خاص مريح ورحلات سياحية في الأقصر وإلى أسوان والغردقة والقاهرة ومرسى علم وشرم الشيخ بأسعار واضحة لكل سيارة</p>
+
+    <div class="nav-actions">
+      <a href="#prices-section" class="top-btn" id="navPrices">قائمة الأسعار</a>
+      <a href="#booking-section" class="top-btn" id="navBook">احجز الآن</a>
+      <a href="#cities-section" class="top-btn secondary" id="navCities">الوجهات والصور</a>
+      <a href="#reviews-section" class="top-btn secondary" id="navReviews">آراء العملاء</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- مزايا سريعة -->
+    <div class="highlights-bar">
+      <div class="highlight-card">
+        <strong id="hl1Title">سعر واضح لكل سيارة</strong>
+        <span id="hl1Desc">بدون مفاجآت أو حساب إضافي للراكب</span>
+      </div>
+      <div class="highlight-card">
+        <strong id="hl2Title">التزام بالمواعيد والراحة</strong>
+        <span id="hl2Desc">استقبال من المطار أو الفندق وخط سير مريح</span>
+      </div>
+      <div class="highlight-card">
+        <strong id="hl3Title">رحلات محلية وبين المحافظات</strong>
+        <span id="hl3Desc">الأقصر، أسوان، الغردقة، القاهرة، مرسى علم وشرم الشيخ</span>
+      </div>
+      <div class="highlight-card">
+        <strong id="hl4Title">حجز مباشر عبر واتساب</strong>
+        <span id="hl4Desc">تأكيد سريع للرحلة على 01008663408</span>
+      </div>
+    </div>
+
+    <!-- السيارة الرئيسية -->
+    <section class="box">
+      <div class="hero-wrap">
+        <img src="1796312364607.jpg" alt="سيارة Amon Way Transfers" class="hero-img" id="mainCarImg" />
+        <div class="hero-copy">
+          <h3 id="aboutTitle">خدمة نقل خاصة وموثوقة من قلب الأقصر</h3>
+          <p id="aboutDesc">
+            نرافقك في تنقلاتك اليومية، استقبالات المطار، الجولات الأثرية، والرحلات الطويلة بين المدن بسيارات نظيفة ومريحة وخدمة شخصية.
+          </p>
+          <ul class="feature-list">
+            <li id="feat1">توصيل مباشر من وإلى مطار الأقصر والفنادق</li>
+            <li id="feat2">جولات البر الشرقي والغربي ودندرة وأبيدوس وإدفو</li>
+            <li id="feat3">نقل خاص إلى أسوان والغردقة والقاهرة ومرسى علم وشرم الشيخ</li>
+          </ul>
+          <a href="#booking-section" class="btn" id="aboutCtaBtn">ابدأ حجز رحلتك الآن</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- قائمة الأسعار -->
+    <section class="box" id="prices-section">
+      <div class="section-header">
+        <h2 id="pricesTitle">Transportation & Private Tours – Price List</h2>
+        <p class="section-desc" id="pricesDesc">اختر الرحلة المناسبة لك واضغط «احجز الآن» ليتم تعبئة وجهتك تلقائياً في نموذج الحجز.</p>
+      </div>
+      <div class="sub-note" id="pricesNote">
+        جميع الأسعار بالدولار الأمريكي (USD) وهي لكل سيارة بالكامل وليس لكل راكب — All prices are per vehicle, not per passenger.
+      </div>
+
+      <div class="grid-3" id="pricesGrid"></div>
+    </section>
+
+    <!-- صور المدن والوجهات -->
+    <section class="box" id="cities-section">
+      <div class="section-header">
+        <h2 id="citiesTitle">صور المدن والوجهات</h2>
+        <p class="section-desc" id="citiesDesc">استعرض الوجهات الرئيسية المتاحة للحجز والنقل الخاص.</p>
+      </div>
+      <div class="grid-3" id="citiesGrid"></div>
+    </section>
+
+    <!-- آراء وتقييمات العملاء -->
+    <section class="box" id="reviews-section">
+      <div class="section-header">
+        <h2 id="reviewsTitle">آراء وتقييمات العملاء</h2>
+        <p class="section-desc" id="reviewsDesc">انطباعات المسافرين حول سهولة الحجز والالتزام بالمواعيد وراحة التنقل.</p>
+      </div>
+
+      <div class="rating-summary">
+        <div class="rating-score">
+          <span class="score-num">4.9 / 5</span>
+          <div>
+            <div class="stars">★★★★★</div>
+            <div class="section-desc" style="font-size: 12.5px;" id="ratingBasedOn">بناءً على تجارب العملاء</div>
+          </div>
+        </div>
+        <div class="sample-note" id="sampleNote">
+          نماذج تقييمات مقترحة — يمكنك تعديلها أو استبدالها بتقييمات عملائك الفعلية في أي وقت.
+        </div>
+      </div>
+
+      <div class="grid-3" id="reviewsGrid"></div>
+    </section>
+
+    <!-- نموذج الحجز -->
+    <section class="box" id="booking-section">
+      <div class="section-header">
+        <h2 id="bookingTitle">نموذج الحجز المباشر</h2>
+        <p class="section-desc" id="bookingDesc">املأ بيانات رحلتك وسيتم تجهيز رسالة الحجز وإرسالها مباشرة إلى واتساب.</p>
+      </div>
+      <form id="bookingForm" class="form-grid">
+        <div class="form-group">
+          <label for="customerName" id="lblName">الاسم الكامل</label>
+          <input type="text" id="customerName" placeholder="اكتب اسمك" required />
+        </div>
+
+        <div class="form-group">
+          <label for="pickup" id="lblPickup">نقطة الانطلاق</label>
+          <input type="text" id="pickup" placeholder="مثال: مطار الأقصر أو الفندق" required />
+        </div>
+
+        <div class="form-group">
+          <label for="destination" id="lblDestination">الرحلة أو الوجهة المطلوبة</label>
+          <input type="text" id="destination" placeholder="اختر رحلة من القائمة أو اكتب وجهتك" required />
+        </div>
+
+        <div class="form-group">
+          <label for="tripDate" id="lblDate">تاريخ ووقت الرحلة</label>
+          <input type="text" id="tripDate" placeholder="مثال: غداً الساعة 8 صباحاً" required />
+        </div>
+
+        <div class="form-group">
+          <label for="passengers" id="lblPassengers">عدد الركاب (السعر لكل سيارة)</label>
+          <select id="passengers">
+            <option value="1-2" id="opt1">1 - 2 ركاب</option>
+            <option value="3-4" id="opt2">3 - 4 ركاب</option>
+            <option value="5-7" id="opt3">5 - 7 ركاب (عائلة)</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="notes" id="lblNotes">ملاحظات إضافية</label>
+          <textarea id="notes" rows="3" placeholder="أي تفاصيل إضافية مثل رقم الرحلة أو الحقائب"></textarea>
+        </div>
+
+        <div class="form-group full-width">
+          <button type="submit" class="btn" id="submitBtn">إرسال طلب الحجز عبر واتساب</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <a href="https://wa.me/201008663408" target="_blank" rel="noopener noreferrer" class="wa-float" id="waFloat">
+    واتساب: 01008663408
+  </a>
+
+  <footer id="footerText">
+    جميع الحقوق محفوظة &copy; Amon Way Transfers | LUXOR TRANSPORT — واتساب: 01008663408
+  </footer>
+
+  <script>
+    const whatsappNumber = "201008663408";
+    let currentLang = "ar";
+
+    const pricesData = [
+      {
+        tagAr: "توصيل مطار",
+        tagEn: "Airport Transfer",
+        titleAr: "Luxor Airport to East Bank Hotels",
+        titleEn: "Luxor Airport to East Bank Hotels",
+        descAr: "توصيل من مطار الأقصر إلى فنادق البر الشرقي.",
+        descEn: "Private transfer from Luxor Airport to East Bank hotels.",
+        price: "$25",
+        bookingValue: "Luxor Airport to East Bank Hotels ($25)"
+      },
+      {
+        tagAr: "توصيل مطار",
+        tagEn: "Airport Transfer",
+        titleAr: "Luxor Airport to West Bank Hotels",
+        titleEn: "Luxor Airport to West Bank Hotels",
+        descAr: "توصيل من مطار الأقصر إلى فنادق البر الغربي.",
+        descEn: "Private transfer from Luxor Airport to West Bank hotels.",
+        price: "$30",
+        bookingValue: "Luxor Airport to West Bank Hotels ($30)"
+      },
+      {
+        tagAr: "تنقل داخل المدينة",
+        tagEn: "City Transfer",
+        titleAr: "Transfers داخل Luxor",
+        titleEn: "Private Transfers inside Luxor",
+        descAr: "تنقلات وتوصيلات خاصة داخل مدينة الأقصر.",
+        descEn: "Flexible private point-to-point transfers within Luxor.",
+        price: "$20",
+        bookingValue: "Transfers داخل Luxor ($20)"
+      },
+      {
+        tagAr: "جولة سياحية",
+        tagEn: "Private Tour",
+        titleAr: "East Bank & West Bank Tour",
+        titleEn: "East Bank & West Bank Tour",
+        descAr: "جولة سياحية شاملة لمعالم البر الشرقي والبر الغربي في الأقصر.",
+        descEn: "Full-day private tour covering Luxor East and West Bank highlights.",
+        price: "$50",
+        bookingValue: "East Bank & West Bank Tour ($50)"
+      },
+      {
+        tagAr: "رحلة ذهاب وعودة",
+        tagEn: "Round Trip Tour",
+        titleAr: "Dendera Temple Round Trip",
+        titleEn: "Dendera Temple Round Trip",
+        descAr: "رحلة ذهاب وعودة إلى معبد دندرة.",
+        descEn: "Private round-trip excursion from Luxor to Dendera Temple.",
+        price: "$50",
+        bookingValue: "Dendera Temple Round Trip ($50)"
+      },
+      {
+        tagAr: "جولة سياحية",
+        tagEn: "Private Tour",
+        titleAr: "Dendera & Abydos Tour",
+        titleEn: "Dendera & Abydos Tour",
+        descAr: "رحلة سياحية إلى معبدي دندرة وأبيدوس.",
+        descEn: "Private day trip visiting both Dendera and Abydos temples.",
+        price: "$100",
+        bookingValue: "Dendera & Abydos Tour ($100)"
+      },
+      {
+        tagAr: "رحلة ذهاب وعودة",
+        tagEn: "Round Trip Tour",
+        titleAr: "Edfu Round Trip",
+        titleEn: "Edfu Round Trip",
+        descAr: "رحلة ذهاب وعودة إلى إدفو.",
+        descEn: "Private round-trip transfer and excursion to Edfu.",
+        price: "$70",
+        bookingValue: "Edfu Round Trip ($70)"
+      },
+      {
+        tagAr: "رحلة بين المدن",
+        tagEn: "Intercity Trip",
+        titleAr: "Aswan Round Trip",
+        titleEn: "Aswan Round Trip",
+        descAr: "رحلة ذهاب وعودة من الأقصر إلى أسوان.",
+        descEn: "Private round-trip journey between Luxor and Aswan.",
+        price: "$120",
+        bookingValue: "Aswan Round Trip ($120)"
+      },
+      {
+        tagAr: "نقل بين المدن",
+        tagEn: "Intercity Transfer",
+        titleAr: "Hurghada Transfer",
+        titleEn: "Hurghada Transfer",
+        descAr: "توصيل خاص من أو إلى الغردقة.",
+        descEn: "Direct private transfer between Luxor and Hurghada resorts.",
+        price: "$110",
+        bookingValue: "Hurghada Transfer ($110)"
+      },
+      {
+        tagAr: "نقل بين المدن",
+        tagEn: "Intercity Transfer",
+        titleAr: "Cairo Transfer",
+        titleEn: "Cairo Transfer",
+        descAr: "توصيل خاص من أو إلى القاهرة.",
+        descEn: "Long-distance private transfer to or from Cairo.",
+        price: "$210",
+        bookingValue: "Cairo Transfer ($210)"
+      },
+      {
+        tagAr: "نقل بين المدن",
+        tagEn: "Intercity Transfer",
+        titleAr: "Marsa Alam Transfer",
+        titleEn: "Marsa Alam Transfer",
+        descAr: "توصيل خاص من أو إلى منتجعات وفنادق مرسى علم.",
+        descEn: "Direct private transfer to or from Marsa Alam hotels.",
+        price: "$160",
+        bookingValue: "Marsa Alam Transfer ($160)"
+      },
+      {
+        tagAr: "نقل بين المدن",
+        tagEn: "Intercity Transfer",
+        titleAr: "Sharm El Sheikh Transfer",
+        titleEn: "Sharm El Sheikh Transfer",
+        descAr: "رحلات نقل خاصة طويلة ومريحة إلى شرم الشيخ.",
+        descEn: "Private long-distance transfer to Sharm El Sheikh.",
+        price: "$300",
+        bookingValue: "Sharm El Sheikh Transfer ($300)"
+      }
+    ];
+
+    const citiesData = [
+      {
+        img: "luxor.jpg",
+        titleAr: "الأقصر (Luxor)",
+        titleEn: "Luxor",
+        descAr: "البر الشرقي والغربي، المعابد الفرعونية، دندرة، أبيدوس وإدفو.",
+        descEn: "East & West Bank temples, Dendera, Abydos, and Edfu.",
+        btnAr: "احجز رحلة للأقصر",
+        btnEn: "Book Luxor Trip",
+        bookingValue: "East Bank & West Bank Tour ($50)"
+      },
+      {
+        img: "aswan.jpg",
+        titleAr: "أسوان (Aswan)",
+        titleEn: "Aswan",
+        descAr: "رحلات ذهاب وعودة مريحة من الأقصر إلى أسوان ومعالمها.",
+        descEn: "Comfortable round-trip transfers between Luxor and Aswan.",
+        btnAr: "احجز رحلة لأسوان",
+        btnEn: "Book Aswan Trip",
+        bookingValue: "Aswan Round Trip ($120)"
+      },
+      {
+        img: "hurghada.jpg",
+        titleAr: "الغردقة (Hurghada)",
+        titleEn: "Hurghada",
+        descAr: "توصيل خاص ومباشر بين الأقصر والغردقة وفنادق البحر الأحمر.",
+        descEn: "Direct private transfers between Luxor and Red Sea resorts in Hurghada.",
+        btnAr: "احجز رحلة للغردقة",
+        btnEn: "Book Hurghada Transfer",
+        bookingValue: "Hurghada Transfer ($110)"
+      },
+      {
+        img: "cairo.jpg",
+        titleAr: "القاهرة (Cairo)",
+        titleEn: "Cairo",
+        descAr: "رحلات نقل خاصة ومريحة من أو إلى القاهرة بأمان تام.",
+        descEn: "Safe and comfortable private transfers to or from Cairo.",
+        btnAr: "احجز رحلة للقاهرة",
+        btnEn: "Book Cairo Transfer",
+        bookingValue: "Cairo Transfer ($210)"
+      },
+      {
+        img: "marsa-alam.jpg",
+        titleAr: "مرسى علم (Marsa Alam)",
+        titleEn: "Marsa Alam",
+        descAr: "توصيل خاص من أو إلى منتجعات وفنادق مرسى علم.",
+        descEn: "Private point-to-point transfers to or from Marsa Alam resorts.",
+        btnAr: "احجز رحلة لمرسى علم",
+        btnEn: "Book Marsa Alam Transfer",
+        bookingValue: "Marsa Alam Transfer ($160)"
+      },
+      {
+        img: "sharm.jpg",
+        titleAr: "شرم الشيخ (Sharm El Sheikh)",
+        titleEn: "Sharm El Sheikh",
+        descAr: "رحلات نقل خاصة طويلة ومريحة إلى شرم الشيخ.",
+        descEn: "Reliable private transfers to Sharm El Sheikh.",
+        btnAr: "احجز رحلة لشرم الشيخ",
+        btnEn: "Book Sharm El Sheikh Transfer",
+        bookingValue: "Sharm El Sheikh Transfer ($300)"
+      }
+    ];
+
+    const reviewsData = [
+      {
+        nameAr: "أحمد محمود",
+        nameEn: "Ahmed Mahmoud",
+        routeAr: "الأقصر ← الغردقة",
+        routeEn: "Luxor → Hurghada",
+        textAr: "الرحلة من الأقصر للغردقة كانت مريحة جداً والالتزام بالموعد ممتاز، والسعر كان واضحاً من البداية للسيارة بالكامل.",
+        textEn: "The transfer from Luxor to Hurghada was smooth, punctual, and clearly priced per vehicle from the start.",
+        footerAr: "تجربة نقل بين المدن",
+        footerEn: "Intercity Transfer"
+      },
+      {
+        nameAr: "سارة حسن",
+        nameEn: "Sarah Hassan",
+        routeAr: "جولة الأقصر",
+        routeEn: "Luxor Tour",
+        textAr: "أخذنا جولة البر الشرقي والغربي وكانت منظمة ومريحة جداً مع الأسرة، والحجز عبر واتساب تم بسرعة وسهولة.",
+        textEn: "Our East and West Bank family tour was well-paced and comfortable, with fast WhatsApp confirmation.",
+        footerAr: "تجربة جولة سياحية",
+        footerEn: "Private Tour"
+      },
+      {
+        nameAr: "كريم عادل",
+        nameEn: "Karim Adel",
+        routeAr: "مطار الأقصر ← الفندق",
+        routeEn: "Luxor Airport → Hotel",
+        textAr: "استقبال دقيق عند الوصول وتواصل واضح قبل الرحلة، تجربة موثوقة ومناسبة للعائلات والمسافرين.",
+        textEn: "Timely pickup on arrival and clear communication beforehand—dependable for families and solo travelers.",
+        footerAr: "تجربة توصيل مطار",
+        footerEn: "Airport Transfer"
+      }
+    ];
+
+    const uiText = {
+      ar: {
+        lang: "ar",
+        dir: "rtl",
+        toggleBtn: "English (EN)",
+        pageTitle: "Amon Way Transfers | LUXOR TRANSPORT - نقل خاص ورحلات سياحية",
+        brandBadge: "LUXOR TRANSPORT • PRIVATE TRANSFERS & TOURS",
+        heroTitle: "Amon Way Transfers",
+        heroSubtitle: "نقل خاص مريح ورحلات سياحية في الأقصر وإلى أسوان والغردقة والقاهرة ومرسى علم وشرم الشيخ بأسعار واضحة لكل سيارة",
+        navPrices: "قائمة الأسعار",
+        navBook: "احجز الآن",
+        navCities: "الوجهات والصور",
+        navReviews: "آراء العملاء",
+        hl1Title: "سعر واضح لكل سيارة",
+        hl1Desc: "بدون مفاجآت أو حساب إضافي للراكب",
+        hl2Title: "التزام بالمواعيد والراحة",
+        hl2Desc: "استقبال من المطار أو الفندق وخط سير مريح",
+        hl3Title: "رحلات محلية وبين المحافظات",
+        hl3Desc: "الأقصر، أسوان، الغردقة، القاهرة، مرسى علم وشرم الشيخ",
+        hl4Title: "حجز مباشر عبر واتساب",
+        hl4Desc: "تأكيد سريع للرحلة على 01008663408",
+        aboutTitle: "خدمة نقل خاصة وموثوقة من قلب الأقصر",
+        aboutDesc: "نرافقك في تنقلاتك اليومية، استقبالات المطار، الجولات الأثرية، والرحلات الطويلة بين المدن بسيارات نظيفة ومريحة وخدمة شخصية.",
+        feat1: "توصيل مباشر من وإلى مطار الأقصر والفنادق",
+        feat2: "جولات البر الشرقي والغربي ودندرة وأبيدوس وإدفو",
+        feat3: "نقل خاص إلى أسوان والغردقة والقاهرة ومرسى علم وشرم الشيخ",
+        aboutCtaBtn: "ابدأ حجز رحلتك الآن",
+        pricesTitle: "Transportation & Private Tours – Price List",
+        pricesDesc: "اختر الرحلة المناسبة لك واضغط «احجز الآن» ليتم تعبئة وجهتك تلقائياً في نموذج الحجز.",
+        pricesNote: "جميع الأسعار بالدولار الأمريكي (USD) وهي لكل سيارة بالكامل وليس لكل راكب — All prices are per vehicle, not per passenger.",
+        perCar: "لكل سيارة",
+        bookNow: "احجز الآن",
+        citiesTitle: "صور المدن والوجهات",
+        citiesDesc: "استعرض الوجهات الرئيسية المتاحة للحجز والنقل الخاص.",
+        reviewsTitle: "آراء وتقييمات العملاء",
+        reviewsDesc: "انطباعات المسافرين حول سهولة الحجز والالتزام بالمواعيد وراحة التنقل.",
+        ratingBasedOn: "بناءً على تجارب العملاء",
+        sampleNote: "نماذج تقييمات مقترحة — يمكنك تعديلها أو استبدالها بتقييمات عملائك الفعلية في أي وقت.",
+        bookingTitle: "نموذج الحجز المباشر",
+        bookingDesc: "املأ بيانات رحلتك وسيتم تجهيز رسالة الحجز وإرسالها مباشرة إلى واتساب.",
+        lblName: "الاسم الكامل",
+        phName: "اكتب اسمك",
+        lblPickup: "نقطة الانطلاق",
+        phPickup: "مثال: مطار الأقصر أو الفندق",
+        lblDestination: "الرحلة أو الوجهة المطلوبة",
+        phDestination: "اختر رحلة من القائمة أو اكتب وجهتك",
+        lblDate: "تاريخ ووقت الرحلة",
+        phDate: "مثال: غداً الساعة 8 صباحاً",
+        lblPassengers: "عدد الركاب (السعر لكل سيارة)",
+        opt1: "1 - 2 ركاب",
+        opt2: "3 - 4 ركاب",
+        opt3: "5 - 7 ركاب (عائلة)",
+        lblNotes: "ملاحظات إضافية",
+        phNotes: "أي تفاصيل إضافية مثل رقم الرحلة أو الحقائب",
+        submitBtn: "إرسال طلب الحجز عبر واتساب",
+        waFloat: "واتساب: 01008663408",
+        footerText: "جميع الحقوق محفوظة © Amon Way Transfers | LUXOR TRANSPORT — واتساب: 01008663408"
+      },
+      en: {
+        lang: "en",
+        dir: "ltr",
+        toggleBtn: "العربية (AR)",
+        pageTitle: "Amon Way Transfers | LUXOR TRANSPORT - Private Transfers & Tours",
+        brandBadge: "LUXOR TRANSPORT • PRIVATE TRANSFERS & TOURS",
+        heroTitle: "Amon Way Transfers",
+        heroSubtitle: "Reliable private transfers and tours in Luxor and to Aswan, Hurghada, Cairo, Marsa Alam, and Sharm El Sheikh with clear per-vehicle pricing",
+        navPrices: "Price List",
+        navBook: "Book Now",
+        navCities: "Destinations",
+        navReviews: "Reviews",
+        hl1Title: "Fixed Price Per Vehicle",
+        hl1Desc: "Transparent USD rates per vehicle, not per passenger",
+        hl2Title: "Punctual & Comfortable",
+        hl2Desc: "Direct airport or hotel pickup with smooth coordination",
+        hl3Title: "Local & Intercity Routes",
+        hl3Desc: "Luxor, Aswan, Hurghada, Cairo, Marsa Alam & Sharm El Sheikh",
+        hl4Title: "Direct WhatsApp Booking",
+        hl4Desc: "Quick trip confirmation via +20 100 866 3408",
+        aboutTitle: "Dependable Private Transfers Based in Luxor",
+        aboutDesc: "We support airport pickups, daily city transfers, private temple tours, and long-distance intercity trips with clean vehicles and attentive service.",
+        feat1: "Direct transfers to and from Luxor Airport and hotels",
+        feat2: "East & West Bank tours plus Dendera, Abydos, and Edfu",
+        feat3: "Private transfers to Aswan, Hurghada, Cairo, Marsa Alam & Sharm El Sheikh",
+        aboutCtaBtn: "Start Your Booking",
+        pricesTitle: "Transportation & Private Tours – Price List",
+        pricesDesc: "Select your route and click Book Now to pre-fill your destination in the booking form.",
+        pricesNote: "All prices are in USD and apply per vehicle, not per passenger — جميع الأسعار بالدولار الأمريكي وهي لكل سيارة بالكامل وليس لكل راكب.",
+        perCar: "Per Vehicle",
+        bookNow: "Book Now",
+        citiesTitle: "Destinations & Cities",
+        citiesDesc: "Explore key destinations available for private transfers and tours.",
+        reviewsTitle: "Customer Reviews",
+        reviewsDesc: "Traveler feedback on booking ease, punctuality, and comfort.",
+        ratingBasedOn: "Based on traveler experiences",
+        sampleNote: "Sample review cards — replace or edit with verified customer reviews anytime.",
+        bookingTitle: "Direct Booking Request",
+        bookingDesc: "Fill in your trip details to open a ready-to-send booking message on WhatsApp.",
+        lblName: "Full Name",
+        phName: "Enter your name",
+        lblPickup: "Pickup Location",
+        phPickup: "e.g. Luxor Airport or Hotel Name",
+        lblDestination: "Transfer or Tour / Destination",
+        phDestination: "Select from list or type your route",
+        lblDate: "Date & Pickup Time",
+        phDate: "e.g. Tomorrow at 8:00 AM",
+        lblPassengers: "Passengers (Price is per vehicle)",
+        opt1: "1 - 2 Passengers",
+        opt2: "3 - 4 Passengers",
+        opt3: "5 - 7 Passengers (Family)",
+        lblNotes: "Additional Notes",
+        phNotes: "Flight number, luggage details, or special requests",
+        submitBtn: "Send Booking Request via WhatsApp",
+        waFloat: "WhatsApp: +20 100 866 3408",
+        footerText: "© Amon Way Transfers | LUXOR TRANSPORT — WhatsApp: +20 100 866 3408"
+      }
+    };
+
+    function renderSections() {
+      const t = uiText[currentLang];
+
+      const pricesGrid = document.getElementById("pricesGrid");
+      pricesGrid.innerHTML = pricesData.map(item => `
+        <div class="card-item">
+          <div class="card-body">
+            <span class="card-tag">${currentLang === "ar" ? item.tagAr : item.tagEn}</span>
+            <h3>${currentLang === "ar" ? item.titleAr : item.titleEn}</h3>
+            <p>${currentLang === "ar" ? item.descAr : item.descEn}</p>
+            <div class="price-row">
+              <span class="price-tag">${item.price}</span>
+              <span class="per-car">${t.perCar}</span>
+            </div>
+          </div>
+          <div class="card-body" style="padding-top: 0;">
+            <button type="button" class="btn" onclick="quickBook('${item.bookingValue.replace(/'/g, "\\'")}')">${t.bookNow}</button>
+          </div>
+        </div>
+      `).join("");
+
+      const citiesGrid = document.getElementById("citiesGrid");
+      citiesGrid.innerHTML = citiesData.map(city => `
+        <div class="card-item">
+          <img src="${city.img}" onerror="this.src='1796312364607.jpg'" alt="${currentLang === "ar" ? city.titleAr : city.titleEn}" />
+          <div class="card-body">
+            <h3>${currentLang === "ar" ? city.titleAr : city.titleEn}</h3>
+            <p>${currentLang === "ar" ? city.descAr : city.descEn}</p>
+            <button type="button" class="btn" onclick="quickBook('${city.bookingValue.replace(/'/g, "\\'")}')">${currentLang === "ar" ? city.btnAr : city.btnEn}</button>
+          </div>
+        </div>
+      `).join("");
+
+      const reviewsGrid = document.getElementById("reviewsGrid");
+      reviewsGrid.innerHTML = reviewsData.map(rev => `
+        <article class="review-card">
+          <div>
+            <div class="review-top">
+              <span class="reviewer-name">${currentLang === "ar" ? rev.nameAr : rev.nameEn}</span>
+              <span class="review-route">${currentLang === "ar" ? rev.routeAr : rev.routeEn}</span>
+            </div>
+            <div class="stars" style="margin-bottom: 8px;">★★★★★</div>
+            <p class="review-text">"${currentLang === "ar" ? rev.textAr : rev.textEn}"</p>
+          </div>
+          <div class="review-footer">${currentLang === "ar" ? rev.footerAr : rev.footerEn}</div>
+        </article>
+      `).join("");
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = uiText[lang];
+      const root = document.getElementById("htmlRoot");
+      root.lang = t.lang;
+      root.dir = t.dir;
+
+      document.getElementById("pageTitle").textContent = t.pageTitle;
+      document.getElementById("langToggleBtn").textContent = t.toggleBtn;
+      document.getElementById("brandBadge").textContent = t.brandBadge;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
+
+      document.getElementById("navPrices").textContent = t.navPrices;
+      document.getElementById("navBook").textContent = t.navBook;
+      document.getElementById("navCities").textContent = t.navCities;
+      document.getElementById("navReviews").textContent = t.navReviews;
+
+      document.getElementById("hl1Title").textContent = t.hl1Title;
+      document.getElementById("hl1Desc").textContent = t.hl1Desc;
+      document.getElementById("hl2Title").textContent = t.hl2Title;
+      document.getElementById("hl2Desc").textContent = t.hl2Desc;
+      document.getElementById("hl3Title").textContent = t.hl3Title;
+      document.getElementById("hl3Desc").textContent = t.hl3Desc;
+      document.getElementById("hl4Title").textContent = t.hl4Title;
+      document.getElementById("hl4Desc").textContent = t.hl4Desc;
+
+      document.getElementById("aboutTitle").textContent = t.aboutTitle;
+      document.getElementById("aboutDesc").textContent = t.aboutDesc;
+      document.getElementById("feat1").textContent = t.feat1;
+      document.getElementById("feat2").textContent = t.feat2;
+      document.getElementById("feat3").textContent = t.feat3;
+      document.getElementById("aboutCtaBtn").textContent = t.aboutCtaBtn;
+
+      document.getElementById("pricesTitle").textContent = t.pricesTitle;
+      document.getElementById("pricesDesc").textContent = t.pricesDesc;
+      document.getElementById("pricesNote").textContent = t.pricesNote;
+
+      document.getElementById("citiesTitle").textContent = t.citiesTitle;
+      document.getElementById("citiesDesc").textContent = t.citiesDesc;
+
+      document.getElementById("reviewsTitle").textContent = t.reviewsTitle;
+      document.getElementById("reviewsDesc").textContent = t.reviewsDesc;
+      document.getElementById("ratingBasedOn").textContent = t.ratingBasedOn;
+      document.getElementById("sampleNote").textContent = t.sampleNote;
+
+      document.getElementById("bookingTitle").textContent = t.bookingTitle;
+      document.getElementById("bookingDesc").textContent = t.bookingDesc;
+      document.getElementById("lblName").textContent = t.lblName;
+      document.getElementById("customerName").placeholder = t.phName;
+      document.getElementById("lblPickup").textContent = t.lblPickup;
+      document.getElementById("pickup").placeholder = t.phPickup;
+      document.getElementById("lblDestination").textContent = t.lblDestination;
+      document.getElementById("destination").placeholder = t.phDestination;
+      document.getElementById("lblDate").textContent = t.lblDate;
+      document.getElementById("tripDate").placeholder = t.phDate;
+      document.getElementById("lblPassengers").textContent = t.lblPassengers;
+      document.getElementById("opt1").textContent = t.opt1;
+      document.getElementById("opt2").textContent = t.opt2;
+      document.getElementById("opt3").textContent = t.opt3;
+      document.getElementById("lblNotes").textContent = t.lblNotes;
+      document.getElementById("notes").placeholder = t.phNotes;
+      document.getElementById("submitBtn").textContent = t.submitBtn;
+
+      document.getElementById("waFloat").textContent = t.waFloat;
+      document.getElementById("footerText").textContent = t.footerText;
+
+      renderSections();
+    }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === "ar" ? "en" : "ar");
+    }
+
+    function quickBook(tripName) {
+      document.getElementById("destination").value = tripName;
+      document.getElementById("booking-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("customerName").value.trim();
+      const pickup = document.getElementById("pickup").value.trim();
+      const destination = document.getElementById("destination").value.trim();
+      const tripDate = document.getElementById("tripDate").value.trim();
+      const passengersText = document.getElementById("passengers").options[document.getElementById("passengers").selectedIndex].text;
+      const notes = document.getElementById("notes").value.trim();
+
+      const message =
+        currentLang === "ar"
+          ? `مرحباً Amon Way Transfers (LUXOR TRANSPORT)، أود تأكيد حجز:\n` +
+            `• الاسم: ${name}\n` +
+            `• من: ${pickup}\n` +
+            `• الرحلة / الوجهة: ${destination}\n` +
+            `• الموعد: ${tripDate}\n` +
+            `• عدد الركاب: ${passengersText} (السعر لكل سيارة)` +
+            (notes ? `\n• ملاحظات: ${notes}` : "")
+          : `Hello Amon Way Transfers (LUXOR TRANSPORT), I would like to book a transfer:\n` +
+            `• Name: ${name}\n` +
+            `• Pickup: ${pickup}\n` +
+            `• Route / Destination: ${destination}\n` +
+            `• Date & Time: ${tripDate}\n` +
+            `• Passengers: ${passengersText} (Per Vehicle)` +
+            (notes ? `\n• Notes: ${notes}` : "");
+
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    applyLanguage("ar");
+  </script>
+</body>
+</html>
