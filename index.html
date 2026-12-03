@@ -98,7 +98,7 @@
     }
     .card-item img {
       width: 100%;
-      height: 180px;
+      height: 185px;
       object-fit: cover;
       display: block;
     }
@@ -179,6 +179,7 @@
   <header>
     <h1>Amon Way Transfers</h1>
     <p>LUXOR TRANSPORT — النقل الخاص والرحلات السياحية بأسعار واضحة لكل سيارة</p>
+    <a href="#cities-section" class="top-btn">صور المدن</a>
     <a href="#prices-section" class="top-btn">قائمة الأسعار</a>
     <a href="#booking-section" class="top-btn">احجز رحلتك الآن</a>
   </header>
@@ -191,6 +192,66 @@
       <p>
         نوفر سيارات حديثة ومريحة مع سائقين محترفين للرحلات السياحية، التوصيل من وإلى المطار، والرحلات بين المحافظات.
       </p>
+    </section>
+
+    <!-- صور المدن والوجهات -->
+    <section class="box" id="cities-section">
+      <h2>صور المدن والوجهات</h2>
+      <div class="grid-3">
+        <div class="card-item">
+          <img src="luxor.jpg" onerror="this.src='1796312364607.jpg'" alt="الأقصر - Luxor" />
+          <div class="card-body">
+            <h3>الأقصر (Luxor)</h3>
+            <p>البر الشرقي والغربي، المعابد الفرعونية، دندرة، أبيدوس وإدفو.</p>
+            <button type="button" class="btn" onclick="quickBook('رحلة داخل الأقصر')">احجز رحلة للأقصر</button>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <img src="aswan.jpg" onerror="this.src='1796312364607.jpg'" alt="أسوان - Aswan" />
+          <div class="card-body">
+            <h3>أسوان (Aswan)</h3>
+            <p>رحلات ذهاب وعودة مريحة من الأقصر إلى أسوان ومعالمها.</p>
+            <button type="button" class="btn" onclick="quickBook('Aswan Round Trip ($120)')">احجز رحلة لأسوان</button>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <img src="hurghada.jpg" onerror="this.src='1796312364607.jpg'" alt="الغردقة - Hurghada" />
+          <div class="card-body">
+            <h3>الغردقة (Hurghada)</h3>
+            <p>توصيل خاص ومباشر بين الأقصر والغردقة وفنادق البحر الأحمر.</p>
+            <button type="button" class="btn" onclick="quickBook('Hurghada Transfer ($110)')">احجز رحلة للغردقة</button>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <img src="cairo.jpg" onerror="this.src='1796312364607.jpg'" alt="القاهرة - Cairo" />
+          <div class="card-body">
+            <h3>القاهرة (Cairo)</h3>
+            <p>رحلات نقل خاصة ومريحة من أو إلى القاهرة بأمان تام.</p>
+            <button type="button" class="btn" onclick="quickBook('Cairo Transfer ($210)')">احجز رحلة للقاهرة</button>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <img src="marsa-alam.jpg" onerror="this.src='1796312364607.jpg'" alt="مرسى علم - Marsa Alam" />
+          <div class="card-body">
+            <h3>مرسى علم (Marsa Alam)</h3>
+            <p>توصيل خاص من أو إلى منتجعات وفنادق مرسى علم.</p>
+            <button type="button" class="btn" onclick="quickBook('Marsa Alam Transfer ($160)')">احجز رحلة لمرسى علم</button>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <img src="sharm.jpg" onerror="this.src='1796312364607.jpg'" alt="شرم الشيخ - Sharm El Sheikh" />
+          <div class="card-body">
+            <h3>شرم الشيخ (Sharm El Sheikh)</h3>
+            <p>رحلات نقل خاصة طويلة ومريحة إلى شرم الشيخ.</p>
+            <button type="button" class="btn" onclick="quickBook('Sharm El Sheikh Transfer ($300)')">احجز رحلة لشرم الشيخ</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- قائمة الأسعار -->
@@ -330,36 +391,6 @@
           </div>
           <div class="card-body" style="padding-top: 0;">
             <button type="button" class="btn" onclick="quickBook('Sharm El Sheikh Transfer ($300)')">احجز الآن</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- صور الأماكن والوجهات -->
-    <section class="box" id="places-section">
-      <h2>أماكن ووجهات نخدمها</h2>
-      <div class="grid-3">
-        <div class="card-item">
-          <img src="1796312364607.jpg" alt="الأقصر والمعالم الأثرية" />
-          <div class="card-body">
-            <h3>الأقصر: البر الشرقي والغربي، دندرة، أبيدوس وإدفو</h3>
-            <p>جولات مريحة ومباشرة لزيارة المعابد والآثار والمزارات السياحية.</p>
-          </div>
-        </div>
-
-        <div class="card-item">
-          <img src="1796312364607.jpg" alt="أسوان والبحر الأحمر" />
-          <div class="card-body">
-            <h3>أسوان، الغردقة ومرسى علم</h3>
-            <p>رحلات وتوصيلات آمنة ومريحة إلى الوجهات السياحية والمدن الساحلية.</p>
-          </div>
-        </div>
-
-        <div class="card-item">
-          <img src="1796312364607.jpg" alt="القاهرة وشرم الشيخ والمطار" />
-          <div class="card-body">
-            <h3>مطار الأقصر، القاهرة وشرم الشيخ</h3>
-            <p>استقبال وتوصيل منظم حسب مواعيد الرحلات والوصول.</p>
           </div>
         </div>
       </div>
