@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amon Way Transfers | خدمات النقل والتوصيل</title>
+  <title>Amon Way Transfers | LUXOR TRANSPORT - الأسعار والحجوزات</title>
   <style>
     * {
       box-sizing: border-box;
@@ -17,60 +17,155 @@
       line-height: 1.7;
     }
     header {
-      background-color: #111827;
+      background: linear-gradient(135deg, #111827, #1f2937);
       color: #ffffff;
-      padding: 20px;
+      padding: 28px 16px;
       text-align: center;
     }
     header h1 {
-      font-size: 28px;
-      margin-bottom: 6px;
+      font-size: 30px;
+      margin-bottom: 8px;
     }
     header p {
-      color: #d1d5db;
+      color: #e5e7eb;
       font-size: 15px;
+      max-width: 720px;
+      margin: 0 auto 16px;
+    }
+    .top-btn {
+      display: inline-block;
+      background-color: #d97706;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      margin: 4px;
+    }
+    .top-btn:hover {
+      background-color: #b45309;
     }
     .container {
-      max-width: 900px;
-      margin: 30px auto;
+      max-width: 1050px;
+      margin: 28px auto;
       padding: 0 16px;
     }
-    .card {
+    section.box {
       background: #ffffff;
-      border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-      overflow: hidden;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
       padding: 24px;
-    }
-    .car-image {
-      width: 100%;
-      max-height: 450px;
-      object-fit: cover;
-      border-radius: 10px;
-      display: block;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
     h2 {
       font-size: 22px;
       margin-bottom: 12px;
       color: #111827;
+      border-right: 4px solid #d97706;
+      padding-right: 10px;
     }
-    p {
+    .sub-note {
+      background-color: #fef3c7;
+      color: #92400e;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+    .hero-img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
       margin-bottom: 16px;
-      font-size: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 16px;
+    }
+    .card-body h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+    .card-body p {
+      font-size: 14px;
+      color: #4b5563;
+      margin-bottom: 12px;
+    }
+    .price-tag {
+      display: inline-block;
+      background-color: #fef3c7;
+      color: #92400e;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      margin-bottom: 10px;
     }
     .btn {
       display: inline-block;
       background-color: #d97706;
       color: #ffffff;
       text-decoration: none;
-      padding: 12px 24px;
+      border: none;
+      padding: 10px 16px;
       border-radius: 8px;
       font-weight: bold;
-      margin-top: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: center;
+      width: 100%;
     }
     .btn:hover {
       background-color: #b45309;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+    input, select, textarea {
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+    .full-width {
+      grid-column: 1 / -1;
     }
     footer {
       text-align: center;
@@ -83,22 +178,272 @@
 <body>
   <header>
     <h1>Amon Way Transfers</h1>
-    <p>توصيل مريح وآمن ومواعيد دقيقة</p>
+    <p>LUXOR TRANSPORT — النقل الخاص والرحلات السياحية بأسعار واضحة لكل سيارة</p>
+    <a href="#prices-section" class="top-btn">قائمة الأسعار</a>
+    <a href="#booking-section" class="top-btn">احجز رحلتك الآن</a>
   </header>
 
   <main class="container">
-    <section class="card">
-      <img src="1796312364607.jpg" alt="سيارة Amon Way Transfers" class="car-image" />
-      <h2>خدمة نقل خاصة وموثوقة</h2>
+    <!-- السيارة الرئيسية -->
+    <section class="box">
+      <img src="1796312364607.jpg" alt="سيارة Amon Way Transfers" class="hero-img" />
+      <h2>خدمة نقل خاصة وموثوقة في الأقصر وإلى مختلف الوجهات</h2>
       <p>
-        نوفر رحلات توصيل مريحة وآمنة مع سائقين محترفين واهتمام كامل بالتفاصيل لخدمتك في أي وقت.
+        نوفر سيارات حديثة ومريحة مع سائقين محترفين للرحلات السياحية، التوصيل من وإلى المطار، والرحلات بين المحافظات.
       </p>
-      <a href="https://wa.me/201008663408?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Amon%20Way%20Transfers%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%B1%D8%AD%D9%84%D8%A9" target="_blank" rel="noopener noreferrer" class="btn">احجز رحلتك الآن</a>
+    </section>
+
+    <!-- قائمة الأسعار -->
+    <section class="box" id="prices-section">
+      <h2>Transportation & Private Tours – Price List</h2>
+      <div class="sub-note">
+        جميع الأسعار بالدولار الأمريكي (USD) وهي لكل سيارة بالكامل وليس لكل راكب — All prices are per vehicle, not per passenger.
+      </div>
+
+      <div class="grid-3">
+        <div class="card-item">
+          <div class="card-body">
+            <h3>Luxor Airport to East Bank Hotels</h3>
+            <p>توصيل من مطار الأقصر إلى فنادق البر الشرقي.</p>
+            <div class="price-tag">$25</div>
+          </div>
+          <div class="card-body" style="padding-top: 0;">
+            <button type="button" class="btn" onclick="quickBook('Luxor Airport to East Bank Hotels ($25)')">احجز الآن</button>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <div class="card-body">
+            <h3>Luxor Airport to West Bank Hotels</h3>
+            <p>توصيل من مطار الأقصر إلى فنادق البر الغربي.</p>
+            <div class="price-tag">$30</div>
+          </div>
+          <div class="card-body" style="padding-top: 0;">
+            <button type="button" class="btn" onclick="quickBook('Luxor Airport to West Bank Hotels ($30)')">احجز الآن</button>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <div class="card-body">
+            <h3>Transfers داخل Luxor</h3>
+            <p>تنقلات وتوصيلات خاصة داخل مدينة الأقصر.</p>
+            <div class="price-tag">$20</div>
+          </div>
+          <div class="card-body" style="padding-top: 0;">
+            <button type="button" class="btn" onclick="quickBook('Transfers داخل Luxor ($20)')">احجز الآن</button>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <div class="card-body">
+            <h3>East Bank & West Bank Tour</h3>
+            <p>جولة سياحية شاملة لمعالم البر الشرقي والبر الغربي في الأقصر.</p>
+            <div class="price-tag">$50</div>
+          </div>
+          <div class="card-body" style="padding-top: 0;">
+            <button type="button" class="btn" onclick="quickBook('East Bank & West Bank Tour ($50)')">احجز الآن</button>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <div class="card-body">
+            <h3>Dendera Temple Round Trip</h3>
+            <p>رحلة ذهاب وعودة إلى معبد دندرة.</p>
+            <div class="price-tag">$50</div>
+          </div>
+          <div class="card-body" style="padding-top: 0;">
+            <button type="button" class="btn" onclick="quickBook('Dendera Temple Round Trip ($50)')">احجز الآن</button>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <div class="card-body">
+            <h3>Dendera & Abydos Tour</h3>
+            <p>رحلة سياحية إلى معبدي دندرة وأبيدوس.</p>
+            <div class="price-tag">$100</div>
+          </div>
+          <div class="card-body" style="padding-top: 0;">
+            <button type="button" class="btn" onclick="quickBook('Dendera & Abydos Tour ($100)')">احجز الآن</button>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <div class="card-body">
+            <h3>Edfu Round Trip</h3>
+            <p>رحلة ذهاب وعودة إلى إدفو.</p>
+            <div class="price-tag">$70</div>
+          </div>
+          <div class="card-body" style="padding-top: 0;">
+            <button type="button" class="btn" onclick="quickBook('Edfu Round Trip ($70)')">احجز الآن</button>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <div class="card-body">
+            <h3>Aswan Round Trip</h3>
+            <p>رحلة ذهاب وعودة من الأقصر إلى أسوان.</p>
+            <div class="price-tag">$120</div>
+          </div>
+          <div class="card-body" style="padding-top: 0;">
+            <button type="button" class="btn" onclick="quickBook('Aswan Round Trip ($120)')">احجز الآن</button>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <div class="card-body">
+            <h3>Hurghada Transfer</h3>
+            <p>توصيل خاص من أو إلى الغردقة.</p>
+            <div class="price-tag">$110</div>
+          </div>
+          <div class="card-body" style="padding-top: 0;">
+            <button type="button" class="btn" onclick="quickBook('Hurghada Transfer ($110)')">احجز الآن</button>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <div class="card-body">
+            <h3>Cairo Transfer</h3>
+            <p>توصيل خاص من أو إلى القاهرة.</p>
+            <div class="price-tag">$210</div>
+          </div>
+          <div class="card-body" style="padding-top: 0;">
+            <button type="button" class="btn" onclick="quickBook('Cairo Transfer ($210)')">احجز الآن</button>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <div class="card-body">
+            <h3>Marsa Alam Transfer</h3>
+            <p>توصيل خاص من أو إلى مرسى علم.</p>
+            <div class="price-tag">$160</div>
+          </div>
+          <div class="card-body" style="padding-top: 0;">
+            <button type="button" class="btn" onclick="quickBook('Marsa Alam Transfer ($160)')">احجز الآن</button>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <div class="card-body">
+            <h3>Sharm El Sheikh Transfer</h3>
+            <p>توصيل خاص من أو إلى شرم الشيخ.</p>
+            <div class="price-tag">$300</div>
+          </div>
+          <div class="card-body" style="padding-top: 0;">
+            <button type="button" class="btn" onclick="quickBook('Sharm El Sheikh Transfer ($300)')">احجز الآن</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- صور الأماكن والوجهات -->
+    <section class="box" id="places-section">
+      <h2>أماكن ووجهات نخدمها</h2>
+      <div class="grid-3">
+        <div class="card-item">
+          <img src="1796312364607.jpg" alt="الأقصر والمعالم الأثرية" />
+          <div class="card-body">
+            <h3>الأقصر: البر الشرقي والغربي، دندرة، أبيدوس وإدفو</h3>
+            <p>جولات مريحة ومباشرة لزيارة المعابد والآثار والمزارات السياحية.</p>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <img src="1796312364607.jpg" alt="أسوان والبحر الأحمر" />
+          <div class="card-body">
+            <h3>أسوان، الغردقة ومرسى علم</h3>
+            <p>رحلات وتوصيلات آمنة ومريحة إلى الوجهات السياحية والمدن الساحلية.</p>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <img src="1796312364607.jpg" alt="القاهرة وشرم الشيخ والمطار" />
+          <div class="card-body">
+            <h3>مطار الأقصر، القاهرة وشرم الشيخ</h3>
+            <p>استقبال وتوصيل منظم حسب مواعيد الرحلات والوصول.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- نموذج الحجز -->
+    <section class="box" id="booking-section">
+      <h2>نموذج الحجز المباشر</h2>
+      <form id="bookingForm" class="form-grid">
+        <div class="form-group">
+          <label for="customerName">الاسم الكامل</label>
+          <input type="text" id="customerName" placeholder="اكتب اسمك" required />
+        </div>
+
+        <div class="form-group">
+          <label for="pickup">نقطة الانطلاق</label>
+          <input type="text" id="pickup" placeholder="مثال: مطار الأقصر أو الفندق" required />
+        </div>
+
+        <div class="form-group">
+          <label for="destination">الرحلة أو الوجهة المطلوبة</label>
+          <input type="text" id="destination" placeholder="اختر رحلة من القائمة أو اكتب وجهتك" required />
+        </div>
+
+        <div class="form-group">
+          <label for="tripDate">تاريخ ووقت الرحلة</label>
+          <input type="text" id="tripDate" placeholder="مثال: غداً الساعة 8 صباحاً" required />
+        </div>
+
+        <div class="form-group">
+          <label for="passengers">عدد الركاب (السعر لكل سيارة)</label>
+          <select id="passengers">
+            <option value="1 - 2 ركاب">1 - 2 ركاب</option>
+            <option value="3 - 4 ركاب">3 - 4 ركاب</option>
+            <option value="5 - 7 ركاب (عائلة)">5 - 7 ركاب (عائلة)</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="notes">ملاحظات إضافية</label>
+          <textarea id="notes" rows="3" placeholder="أي تفاصيل إضافية مثل رقم الرحلة أو الحقائب"></textarea>
+        </div>
+
+        <div class="form-group full-width">
+          <button type="submit" class="btn">إرسال طلب الحجز عبر واتساب</button>
+        </div>
+      </form>
     </section>
   </main>
 
   <footer>
-    جميع الحقوق محفوظة &copy; Amon Way Transfers
+    جميع الحقوق محفوظة &copy; Amon Way Transfers | LUXOR TRANSPORT — واتساب: 01008663408
   </footer>
+
+  <script>
+    const whatsappNumber = "201008663408";
+
+    function quickBook(tripName) {
+      document.getElementById("destination").value = tripName;
+      document.getElementById("booking-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("customerName").value.trim();
+      const pickup = document.getElementById("pickup").value.trim();
+      const destination = document.getElementById("destination").value.trim();
+      const tripDate = document.getElementById("tripDate").value.trim();
+      const passengers = document.getElementById("passengers").value;
+      const notes = document.getElementById("notes").value.trim();
+
+      const message =
+        `مرحباً Amon Way Transfers (LUXOR TRANSPORT)، أود تأكيد حجز:\n` +
+        `• الاسم: ${name}\n` +
+        `• من: ${pickup}\n` +
+        `• الرحلة / الوجهة: ${destination}\n` +
+        `• الموعد: ${tripDate}\n` +
+        `• عدد الركاب: ${passengers} (السعر لكل سيارة)` +
+        (notes ? `\n• ملاحظات: ${notes}` : "");
+
+      const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
 </body>
 </html>
