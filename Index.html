@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amon Way Transfers | Luxor Private Chauffeur & Tours</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo (Arabic), Plus Jakarta Sans & Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0F19',
+                        navyLux: '#111827',
+                        navyRoyal: '#152238',
+                        goldPrimary: '#D4AF37',
+                        goldLight: '#F3E5AB',
+                        goldDark: '#AA8220',
+                        sandLight: '#FAF8F5',
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .font-ar { font-family: 'Cairo', sans-serif; }
+        .font-en { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .pharaonic-border {
+            background-image: linear-gradient(90deg, transparent, #D4AF37, transparent);
+            height: 2px;
+        }
+        .hero-bg {
+            background: linear-gradient(to bottom, rgba(11, 15, 25, 0.85), rgba(15, 23, 42, 0.96)),
+                        radial-gradient(circle at top right, rgba(212, 175, 55, 0.2), transparent 55%);
+        }
+        .gold-glow {
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.4);
+        }
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23D4AF37' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: left 0.75rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+        }
+        [dir="ltr"] select {
+            background-position: right 0.75rem center;
+        }
+    </style>
+</head>
+<body class="bg-sandLight text-slate-800 font-ar antialiased selection:bg-goldPrimary selection:text-obsidian">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur-md border-b border-goldPrimary/25 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-goldPrimary to-goldDark flex items-center justify-center text-obsidian shadow-lg group-hover:scale-105 transition-transform">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3L2 9l10 6 10-6-10-6zm0 2.3L18.2 9 12 12.7 5.8 9 12 5.3zM2 14l10 6 10-6-2.1-1.3L12 17.4l-7.9-4.7L2 14z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-cinzel font-bold text-lg sm:text-xl tracking-wider text-goldPrimary block leading-none">AMON WAY</span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-slate-300 block mt-1" data-i18n="brandSub">LUXOR TRANSFERS</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-200">
+                    <a href="#fleet" class="hover:text-goldPrimary transition-colors" data-i18n="navFleet">السيارة والمميزات</a>
+                    <a href="#calculator" class="hover:text-goldPrimary transition-colors" data-i18n="navCalc">حاسبة الأسعار</a>
+                    <a href="#routes" class="hover:text-goldPrimary transition-colors" data-i18n="navRoutes">الوجهات السياحية</a>
+                    <a href="#reviews" class="hover:text-goldPrimary transition-colors" data-i18n="navReviews">آراء المسافرين</a>
+                    <a href="#faq" class="hover:text-goldPrimary transition-colors" data-i18n="navFaq">الأسئلة الشائعة</a>
+                </nav>
+
+                <!-- Language Switcher & Quick WhatsApp -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="flex items-center bg-navyLux border border-goldPrimary/30 rounded-xl p-1 text-xs font-bold">
+                        <button type="button" onclick="setLanguage('ar')" id="btn-ar" class="lang-btn px-2.5 py-1.5 rounded-lg transition-all bg-goldPrimary text-obsidian">عربي</button>
+                        <button type="button" onclick="setLanguage('en')" id="btn-en" class="lang-btn px-2.5 py-1.5 rounded-lg transition-all text-slate-300 hover:text-white">EN</button>
+                        <button type="button" onclick="setLanguage('es')" id="btn-es" class="lang-btn px-2.5 py-1.5 rounded-lg transition-all text-slate-300 hover:text-white">ES</button>
+                    </div>
+
+                    <a href="https://wa.me/201008663408" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all shadow-md">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span data-i18n="navBook">احجز الآن</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-bg text-white relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Text Content -->
+                <div class="lg:col-span-6 text-center lg:text-start">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldPrimary/15 border border-goldPrimary/40 text-goldPrimary text-xs sm:text-sm font-semibold mb-6">
+                        <i class="fa-solid fa-crown"></i>
+                        <span data-i18n="heroBadge">خدمة كبار الزوار في قلب الأقصر ومصر العليا</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                        <span data-i18n="heroTitle1">رحلتك في الأقصر تبدأ</span>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-goldPrimary via-goldLight to-goldPrimary block mt-1" data-i18n="heroTitle2">بفخامة وأمان تام</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8" data-i18n="heroDesc">
+                        استمتع بتنقلات خاصة ومريحة من مطار الأقصر، المعابد الفرعونية، وإلى أسوان والغردقة وأبو سمبل على متن سيارة SUV حديثة ومكيفة بالكامل (Chery Tiggo 8 موديل 2026 باللون الكحلي الملكي) مع سائق خاص محترف.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#calculator" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-goldPrimary to-goldDark hover:from-goldLight hover:to-goldPrimary text-obsidian font-extrabold px-7 py-4 rounded-2xl transition-all gold-glow text-base">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span data-i18n="heroCtaCalc">احسب تكلفة رحلتك فوراً</span>
+                        </a>
+                        <a href="https://wa.me/201008663408" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-7 py-4 rounded-2xl transition-all text-base">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
+                            <span data-i18n="heroCtaWa">تواصل مباشر عبر واتساب</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-goldPrimary font-jakarta">2026</div>
+                            <div class="text-xs text-slate-400 mt-1" data-i18n="statCar">موديل السنة SUV</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-goldPrimary font-jakarta">24/7</div>
+                            <div class="text-xs text-slate-400 mt-1" data-i18n="statTime">استقبال المطار</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-goldPrimary font-jakarta">100%</div>
+                            <div class="text-xs text-slate-400 mt-1" data-i18n="statSafe">خصوصية والتزام</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Vehicle Card (2026 Navy Blue Chery Tiggo 8) -->
+                <div class="lg:col-span-6">
+                    <div class="bg-navyRoyal/90 border border-goldPrimary/35 rounded-3xl p-4 sm:p-6 shadow-2xl relative">
+                        <!-- Top Badge -->
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="inline-flex items-center gap-2 bg-goldPrimary/20 border border-goldPrimary/50 text-goldPrimary text-xs font-extrabold px-3.5 py-1.5 rounded-full">
+                                <i class="fa-solid fa-star text-[10px]"></i>
+                                <span>2026 Navy Blue Edition</span>
+                            </span>
+                            <span class="bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold px-3 py-1 rounded-full" data-i18n="carAvailable">متاح للحجز</span>
+                        </div>
+
+                        <!-- Local Image 'tiggo8-luxor.jpg' with Automatic Fallback -->
+                        <div class="relative rounded-2xl overflow-hidden bg-obsidian aspect-[16/10] mb-5 border border-goldPrimary/20">
+                            <img 
+                                src="tiggo8-luxor.jpg" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/900x560/152238/D4AF37?text=Chery+Tiggo+8+2026+Navy+Blue';"
+                                alt="Chery Tiggo 8 2026 Navy Blue - Amon Way Transfers Luxor" 
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-3 start-4 end-4 flex items-end justify-between">
+                                <div>
+                                    <span class="text-xs text-goldLight font-semibold block" data-i18n="carSub">سيارة سياحية خاصة مكيفة</span>
+                                    <h2 class="text-lg sm:text-2xl font-extrabold text-white font-jakarta">Chery Tiggo 8 (2026)</h2>
+                                </div>
+                                <span class="text-xs bg-obsidian/80 border border-goldPrimary/40 text-goldPrimary px-2.5 py-1 rounded-lg font-bold">VIP SUV</span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Specs Pills -->
+                        <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <div class="flex items-center gap-2.5 bg-obsidian/70 p-3 rounded-xl border border-white/5">
+                                <i class="fa-solid fa-snowflake text-goldPrimary text-base"></i>
+                                <span data-i18n="specAc">تكييف مزدوج فائق التبريد</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 bg-obsidian/70 p-3 rounded-xl border border-white/5">
+                                <i class="fa-solid fa-users text-goldPrimary text-base"></i>
+                                <span data-i18n="specSeats">حتى 6 ركاب + حقائب</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 bg-obsidian/70 p-3 rounded-xl border border-white/5">
+                                <i class="fa-solid fa-suitcase-rolling text-goldPrimary text-base"></i>
+                                <span data-i18n="specLuggage">صندوق أمتعة واسع للحقائب</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 bg-obsidian/70 p-3 rounded-xl border border-white/5">
+                                <i class="fa-solid fa-user-tie text-goldPrimary text-base"></i>
+                                <span data-i18n="specDriver">سائق محترف من أهل الأقصر</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="pharaonic-border"></div>
+
+    <!-- ==================== INTERACTIVE TRIP CALCULATOR ==================== -->
+    <section id="calculator" class="py-16 sm:py-24 bg-sandLight">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-goldDark font-bold text-xs sm:text-sm uppercase tracking-widest" data-i18n="calcTag">تسعير شفاف وفوري بدون مفاجآت</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-obsidian mt-2 mb-3" data-i18n="calcTitle">حاسبة أسعار الرحلات الذكية</h2>
+                <p class="text-slate-600 text-sm sm:text-base" data-i18n="calcSubtitle">اختر مسار رحلتك، عدد الركاب، والعملة المفضلة لمعرفة التكلفة الإجمالية، مقدم الجدية (20%)، والمتبقي عند الاستلام.</p>
+            </div>
+
+            <!-- Calculator Card -->
+            <div class="bg-white rounded-3xl shadow-xl border border-goldPrimary/30 overflow-hidden">
+                <!-- Currency & Header Bar -->
+                <div class="bg-obsidian text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-goldPrimary/25">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-route text-goldPrimary text-lg"></i>
+                        <span class="font-bold text-sm sm:text-base" data-i18n="calcBoxHeader">تفاصيل رحلتك الخاصة</span>
+                    </div>
+                    
+                    <!-- Currency Toggle -->
+                    <div class="flex items-center gap-2 bg-navyLux p-1 rounded-xl border border-goldPrimary/30">
+                        <span class="text-xs text-slate-400 px-2" data-i18n="currencyLabel">العملة:</span>
+                        <button type="button" onclick="setCurrency('USD')" id="curr-USD" class="px-3 py-1 rounded-lg text-xs font-bold bg-goldPrimary text-obsidian transition-all">USD ($)</button>
+                        <button type="button" onclick="setCurrency('EGP')" id="curr-EGP" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all">EGP (ج.م)</button>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8 grid lg:grid-cols-12 gap-8">
+                    <!-- Form Inputs (7 Cols) -->
+                    <div class="lg:col-span-7 space-y-5">
+                        
+                        <!-- Route Selection -->
+                        <div>
+                            <label for="routeSelect" class="block text-sm font-bold text-slate-800 mb-2" data-i18n="labelRoute">اختر المسار أو الجولة السياحية</label>
+                            <select id="routeSelect" onchange="calculatePrice()" class="w-full bg-sandLight border border-slate-300 focus:border-goldPrimary focus:ring-2 focus:ring-goldPrimary/20 rounded-2xl px-4 py-3.5 text-sm sm:text-base font-semibold text-obsidian outline-none transition-all">
+                                <!-- Populated via JS -->
+                            </select>
+                        </div>
+
+                        <!-- Extra Stop Option (Shown dynamically for Luxor to Aswan route) -->
+                        <div id="aswanExtraBox" class="hidden bg-amber-50 border border-goldPrimary/50 rounded-2xl p-4">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" id="edfuKomOmboCheck" onchange="calculatePrice()" class="mt-1 w-5 h-5 accent-goldDark rounded">
+                                <div>
+                                    <span class="font-bold text-sm text-obsidian block" data-i18n="extraTemplesTitle">إضافة زيارة معبدي إدفو وكوم أمبو في الطريق (+$40)</span>
+                                    <span class="text-xs text-slate-600" data-i18n="extraTemplesDesc">توقف مريح مع السائق لزيارة المعبدين أثناء الانتقال بين الأقصر وأسوان.</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Passengers & Preferred Date -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="passengers" class="block text-sm font-bold text-slate-800 mb-2" data-i18n="labelPassengers">عدد الركاب (1 - 6)</label>
+                                <div class="flex items-center bg-sandLight border border-slate-300 rounded-2xl overflow-hidden">
+                                    <button type="button" onclick="updatePassengers(-1)" class="px-4 py-3 text-obsidian hover:bg-goldPrimary/20 font-bold text-lg transition-colors">-</button>
+                                    <input type="number" id="passengers" value="2" min="1" max="6" readonly class="w-full text-center bg-transparent font-bold text-obsidian text-base outline-none">
+                                    <button type="button" onclick="updatePassengers(1)" class="px-4 py-3 text-obsidian hover:bg-goldPrimary/20 font-bold text-lg transition-colors">+</button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="tripDate" class="block text-sm font-bold text-slate-800 mb-2" data-i18n="labelDate">التاريخ المفضل للرحلة</label>
+                                <input type="date" id="tripDate" class="w-full bg-sandLight border border-slate-300 focus:border-goldPrimary focus:ring-2 focus:ring-goldPrimary/20 rounded-2xl px-4 py-3 text-sm font-semibold text-obsidian outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Pickup Location / Hotel / Flight Number -->
+                        <div>
+                            <label for="pickupLocation" class="block text-sm font-bold text-slate-800 mb-2" data-i18n="labelPickup">مكان الاستلام / اسم الفندق / رقم الرحلة الجوية</label>
+                            <input type="text" id="pickupLocation" placeholder="مثال: مطار الأقصر الدولي (رحلة MS62) أو فندق شتيجنبرجر" class="w-full bg-sandLight border border-slate-300 focus:border-goldPrimary focus:ring-2 focus:ring-goldPrimary/20 rounded-2xl px-4 py-3 text-sm font-medium text-obsidian outline-none">
+                        </div>
+
+                        <!-- Extra Notes -->
+                        <div>
+                            <label for="tripNotes" class="block text-sm font-bold text-slate-800 mb-2" data-i18n="labelNotes">ملاحظات إضافية (الاسم، موعد الوصول، عدد الحقائب...)</label>
+                            <input type="text" id="tripNotes" placeholder="مثال: الوصول الساعة 4:00 عصراً • 3 حقائب كبيرة" class="w-full bg-sandLight border border-slate-300 focus:border-goldPrimary focus:ring-2 focus:ring-goldPrimary/20 rounded-2xl px-4 py-3 text-sm font-medium text-obsidian outline-none">
+                        </div>
+
+                    </div>
+
+                    <!-- Summary, 20% Deposit Breakdown & WhatsApp Action Card (5 Cols) -->
+                    <div class="lg:col-span-5 bg-obsidian text-white rounded-3xl p-6 flex flex-col justify-between border border-goldPrimary/35 relative overflow-hidden">
+                        <div>
+                            <div class="flex items-center justify-between pb-3.5 border-b border-white/10">
+                                <span class="text-xs uppercase tracking-wider text-goldPrimary font-bold" data-i18n="summaryTitle">ملخص التكلفة والحجز</span>
+                                <span class="text-xs bg-navyRoyal border border-goldPrimary/30 px-2.5 py-1 rounded-lg text-goldLight">Tiggo 8 (2026)</span>
+                            </div>
+
+                            <!-- Total Estimated Price -->
+                            <div class="mt-4 text-center py-4 bg-navyRoyal/90 rounded-2xl border border-goldPrimary/25">
+                                <span class="text-xs text-slate-300 block mb-1" data-i18n="totalEst">السعر الإجمالي التقديري (للسيارة بالكامل)</span>
+                                <div class="text-4xl sm:text-5xl font-extrabold text-goldPrimary font-jakarta tracking-tight" id="priceDisplay">$25</div>
+                                <span class="text-xs text-slate-400 mt-1.5 inline-block font-medium" id="secondaryPriceDisplay">≈ 1,250 EGP</span>
+                            </div>
+
+                            <!-- 20% Deposit & 80% Remaining Breakdown -->
+                            <div class="mt-3 grid grid-cols-2 gap-2.5">
+                                <div class="bg-emerald-950/50 border border-emerald-500/35 rounded-2xl p-3 text-center">
+                                    <span class="text-[11px] text-emerald-300 font-bold block" data-i18n="depositLabel">مقدم جدية الحجز (20%)</span>
+                                    <span class="text-lg sm:text-xl font-extrabold text-emerald-400 font-jakarta block mt-0.5" id="depositDisplay">$5</span>
+                                    <span class="text-[10px] text-slate-400 block" id="depositSubDisplay">≈ 250 EGP</span>
+                                </div>
+                                <div class="bg-navyLux border border-white/15 rounded-2xl p-3 text-center">
+                                    <span class="text-[11px] text-slate-300 font-bold block" data-i18n="remainingLabel">المتبقي عند الاستلام (80%)</span>
+                                    <span class="text-lg sm:text-xl font-extrabold text-white font-jakarta block mt-0.5" id="remainingDisplay">$20</span>
+                                    <span class="text-[10px] text-slate-400 block" id="remainingSubDisplay">≈ 1,000 EGP</span>
+                                </div>
+                            </div>
+
+                            <!-- Included Items List -->
+                            <div class="space-y-2 text-xs text-slate-300 my-5">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-goldPrimary"></i>
+                                    <span data-i18n="incPrivate">سيارة خاصة مكيفة بالكامل (غير مشتركة)</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-goldPrimary"></i>
+                                    <span data-i18n="incFuel">شامل الوقود، رسوم الطرق، والمواقف</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-goldPrimary"></i>
+                                    <span data-i18n="incDeposit">دفع 20% لتأكيد الجدية والباقي 80% عند الاستلام</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Book via WhatsApp Button -->
+                        <div>
+                            <button type="button" onclick="bookViaWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-extrabold py-4 px-5 rounded-2xl shadow-lg shadow-emerald-900/40 flex items-center justify-center gap-3 transition-all text-base">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                                <span data-i18n="btnBookWa">احجز هذه الرحلة عبر واتساب</span>
+                            </button>
+                            <p class="text-[11px] text-center text-slate-400 mt-2" data-i18n="waNote">يفتح محادثة واتساب مباشرة (+201008663408) بكامل التفاصيل</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FLEET & SERVICE FEATURES ==================== -->
+    <section id="fleet" class="py-16 sm:py-20 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-goldDark font-bold text-xs sm:text-sm uppercase tracking-widest" data-i18n="featTag">لماذا تختار Amon Way Transfers؟</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-obsidian mt-2" data-i18n="featTitle">معايير الفخامة والراحة في كل كيلومتر</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="p-6 rounded-3xl bg-sandLight border border-slate-200/80 hover:border-goldPrimary transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-obsidian text-goldPrimary flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-obsidian mb-2" data-i18n="f1Title">شيري تيجو 8 موديل 2026</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="f1Desc">سيارة SUV عائلية حديثة زيرو باللون الكحلي الملكي، واسعة ومجهزة بأعلى معايير الأمان والثبات.</p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-sandLight border border-slate-200/80 hover:border-goldPrimary transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-obsidian text-goldPrimary flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-temperature-arrow-down"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-obsidian mb-2" data-i18n="f2Title">تكييف مركزي قوي ومياه باردة</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="f2Desc">استمتع بأجواء منعشة طوال رحلتك في طقس الأقصر وأسوان مع فتحات تكييف خلفية ومياه معدنية مجانية.</p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-sandLight border border-slate-200/80 hover:border-goldPrimary transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-obsidian text-goldPrimary flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-obsidian mb-2" data-i18n="f3Title">سائق محترف وأمين من أهل الأقصر</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="f3Desc">خبرة طويلة بالطرق السياحية، التزام صارم بالمواعيد، ومساعدة كاملة في ترتيب جدول زياراتك بكل ود واحترام.</p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-sandLight border border-slate-200/80 hover:border-goldPrimary transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-obsidian text-goldPrimary flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-suitcase-rolling"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-obsidian mb-2" data-i18n="f4Title">مساحة واسعة للأمتعة والحقائب</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="f4Desc">صندوق أمتعة رحب يستوعب حقائب السفر الكبيرة للعائلات والمجموعات الصغيرة بكل سهولة وراحة.</p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-sandLight border border-slate-200/80 hover:border-goldPrimary transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-obsidian text-goldPrimary flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-plane-arrival"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-obsidian mb-2" data-i18n="f5Title">تتبع مواعيد الرحلات الجوية</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="f5Desc">نتابع موعد هبوط طائرتك في مطار الأقصر الدولي لحظة بلحظة، فلا داعي للقلق في حال تأخر الرحلة.</p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-sandLight border border-slate-200/80 hover:border-goldPrimary transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-obsidian text-goldPrimary flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-obsidian mb-2" data-i18n="f6Title">أسعار ثابتة وواضحة</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="f6Desc">السعر المحسوب في الموقع نهائي وشامل بدون أي رسوم خفية، مع نظام حجز مرن بـ 20% مقدم جدية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== POPULAR ROUTES QUICK SELECT ==================== -->
+    <section id="routes" class="py-16 sm:py-20 bg-obsidian text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-goldPrimary font-bold text-xs sm:text-sm uppercase tracking-widest" data-i18n="routesTag">اكتشف مصر بأسلوبك الخاص</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold mt-2" data-i18n="routesTitle">قائمة الأسعار والمسارات المعتمدة</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md" data-i18n="routesDesc">اختر أي مسار أدناه ليتم تعبئته تلقائياً في حاسبة الأسعار وحساب المقدم.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" id="routeCardsContainer">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== REVIEWS & FAQ ==================== -->
+    <section id="reviews" class="py-16 sm:py-20 bg-sandLight">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-goldDark font-bold text-xs sm:text-sm uppercase tracking-widest" data-i18n="revTag">ثقة ضيوفنا من حول العالم</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-obsidian mt-2" data-i18n="revTitle">تجارب المسافرين مع Amon Way</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-20">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80">
+                    <div class="flex text-goldPrimary text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4" data-i18n="rev1Text">"سيارة نظيفة جداً ومكيفة بشكل رائع. استقبلنا في مطار الأقصر في الموعد تماماً ورافقنا في جولة البر الغربي ومعبد الكرنك بكل احترافية."</p>
+                    <div class="flex items-center gap-3 pt-3 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-obsidian text-goldPrimary font-bold flex items-center justify-center">M</div>
+                        <div>
+                            <div class="font-bold text-sm text-obsidian">محمد العتيبي</div>
+                            <div class="text-xs text-slate-400">السعودية • جولة الأقصر</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80">
+                    <div class="flex text-goldPrimary text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">"Brand new Navy Blue Chery Tiggo 8! Very smooth and safe drive from Luxor to Aswan with stops at Edfu and Kom Ombo. Punctual, polite, and fair pricing."</p>
+                    <div class="flex items-center gap-3 pt-3 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-obsidian text-goldPrimary font-bold flex items-center justify-center">S</div>
+                        <div>
+                            <div class="font-bold text-sm text-obsidian">Sarah & Mark Jenkins</div>
+                            <div class="text-xs text-slate-400">United Kingdom • Luxor to Aswan</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80">
+                    <div class="flex text-goldPrimary text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">"Excelente servicio desde Luxor hasta Hurghada. El coche es súper cómodo y moderno, aire acondicionado perfecto y conductor muy amable."</p>
+                    <div class="flex items-center gap-3 pt-3 border-t border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-obsidian text-goldPrimary font-bold flex items-center justify-center">C</div>
+                        <div>
+                            <div class="font-bold text-sm text-obsidian">Carlos Mendoza</div>
+                            <div class="text-xs text-slate-400">España • Luxor - Hurghada</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div id="faq" class="max-w-3xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-obsidian" data-i18n="faqTitle">الأسئلة الشائعة</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <details class="group bg-white rounded-2xl border border-slate-200 p-5 cursor-pointer" open>
+                        <summary class="flex items-center justify-between font-bold text-obsidian text-sm sm:text-base list-none">
+                            <span data-i18n="q1">كيف يتم تأكيد الحجز ونظام مقدم الجدية (20%)؟</span>
+                            <i class="fa-solid fa-chevron-down text-goldDark group-open:rotate-180 transition-transform"></i>
+                        </summary>
+                        <p class="text-slate-600 text-sm mt-3 leading-relaxed" data-i18n="a1">بمجرد إرسال تفاصيل رحلتك عبر واتساب، نرسل لك وسيلة سداد مقدم الجدية (20% من إجمالي الرحلة) لتثبيت حجز السيارة باسمك، ويُدفع المبلغ المتبقي (80%) نقداً عند الاستلام.</p>
+                    </details>
+
+                    <details class="group bg-white rounded-2xl border border-slate-200 p-5 cursor-pointer">
+                        <summary class="flex items-center justify-between font-bold text-obsidian text-sm sm:text-base list-none">
+                            <span data-i18n="q2">هل السعر المعروض للشخص الواحد أم للسيارة بالكامل؟</span>
+                            <i class="fa-solid fa-chevron-down text-goldDark group-open:rotate-180 transition-transform"></i>
+                        </summary>
+                        <p class="text-slate-600 text-sm mt-3 leading-relaxed" data-i18n="a2">جميع الأسعار المعروضة في الحاسبة هي للسيارة الخاصة بالكامل (Chery Tiggo 8) وتستوعب من راكب واحد حتى 6 ركاب مع حقائبهم، وليست للفرد الواحد.</p>
+                    </details>
+
+                    <details class="group bg-white rounded-2xl border border-slate-200 p-5 cursor-pointer">
+                        <summary class="flex items-center justify-between font-bold text-obsidian text-sm sm:text-base list-none">
+                            <span data-i18n="q3">ماذا يحدث إذا تأخرت طائرتي في مطار الأقصر؟</span>
+                            <i class="fa-solid fa-chevron-down text-goldDark group-open:rotate-180 transition-transform"></i>
+                        </summary>
+                        <p class="text-slate-600 text-sm mt-3 leading-relaxed" data-i18n="a3">نحن نتابع رقم رحلتك الجوية عبر نظام تتبع الطيران، وسينتظرك السائق في صالة الوصول في الموعد الفعلي لهبوط الطائرة مجاناً دون أي رسوم انتظار إضافية.</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-obsidian text-slate-300 border-t border-goldPrimary/25 pt-14 pb-24 sm:pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-goldPrimary flex items-center justify-center text-obsidian font-bold">
+                            <i class="fa-solid fa-ankh text-lg"></i>
+                        </div>
+                        <span class="font-cinzel font-bold text-xl text-goldPrimary">AMON WAY TRANSFERS</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed" data-i18n="footerDesc">
+                        خدمة نقل سياحي خاص عالية المستوى في الأقصر وجميع المدن السياحية المصرية. راحة، أمان، والتزام تام بالمواعيد.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4" data-i18n="footerContact">تواصل معنا مباشرة</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li>
+                            <a href="https://wa.me/201008663408" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-emerald-400 hover:text-emerald-300 font-semibold">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span dir="ltr">+20 100 866 3408</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:+201008663408" class="inline-flex items-center gap-2.5 text-goldPrimary hover:text-goldLight font-semibold">
+                                <i class="fa-solid fa-phone"></i>
+                                <span dir="ltr">0100 866 3408</span>
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-2.5 text-slate-400">
+                            <i class="fa-solid fa-location-dot text-goldPrimary"></i>
+                            <span data-i18n="footerLoc">الأقصر (البر الشرقي والبر الغربي)، جمهورية مصر العربية</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4" data-i18n="footerQuick">روابط سريعة</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="#calculator" class="px-3.5 py-2 rounded-xl bg-navyLux hover:bg-goldPrimary hover:text-obsidian text-xs font-semibold transition-colors" data-i18n="navCalc">حاسبة الأسعار</a>
+                        <a href="#fleet" class="px-3.5 py-2 rounded-xl bg-navyLux hover:bg-goldPrimary hover:text-obsidian text-xs font-semibold transition-colors" data-i18n="navFleet">السيارة والمميزات</a>
+                        <a href="#routes" class="px-3.5 py-2 rounded-xl bg-navyLux hover:bg-goldPrimary hover:text-obsidian text-xs font-semibold transition-colors" data-i18n="navRoutes">الوجهات السياحية</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© 2026 Amon Way Transfers - Luxor, Egypt. All Rights Reserved.</p>
+                <p class="text-goldPrimary/80">Chery Tiggo 8 (2026 Navy Blue Edition) VIP Chauffeur</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== STICKY MOBILE CONTACT BAR ==================== -->
+    <div class="fixed bottom-0 inset-x-0 z-50 sm:hidden bg-obsidian/95 backdrop-blur-md border-t border-goldPrimary/35 p-3 flex items-center gap-3 shadow-2xl">
+        <a href="tel:+201008663408" class="flex-1 bg-navyRoyal border border-goldPrimary/40 text-goldPrimary font-bold py-3 rounded-xl flex items-center justify-center gap-2 text-sm">
+            <i class="fa-solid fa-phone"></i>
+            <span data-i18n="mobileCall">اتصال مباشر</span>
+        </a>
+        <a href="https://wa.me/201008663408" target="_blank" rel="noopener noreferrer" class="flex-[1.5] bg-emerald-600 text-white font-extrabold py-3 rounded-xl flex items-center justify-center gap-2 text-sm shadow-lg">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span data-i18n="mobileWa">واتساب فوري</span>
+        </a>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC & MULTI-LANGUAGE ENGINE ==================== -->
+    <script>
+        const EXCHANGE_RATE = 50; // 1 USD = 50 EGP
+        const DEPOSIT_PERCENT = 0.20; // 20% Earnest Deposit
+        const WHATSAPP_NUMBER = "201008663408";
+
+        let currentLang = 'ar';
+        let currentCurrency = 'USD';
+
+        // Realistic Competitive Routes & Prices Database (in USD)
+        const routesData = [
+            {
+                id: 'airport_station',
+                baseUsd: 25,
+                icon: 'fa-plane-arrival',
+                duration: { ar: '25 - 40 دقيقة', en: '25 - 40 Mins', es: '25 - 40 Min' },
+                name: {
+                    ar: 'توصيل مطار الأقصر أو محطة القطار ⇄ الفندق',
+                    en: 'Luxor Airport / Train Station Transfer',
+                    es: 'Traslado Aeropuerto de Luxor / Estación de Tren'
+                }
+            },
+            {
+                id: 'luxor_halfday',
+                baseUsd: 60,
+                icon: 'fa-sun',
+                duration: { ar: '4 - 5 ساعات', en: '4 - 5 Hours', es: '4 - 5 Horas' },
+                name: {
+                    ar: 'جولة الأقصر نصف يوم (البر الشرقي أو البر الغربي)',
+                    en: 'Half-Day Luxor Tour (East or West Bank, 4-5 hrs)',
+                    es: 'Tour Medio Día Luxor (Orilla Este u Oeste, 4-5 h)'
+                }
+            },
+            {
+                id: 'luxor_fullday',
+                baseUsd: 95,
+                icon: 'fa-crown',
+                duration: { ar: '8 - 10 ساعات', en: '8 - 10 Hours', es: '8 - 10 Horas' },
+                name: {
+                    ar: 'جولة الأقصر يوم كامل (البر الشرقي + البر الغربي)',
+                    en: 'Full-Day Luxor Tour (East & West Bank, 8-10 hrs)',
+                    es: 'Tour Día Completo Luxor (Orilla Este y Oeste, 8-10 h)'
+                }
+            },
+            {
+                id: 'dendera_abydos',
+                baseUsd: 125,
+                icon: 'fa-monument',
+                duration: { ar: 'يوم كامل', en: 'Full Day', es: 'Día Completo' },
+                name: {
+                    ar: 'رحلة معبدي دندرة وأبيدوس (ذهاب وعودة)',
+                    en: 'Dendera & Abydos Day Trip (Round-trip)',
+                    es: 'Excursión de Día Dendera y Abidos (Ida y Vuelta)'
+                }
+            },
+            {
+                id: 'luxor_aswan',
+                baseUsd: 135,
+                hasAswanAddon: true,
+                icon: 'fa-water',
+                duration: { ar: '3.5 - 4 ساعات', en: '3.5 - 4 Hours', es: '3.5 - 4 Horas' },
+                name: {
+                    ar: 'توصيل مباشر من الأقصر إلى أسوان',
+                    en: 'Luxor to Aswan Direct Transfer',
+                    es: 'Traslado Directo de Luxor a Asuán'
+                }
+            },
+            {
+                id: 'luxor_hurghada',
+                baseUsd: 145,
+                icon: 'fa-umbrella-beach',
+                duration: { ar: '4 ساعات', en: '4 Hours', es: '4 Horas' },
+                name: {
+                    ar: 'توصيل من الأقصر إلى الغردقة / البحر الأحمر',
+                    en: 'Luxor to Hurghada / Red Sea Transfer',
+                    es: 'Traslado de Luxor a Hurghada / Mar Rojo'
+                }
+            },
+            {
+                id: 'luxor_marsa_alam',
+                baseUsd: 175,
+                icon: 'fa-fish',
+                duration: { ar: '4.5 ساعات', en: '4.5 Hours', es: '4.5 Horas' },
+                name: {
+                    ar: 'توصيل من الأقصر إلى مرسى علم',
+                    en: 'Luxor to Marsa Alam Transfer',
+                    es: 'Traslado de Luxor a Marsa Alam'
+                }
+            },
+            {
+                id: 'aswan_abu_simbel',
+                baseUsd: 130,
+                icon: 'fa-gopuram',
+                duration: { ar: '7 - 8 ساعات', en: '7 - 8 Hours', es: '7 - 8 Horas' },
+                name: {
+                    ar: 'رحلة أسوان إلى معابد أبو سمبل (ذهاب وعودة)',
+                    en: 'Aswan to Abu Simbel Round-trip',
+                    es: 'Excursión Asuán a Abu Simbel (Ida y Vuelta)'
+                }
+            }
+        ];
+
+        // Multi-language UI Dictionary
+        const translations = {
+            ar: {
+                brandSub: "النقل السياحي بالأقصر",
+                navFleet: "السيارة والمميزات",
+                navCalc: "حاسبة الأسعار",
+                navRoutes: "الوجهات السياحية",
+                navReviews: "آراء المسافرين",
+                navFaq: "الأسئلة الشائعة",
+                navBook: "احجز الآن",
+                heroBadge: "خدمة كبار الزوار في قلب الأقصر ومصر العليا",
+                heroTitle1: "رحلتك في الأقصر تبدأ",
+                heroTitle2: "بفخامة وأمان تام",
+                heroDesc: "استمتع بتنقلات خاصة ومريحة من مطار الأقصر، المعابد الفرعونية، وإلى أسوان والغردقة وأبو سمبل على متن سيارة SUV حديثة ومكيفة بالكامل (Chery Tiggo 8 موديل 2026 باللون الكحلي الملكي) مع سائق خاص محترف.",
+                heroCtaCalc: "احسب تكلفة رحلتك فوراً",
+                heroCtaWa: "تواصل مباشر عبر واتساب",
+                statCar: "موديل السنة SUV",
+                statTime: "استقبال المطار",
+                statSafe: "خصوصية والتزام",
+                carAvailable: "متاح للحجز",
+                carSub: "سيارة سياحية خاصة مكيفة",
+                specAc: "تكييف مزدوج فائق التبريد",
+                specSeats: "حتى 6 ركاب + حقائب",
+                specLuggage: "صندوق أمتعة واسع للحقائب",
+                specDriver: "سائق محترف من أهل الأقصر",
+                calcTag: "تسعير شفاف وفوري بدون مفاجآت",
+                calcTitle: "حاسبة أسعار الرحلات الذكية",
+                calcSubtitle: "اختر مسار رحلتك، عدد الركاب، والعملة المفضلة لمعرفة التكلفة الإجمالية، مقدم الجدية (20%)، والمتبقي عند الاستلام.",
+                calcBoxHeader: "تفاصيل رحلتك الخاصة",
+                currencyLabel: "العملة:",
+                labelRoute: "اختر المسار أو الجولة السياحية",
+                extraTemplesTitle: "إضافة زيارة معبدي إدفو وكوم أمبو في الطريق (+$40)",
+                extraTemplesDesc: "توقف مريح مع السائق لزيارة المعبدين أثناء الانتقال بين الأقصر وأسوان.",
+                labelPassengers: "عدد الركاب (1 - 6)",
+                labelDate: "التاريخ المفضل للرحلة",
+                labelPickup: "مكان الاستلام / اسم الفندق / رقم الرحلة الجوية",
+                pickupPlaceholder: "مثال: مطار الأقصر الدولي (رحلة MS62) أو فندق شتيجنبرجر",
+                labelNotes: "ملاحظات إضافية (الاسم، موعد الوصول، عدد الحقائب...)",
+                notesPlaceholder: "مثال: الاسم أحمد • الوصول 4:00 عصراً • 3 حقائب",
+                summaryTitle: "ملخص التكلفة والحجز",
+                totalEst: "السعر الإجمالي التقديري (للسيارة بالكامل)",
+                depositLabel: "مقدم جدية الحجز (20%)",
+                remainingLabel: "المتبقي عند الاستلام (80%)",
+                incPrivate: "سيارة خاصة مكيفة بالكامل (غير مشتركة)",
+                incFuel: "شامل الوقود، رسوم الطرق، والمواقف",
+                incDeposit: "دفع 20% لتأكيد الجدية والباقي 80% عند الاستلام",
+                btnBookWa: "احجز هذه الرحلة عبر واتساب",
+                waNote: "يفتح محادثة واتساب مباشرة (+201008663408) بكامل التفاصيل",
+                featTag: "لماذا تختار Amon Way Transfers؟",
+                featTitle: "معايير الفخامة والراحة في كل كيلومتر",
+                f1Title: "شيري تيجو 8 موديل 2026",
+                f1Desc: "سيارة SUV عائلية حديثة زيرو باللون الكحلي الملكي، واسعة ومجهزة بأعلى معايير الأمان والثبات.",
+                f2Title: "تكييف مركزي قوي ومياه باردة",
+                f2Desc: "استمتع بأجواء منعشة طوال رحلتك في طقس الأقصر وأسوان مع فتحات تكييف خلفية ومياه معدنية مجانية.",
+                f3Title: "سائق محترف وأمين من أهل الأقصر",
+                f3Desc: "خبرة طويلة بالطرق السياحية، التزام صارم بالمواعيد، ومساعدة كاملة في ترتيب جدول زياراتك بكل ود واحترام.",
+                f4Title: "مساحة واسعة للأمتعة والحقائب",
+                f4Desc: "صندوق أمتعة رحب يستوعب حقائب السفر الكبيرة للعائلات والمجموعات الصغيرة بكل سهولة وراحة.",
+                f5Title: "تتبع مواعيد الرحلات الجوية",
+                f5Desc: "نتابع موعد هبوط طائرتك في مطار الأقصر الدولي لحظة بلحظة، فلا داعي للقلق في حال تأخر الرحلة.",
+                f6Title: "أسعار ثابتة وواضحة",
+                f6Desc: "السعر المحسوب في الموقع نهائي وشامل بدون أي رسوم خفية، مع نظام حجز مرن بـ 20% مقدم جدية.",
+                routesTag: "اكتشف مصر بأسلوبك الخاص",
+                routesTitle: "قائمة الأسعار والمسارات المعتمدة",
+                routesDesc: "اختر أي مسار أدناه ليتم تعبئته تلقائياً في حاسبة الأسعار وحساب المقدم.",
+                selectRouteBtn: "احسب واحجز",
+                startsFrom: "السعر",
+                revTag: "ثقة ضيوفنا من حول العالم",
+                revTitle: "تجارب المسافرين مع Amon Way",
+                rev1Text: "\"سيارة نظيفة جداً ومكيفة بشكل رائع. استقبلنا في مطار الأقصر في الموعد تماماً ورافقنا في جولة البر الغربي ومعبد الكرنك بكل احترافية.\"",
+                faqTitle: "الأسئلة الشائعة",
+                q1: "كيف يتم تأكيد الحجز ونظام مقدم الجدية (20%)؟",
+                a1: "بمجرد إرسال تفاصيل رحلتك عبر واتساب، نرسل لك وسيلة سداد مقدم الجدية (20% من إجمالي الرحلة) لتثبيت حجز السيارة باسمك، ويُدفع المبلغ المتبقي (80%) نقداً عند الاستلام.",
+                q2: "هل السعر المعروض للشخص الواحد أم للسيارة بالكامل؟",
+                a2: "جميع الأسعار المعروضة في الحاسبة هي للسيارة الخاصة بالكامل (Chery Tiggo 8) وتستوعب من راكب واحد حتى 6 ركاب مع حقائبهم، وليست للفرد الواحد.",
+                q3: "ماذا يحدث إذا تأخرت طائرتي في مطار الأقصر؟",
+                a3: "نحن نتابع رقم رحلتك الجوية عبر نظام تتبع الطيران، وسينتظرك السائق في صالة الوصول في الموعد الفعلي لهبوط الطائرة مجاناً دون أي رسوم انتظار إضافية.",
+                footerDesc: "خدمة نقل سياحي خاص عالية المستوى في الأقصر وجميع المدن السياحية المصرية. راحة، أمان، والتزام تام بالمواعيد.",
+                footerContact: "تواصل معنا مباشرة",
+                footerLoc: "الأقصر (البر الشرقي والبر الغربي)، جمهورية مصر العربية",
+                footerQuick: "روابط سريعة",
+                mobileCall: "اتصال مباشر",
+                mobileWa: "واتساب فوري",
+                notSpecified: "غير محدد"
+            },
+            en: {
+                brandSub: "LUXOR TRANSFERS",
+                navFleet: "Fleet & Features",
+                navCalc: "Price Calculator",
+                navRoutes: "Rates & Routes",
+                navReviews: "Reviews",
+                navFaq: "FAQ",
+                navBook: "Book Now",
+                heroBadge: "VIP Chauffeur Service in Luxor & Upper Egypt",
+                heroTitle1: "Your Luxor Journey Starts",
+                heroTitle2: "With Luxury & Safety",
+                heroDesc: "Enjoy private, air-conditioned transfers from Luxor Airport, ancient temples, and intercity trips to Aswan, Hurghada, and Abu Simbel in a brand-new 2026 Navy Blue Chery Tiggo 8 SUV with a professional driver.",
+                heroCtaCalc: "Calculate Trip Price",
+                heroCtaWa: "Direct WhatsApp Chat",
+                statCar: "2026 Model SUV",
+                statTime: "Airport Pickup",
+                statSafe: "Private & Punctual",
+                carAvailable: "Available Now",
+                carSub: "Private A/C Luxury SUV",
+                specAc: "Dual-Zone Strong A/C",
+                specSeats: "Up to 6 Passengers + Luggage",
+                specLuggage: "Spacious Luggage Capacity",
+                specDriver: "Professional Local Luxor Driver",
+                calcTag: "Transparent & Instant Pricing",
+                calcTitle: "Smart Trip Price Calculator",
+                calcSubtitle: "Select your route, passengers, and preferred currency to view the total price, 20% earnest deposit, and 80% balance upon pickup.",
+                calcBoxHeader: "Your Private Transfer Details",
+                currencyLabel: "Currency:",
+                labelRoute: "Select Route or Sightseeing Tour",
+                extraTemplesTitle: "Add Edfu & Kom Ombo Temples Stopover (+$40)",
+                extraTemplesDesc: "Comfortable stopover with your driver to visit both temples on the way between Luxor and Aswan.",
+                labelPassengers: "Number of Passengers (1 - 6)",
+                labelDate: "Preferred Date",
+                labelPickup: "Pickup Location / Hotel / Flight Number",
+                pickupPlaceholder: "e.g., Luxor Airport (Flight MS62) or Steigenberger Hotel",
+                labelNotes: "Extra Notes (Your Name, Arrival Time, Bags...)",
+                notesPlaceholder: "e.g., Name: John • Arrival 4:00 PM • 3 Suitcases",
+                summaryTitle: "Cost & Deposit Summary",
+                totalEst: "Total Estimated Price (Entire Private Car)",
+                depositLabel: "20% Earnest Deposit",
+                remainingLabel: "80% Upon Pickup",
+                incPrivate: "100% Private A/C SUV (Not shared)",
+                incFuel: "Includes fuel, highway tolls & parking fees",
+                incDeposit: "20% deposit to confirm, 80% paid upon pickup",
+                btnBookWa: "Book via WhatsApp",
+                waNote: "Opens direct WhatsApp chat (+201008663408) with full details",
+                featTag: "Why Choose Amon Way Transfers?",
+                featTitle: "Comfort & Excellence in Every Mile",
+                f1Title: "2026 Chery Tiggo 8 SUV",
+                f1Desc: "Brand-new 2026 Navy Blue family SUV equipped with modern safety features for smooth highway and city rides.",
+                f2Title: "Powerful A/C & Cold Water",
+                f2Desc: "Stay cool in Luxor & Aswan weather with rear air vents and complimentary bottled mineral water.",
+                f3Title: "Local Professional Driver",
+                f3Desc: "Experienced, trustworthy local driver with strict punctuality and friendly assistance throughout your trip.",
+                f4Title: "Generous Luggage Capacity",
+                f4Desc: "Large trunk space easily accommodates full-size suitcases for families and small groups.",
+                f5Title: "Live Flight Tracking",
+                f5Desc: "We monitor your flight arrival at Luxor International Airport in real-time — free waiting for delays.",
+                f6Title: "Fixed Transparent Rates",
+                f6Desc: "Clear all-inclusive pricing with zero hidden fees and simple 20% deposit confirmation.",
+                routesTag: "Explore Egypt Your Way",
+                routesTitle: "Official Rates & Popular Routes",
+                routesDesc: "Click any route below to auto-fill it into the price calculator.",
+                selectRouteBtn: "Select & Book",
+                startsFrom: "Price",
+                revTag: "Trusted by Travelers Worldwide",
+                revTitle: "Guest Experiences with Amon Way",
+                rev1Text: "\"Very clean and well air-conditioned SUV. Picked us up at Luxor Airport right on time and took us around the West Bank and Karnak professionally.\"",
+                faqTitle: "Frequently Asked Questions",
+                q1: "How does booking confirmation and the 20% deposit work?",
+                a1: "Once you send your trip details via WhatsApp, we share the payment method for the 20% earnest deposit to lock in your reservation. The remaining 80% is paid upon pickup.",
+                q2: "Is the price per person or for the entire vehicle?",
+                a2: "All prices shown are for the entire private Chery Tiggo 8 SUV (1 to 6 passengers + luggage), not per person.",
+                q3: "What if my flight to Luxor Airport is delayed?",
+                a3: "We track your flight live and your driver will greet you at the arrivals hall upon actual landing at no extra charge.",
+                footerDesc: "Premium private tourist transfers in Luxor and across Egypt. Comfort, safety, and guaranteed punctuality.",
+                footerContact: "Direct Contact",
+                footerLoc: "Luxor (East & West Bank), Egypt",
+                footerQuick: "Quick Links",
+                mobileCall: "Call Now",
+                mobileWa: "WhatsApp Now",
+                notSpecified: "Not specified"
+            },
+            es: {
+                brandSub: "TRASLADOS EN LUXOR",
+                navFleet: "Vehículo y Servicios",
+                navCalc: "Calculadora de Precios",
+                navRoutes: "Tarifas y Rutas",
+                navReviews: "Opiniones",
+                navFaq: "Preguntas Frecuentes",
+                navBook: "Reservar",
+                heroBadge: "Servicio VIP de Chófer Privado en Luxor y Alto Egipto",
+                heroTitle1: "Tu Viaje en Luxor Comienza",
+                heroTitle2: "Con Lujo y Seguridad",
+                heroDesc: "Disfruta de traslados privados con aire acondicionado desde el Aeropuerto de Luxor, templos antiguos y viajes a Asuán, Hurghada y Abu Simbel en un SUV Chery Tiggo 8 Azul Marino (2026).",
+                heroCtaCalc: "Calcular Precio del Viaje",
+                heroCtaWa: "WhatsApp Directo",
+                statCar: "SUV Modelo 2026",
+                statTime: "Recogida Aeropuerto",
+                statSafe: "Privado y Puntual",
+                carAvailable: "Disponible",
+                carSub: "SUV Privado con Aire Acondicionado",
+                specAc: "Aire Acondicionado Potente",
+                specSeats: "Hasta 6 Pasajeros + Equipaje",
+                specLuggage: "Amplio Espacio para Equipaje",
+                specDriver: "Conductor Local Profesional en Luxor",
+                calcTag: "Precios Transparentes e Instantáneos",
+                calcTitle: "Calculadora Inteligente de Viajes",
+                calcSubtitle: "Elige tu ruta, pasajeros y moneda preferida para ver el precio total, el depósito del 20% y el saldo del 80% al recogerte.",
+                calcBoxHeader: "Detalles de tu Traslado Privado",
+                currencyLabel: "Moneda:",
+                labelRoute: "Selecciona Ruta o Tour Turístico",
+                extraTemplesTitle: "Añadir parada en Templos de Edfu y Kom Ombo (+$40)",
+                extraTemplesDesc: "Parada cómoda con el conductor para visitar ambos templos entre Luxor y Asuán.",
+                labelPassengers: "Número de Pasajeros (1 - 6)",
+                labelDate: "Fecha Preferida",
+                labelPickup: "Lugar de Recogida / Hotel / Número de Vuelo",
+                pickupPlaceholder: "Ej: Aeropuerto de Luxor (Vuelo MS62) o Hotel Winter Palace",
+                labelNotes: "Notas Adicionales (Tu Nombre, Hora, Maletas...)",
+                notesPlaceholder: "Ej: Nombre: Carlos • Llegada 16:00 • 3 Maletas",
+                summaryTitle: "Resumen de Costo y Depósito",
+                totalEst: "Precio Total Estimado (Vehículo Completo)",
+                depositLabel: "Depósito de Reserva (20%)",
+                remainingLabel: "Restante al Recoger (80%)",
+                incPrivate: "SUV 100% Privado con A/C (No compartido)",
+                incFuel: "Incluye combustible, peajes y estacionamiento",
+                incDeposit: "20% de depósito para confirmar, 80% al recogerte",
+                btnBookWa: "Reservar por WhatsApp",
+                waNote: "Abre chat directo por WhatsApp (+201008663408) con todos los detalles",
+                featTag: "¿Por qué elegir Amon Way Transfers?",
+                featTitle: "Confort y Excelencia en Cada Kilómetro",
+                f1Title: "Chery Tiggo 8 Modelo 2026",
+                f1Desc: "SUV familiar nuevo Azul Marino 2026 equipado con los más altos estándares de seguridad para viajes largos.",
+                f2Title: "Aire Acondicionado y Agua Fría",
+                f2Desc: "Mantente fresco en el clima de Luxor y Asuán con salidas de aire traseras y agua embotellada gratis.",
+                f3Title: "Conductor Local Profesional",
+                f3Desc: "Conductor local experimentado, amable y estricto con la puntualidad durante todo tu recorrido.",
+                f4Title: "Amplio Espacio para Equipaje",
+                f4Desc: "Maletero amplio que admite maletas grandes para familias y grupos pequeños con total comodidad.",
+                f5Title: "Seguimiento de Vuelos",
+                f5Desc: "Monitoreamos tu vuelo al Aeropuerto de Luxor en tiempo real sin cargos extra por retrasos.",
+                f6Title: "Tarifas Fijas y Claras",
+                f6Desc: "Precios transparentes todo incluido y confirmación sencilla con depósito del 20%.",
+                routesTag: "Explora Egipto a tu Manera",
+                routesTitle: "Tarifas Oficiales y Rutas Populares",
+                routesDesc: "Haz clic en cualquier ruta para cargarla automáticamente en la calculadora.",
+                selectRouteBtn: "Seleccionar",
+                startsFrom: "Precio",
+                revTag: "La Confianza de Viajeros Internacionales",
+                revTitle: "Experiencias con Amon Way",
+                rev1Text: "\"SUV muy limpio y con excelente aire acondicionado. Nos recogió puntual en el aeropuerto de Luxor y nos llevó a los templos con total profesionalismo.\"",
+                faqTitle: "Preguntas Frecuentes",
+                q1: "¿Cómo funciona la confirmación y el depósito del 20%?",
+                a1: "Al enviar los detalles por WhatsApp te indicamos cómo abonar el 20% de depósito para confirmar tu reserva. El 80% restante se paga al recogerte.",
+                q2: "¿El precio es por persona o por todo el coche?",
+                a2: "Todos los precios son por el vehículo privado completo (Chery Tiggo 8 de 1 a 6 pasajeros + equipaje), no por persona.",
+                q3: "¿Qué pasa si mi vuelo a Luxor se retrasa?",
+                a3: "Seguimos tu vuelo en vivo y el conductor te esperará a la hora real de aterrizaje sin costo adicional.",
+                footerDesc: "Servicio premium de traslados turísticos privados en Luxor y todo Egipto. Comodidad, seguridad y puntualidad.",
+                footerContact: "Contacto Directo",
+                footerLoc: "Luxor (Orilla Este y Oeste), Egipto",
+                footerQuick: "Enlaces Rápidos",
+                mobileCall: "Llamar",
+                mobileWa: "WhatsApp",
+                notSpecified: "No especificado"
+            }
+        };
+
+        // Initialize Default Date to Tomorrow
+        function initDate() {
+            const dateInput = document.getElementById('tripDate');
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            dateInput.value = tomorrow.toISOString().split('T')[0];
+        }
+
+        // Format Currency Display
+        function formatAmount(usdAmount, currency) {
+            if (currency === 'USD') {
+                return `$${usdAmount}`;
+            }
+            return `${Math.round(usdAmount * EXCHANGE_RATE).toLocaleString()} EGP`;
+        }
+
+        // Render Route Dropdown & Cards
+        function renderRoutes() {
+            const select = document.getElementById('routeSelect');
+            const currentSelected = select.value || routesData[0].id;
+            select.innerHTML = '';
+
+            routesData.forEach(route => {
+                const option = document.createElement('option');
+                option.value = route.id;
+                option.textContent = `${route.name[currentLang]} — ${formatAmount(route.baseUsd, currentCurrency)}`;
+                select.appendChild(option);
+            });
+            select.value = currentSelected;
+
+            const cardsContainer = document.getElementById('routeCardsContainer');
+            cardsContainer.innerHTML = '';
+            const t = translations[currentLang];
+
+            routesData.forEach(route => {
+                const priceDisplay = formatAmount(route.baseUsd, currentCurrency);
+
+                const card = document.createElement('div');
+                card.className = "bg-navyRoyal border border-goldPrimary/25 hover:border-goldPrimary rounded-3xl p-5 flex flex-col justify-between transition-all group";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-goldPrimary/15 text-goldPrimary flex items-center justify-center text-base">
+                                <i class="fa-solid ${route.icon}"></i>
+                            </div>
+                            <span class="text-[11px] bg-white/10 text-slate-300 px-2.5 py-1 rounded-full">
+                                <i class="fa-regular fa-clock me-1 text-goldPrimary"></i>${route.duration[currentLang]}
+                            </span>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-bold text-white mb-3 leading-snug">${route.name[currentLang]}</h3>
+                    </div>
+                    <div class="pt-3.5 border-t border-white/10 flex items-center justify-between mt-3">
+                        <div>
+                            <span class="text-[10px] text-slate-400 block">${t.startsFrom}</span>
+                            <span class="text-lg font-extrabold text-goldPrimary font-jakarta">${priceDisplay}</span>
+                        </div>
+                        <button type="button" onclick="selectRouteAndScroll('${route.id}')" class="bg-goldPrimary hover:bg-goldLight text-obsidian text-xs font-extrabold px-3.5 py-2 rounded-xl transition-colors">
+                            ${t.selectRouteBtn}
+                        </button>
+                    </div>
+                `;
+                cardsContainer.appendChild(card);
+            });
+        }
+
+        // Auto-select route from cards and scroll smoothly to calculator
+        function selectRouteAndScroll(routeId) {
+            const select = document.getElementById('routeSelect');
+            select.value = routeId;
+            calculatePrice();
+            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Switch Language & Direction (RTL/LTR)
+        function setLanguage(lang) {
+            currentLang = lang;
+            const htmlEl = document.documentElement;
+            const bodyEl = document.body;
+
+            htmlEl.setAttribute('lang', lang);
+            if (lang === 'ar') {
+                htmlEl.setAttribute('dir', 'rtl');
+                bodyEl.classList.remove('font-en');
+                bodyEl.classList.add('font-ar');
+            } else {
+                htmlEl.setAttribute('dir', 'ltr');
+                bodyEl.classList.remove('font-ar');
+                bodyEl.classList.add('font-en');
+            }
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('bg-goldPrimary', 'text-obsidian');
+                btn.classList.add('text-slate-300');
+            });
+            const activeBtn = document.getElementById(`btn-${lang}`);
+            activeBtn.classList.remove('text-slate-300');
+            activeBtn.classList.add('bg-goldPrimary', 'text-obsidian');
+
+            const t = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) {
+                    el.textContent = t[key];
+                }
+            });
+
+            document.getElementById('pickupLocation').placeholder = t.pickupPlaceholder;
+            document.getElementById('tripNotes').placeholder = t.notesPlaceholder;
+
+            renderRoutes();
+            calculatePrice();
+        }
+
+        // Switch Currency (USD / EGP)
+        function setCurrency(curr) {
+            currentCurrency = curr;
+            const usdBtn = document.getElementById('curr-USD');
+            const egpBtn = document.getElementById('curr-EGP');
+
+            if (curr === 'USD') {
+                usdBtn.className = "px-3 py-1 rounded-lg text-xs font-bold bg-goldPrimary text-obsidian transition-all";
+                egpBtn.className = "px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all";
+            } else {
+                egpBtn.className = "px-3 py-1 rounded-lg text-xs font-bold bg-goldPrimary text-obsidian transition-all";
+                usdBtn.className = "px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all";
+            }
+
+            renderRoutes();
+            calculatePrice();
+        }
+
+        // Update Passengers Count (1 to 6)
+        function updatePassengers(delta) {
+            const input = document.getElementById('passengers');
+            let val = parseInt(input.value) + delta;
+            if (val < 1) val = 1;
+            if (val > 6) val = 6;
+            input.value = val;
+            calculatePrice();
+        }
+
+        // Calculate Total Price, 20% Deposit, and 80% Remaining Balance
+        function calculatePrice() {
+            const routeId = document.getElementById('routeSelect').value;
+            const route = routesData.find(r => r.id === routeId) || routesData[0];
+            const aswanAddonBox = document.getElementById('aswanExtraBox');
+            const edfuCheck = document.getElementById('edfuKomOmboCheck');
+
+            if (route.hasAswanAddon) {
+                aswanAddonBox.classList.remove('hidden');
+            } else {
+                aswanAddonBox.classList.add('hidden');
+                edfuCheck.checked = false;
+            }
+
+            let totalUsd = route.baseUsd;
+
+            // Optional +$40 stopover at Edfu & Kom Ombo temples
+            if (route.hasAswanAddon && edfuCheck.checked) {
+                totalUsd += 40;
+            }
+
+            const totalEgp = Math.round(totalUsd * EXCHANGE_RATE);
+            const depositUsd = Number((totalUsd * DEPOSIT_PERCENT).toFixed(2));
+            const remainingUsd = Number((totalUsd - depositUsd).toFixed(2));
+            const depositEgp = Math.round(totalEgp * DEPOSIT_PERCENT);
+            const remainingEgp = totalEgp - depositEgp;
+
+            // Update UI Displays
+            const priceDisplay = document.getElementById('priceDisplay');
+            const secondaryDisplay = document.getElementById('secondaryPriceDisplay');
+            const depositDisplay = document.getElementById('depositDisplay');
+            const depositSubDisplay = document.getElementById('depositSubDisplay');
+            const remainingDisplay = document.getElementById('remainingDisplay');
+            const remainingSubDisplay = document.getElementById('remainingSubDisplay');
+
+            if (currentCurrency === 'USD') {
+                priceDisplay.textContent = `$${totalUsd}`;
+                secondaryDisplay.textContent = `≈ ${totalEgp.toLocaleString()} EGP`;
+                depositDisplay.textContent = `$${depositUsd}`;
+                depositSubDisplay.textContent = `≈ ${depositEgp.toLocaleString()} EGP`;
+                remainingDisplay.textContent = `$${remainingUsd}`;
+                remainingSubDisplay.textContent = `≈ ${remainingEgp.toLocaleString()} EGP`;
+            } else {
+                priceDisplay.textContent = `${totalEgp.toLocaleString()} EGP`;
+                secondaryDisplay.textContent = `≈ $${totalUsd} USD`;
+                depositDisplay.textContent = `${depositEgp.toLocaleString()} EGP`;
+                depositSubDisplay.textContent = `≈ $${depositUsd} USD`;
+                remainingDisplay.textContent = `${remainingEgp.toLocaleString()} EGP`;
+                remainingSubDisplay.textContent = `≈ $${remainingUsd} USD`;
+            }
+
+            return {
+                route,
+                totalUsd,
+                totalEgp,
+                depositUsd,
+                depositEgp,
+                remainingUsd,
+                remainingEgp
+            };
+        }
+
+        // Build Localized WhatsApp Booking Message & Launch WhatsApp
+        function bookViaWhatsApp() {
+            const calc = calculatePrice();
+            const t = translations[currentLang];
+            const pickupLocation = document.getElementById('pickupLocation').value.trim() || t.notSpecified;
+            const tripNotes = document.getElementById('tripNotes').value.trim();
+            const passengers = document.getElementById('passengers').value;
+            const tripDate = document.getElementById('tripDate').value;
+            const edfuAdded = document.getElementById('edfuKomOmboCheck').checked;
+
+            const totalText = currentCurrency === 'USD'
+                ? `$${calc.totalUsd} USD (≈ ${calc.totalEgp.toLocaleString()} EGP)`
+                : `${calc.totalEgp.toLocaleString()} EGP (≈ $${calc.totalUsd} USD)`;
+
+            const depositText = currentCurrency === 'USD'
+                ? `$${calc.depositUsd} USD (≈ ${calc.depositEgp.toLocaleString()} EGP)`
+                : `${calc.depositEgp.toLocaleString()} EGP (≈ $${calc.depositUsd} USD)`;
+
+            const remainingText = currentCurrency === 'USD'
+                ? `$${calc.remainingUsd} USD (≈ ${calc.remainingEgp.toLocaleString()} EGP)`
+                : `${calc.remainingEgp.toLocaleString()} EGP (≈ $${calc.remainingUsd} USD)`;
+
+            let message = "";
+
+            if (currentLang === 'ar') {
+                message = `مرحباً Amon Way Transfers 👑\n` +
+                          `أرغب في حجز سيارة خاصة (Chery Tiggo 8 - 2026 Navy Blue):\n\n` +
+                          `📍 *المسار:* ${calc.route.name.ar}\n` +
+                          (edfuAdded ? `🏛️ *إضافة:* زيارة معبدي إدفو وكوم أمبو في الطريق (+$40)\n` : '') +
+                          `🏨 *مكان الاستلام / الفندق / الرحلة:* ${pickupLocation}\n` +
+                          `📅 *التاريخ المفضل:* ${tripDate}\n` +
+                          `👥 *عدد الركاب:* ${passengers}\n` +
+                          `──────────────────\n` +
+                          `💰 *الإجمالي التقديري:* ${totalText}\n` +
+                          `✅ *مقدم جدية الحجز (20%):* ${depositText}\n` +
+                          `💵 *المتبقي عند الاستلام (80%):* ${remainingText}\n` +
+                          `──────────────────\n` +
+                          (tripNotes ? `📝 *ملاحظات:* ${tripNotes}\n\n` : '\n') +
+                          `يرجى تأكيد التوافر وإرسال طريقة دفع مقدم الجدية (20%). شكراً لكم!`;
+            } else if (currentLang === 'es') {
+                message = `Hola Amon Way Transfers 👑\n` +
+                          `Me gustaría reservar un traslado privado (Chery Tiggo 8 - 2026 Azul Marino):\n\n` +
+                          `📍 *Ruta:* ${calc.route.name.es}\n` +
+                          (edfuAdded ? `🏛️ *Extra:* Parada en Templos de Edfu y Kom Ombo (+$40)\n` : '') +
+                          `🏨 *Recogida / Hotel / Vuelo:* ${pickupLocation}\n` +
+                          `📅 *Fecha Preferida:* ${tripDate}\n` +
+                          `👥 *Pasajeros:* ${passengers}\n` +
+                          `──────────────────\n` +
+                          `💰 *Precio Total Estimado:* ${totalText}\n` +
+                          `✅ *Depósito de Reserva (20%):* ${depositText}\n` +
+                          `💵 *Restante al Recoger (80%):* ${remainingText}\n` +
+                          `──────────────────\n` +
+                          (tripNotes ? `📝 *Notas:* ${tripNotes}\n\n` : '\n') +
+                          `Por favor confirmar disponibilidad y método de pago para el depósito del 20%. ¡Gracias!`;
+            } else {
+                message = `Hello Amon Way Transfers 👑\n` +
+                          `I would like to book a private transfer (Chery Tiggo 8 - 2026 Navy Blue Edition):\n\n` +
+                          `📍 *Route:* ${calc.route.name.en}\n` +
+                          (edfuAdded ? `🏛️ *Add-on:* Stopover at Edfu & Kom Ombo Temples (+$40)\n` : '') +
+                          `🏨 *Pickup / Hotel / Flight:* ${pickupLocation}\n` +
+                          `📅 *Preferred Date:* ${tripDate}\n` +
+                          `👥 *Passengers:* ${passengers}\n` +
+                          `──────────────────\n` +
+                          `💰 *Total Estimated Price:* ${totalText}\n` +
+                          `✅ *20% Earnest Deposit:* ${depositText}\n` +
+                          `💵 *80% Remaining Upon Pickup:* ${remainingText}\n` +
+                          `──────────────────\n` +
+                          (tripNotes ? `📝 *Extra Notes:* ${tripNotes}\n\n` : '\n') +
+                          `Please confirm availability and share payment details for the 20% deposit. Thank you!`;
+            }
+
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initDate();
+            setLanguage('ar');
+        });
+    </script>
+</body>
+</html>
