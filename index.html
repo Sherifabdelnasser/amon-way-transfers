@@ -39,7 +39,6 @@
       line-height: 1.75;
     }
 
-    /* الهيدر الاحترافي */
     header {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #292524 100%);
       color: #ffffff;
@@ -135,14 +134,12 @@
       background-color: rgba(255, 255, 255, 0.2);
     }
 
-    /* الحاوية الرئيسية */
     .container {
       max-width: 1100px;
       margin: -20px auto 32px;
       padding: 0 16px;
     }
 
-    /* شريط المزايا السريعة */
     .highlights-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -170,7 +167,6 @@
       color: var(--muted);
     }
 
-    /* الأقسام */
     section.box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -237,7 +233,6 @@
       color: var(--accent-dark);
     }
 
-    /* الصورة الرئيسية */
     .hero-wrap {
       display: grid;
       grid-template-columns: 1.25fr 1fr;
@@ -301,7 +296,6 @@
       left: 0;
     }
 
-    /* الشبكة والبطاقات */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -416,7 +410,6 @@
       background-color: var(--accent-dark);
     }
 
-    /* قسم آراء وتقييمات العملاء */
     .rating-summary {
       display: flex;
       flex-wrap: wrap;
@@ -497,7 +490,6 @@
       font-weight: bold;
     }
 
-    /* نموذج الحجز */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -572,7 +564,6 @@
       grid-column: 1 / -1;
     }
 
-    /* زر واتساب عائم */
     .wa-float {
       position: fixed;
       bottom: 18px;
@@ -641,7 +632,6 @@
   </header>
 
   <main class="container">
-    <!-- مزايا سريعة -->
     <div class="highlights-bar">
       <div class="highlight-card">
         <strong id="hl1Title">سعر واضح لكل سيارة</strong>
@@ -661,7 +651,6 @@
       </div>
     </div>
 
-    <!-- السيارة الرئيسية -->
     <section class="box">
       <div class="hero-wrap">
         <img src="1796312364607.jpg" alt="سيارة Amon Way Transfers" class="hero-img" id="mainCarImg" />
@@ -680,7 +669,6 @@
       </div>
     </section>
 
-    <!-- قائمة الأسعار -->
     <section class="box" id="prices-section">
       <div class="section-header">
         <h2 id="pricesTitle">Transportation & Private Tours – Price List</h2>
@@ -696,7 +684,6 @@
       <div class="grid-3" id="pricesGrid"></div>
     </section>
 
-    <!-- صور المدن والوجهات -->
     <section class="box" id="cities-section">
       <div class="section-header">
         <h2 id="citiesTitle">صور المدن والوجهات</h2>
@@ -705,7 +692,6 @@
       <div class="grid-3" id="citiesGrid"></div>
     </section>
 
-    <!-- آراء وتقييمات العملاء -->
     <section class="box" id="reviews-section">
       <div class="section-header">
         <h2 id="reviewsTitle">آراء وتقييمات العملاء</h2>
@@ -728,7 +714,6 @@
       <div class="grid-3" id="reviewsGrid"></div>
     </section>
 
-    <!-- نموذج الحجز -->
     <section class="box" id="booking-section">
       <div class="section-header">
         <h2 id="bookingTitle">نموذج الحجز المباشر</h2>
@@ -957,7 +942,7 @@
 
     const citiesData = [
       {
-        img: "images/luxor.jpg",
+        img: "images_Luxor.jpg",
         titleAr: "الأقصر (Luxor)",
         titleEn: "Luxor",
         descAr: "البر الشرقي والغربي، المعابد الفرعونية، دندرة، أبيدوس وإدفو.",
@@ -968,7 +953,7 @@
         priceNum: 50
       },
       {
-        img: "images/aswan.jpg",
+        img: "images_aswan.jpg",
         titleAr: "أسوان (Aswan)",
         titleEn: "Aswan",
         descAr: "رحلات ذهاب وعودة مريحة من الأقصر إلى أسوان ومعالمها.",
@@ -979,7 +964,7 @@
         priceNum: 120
       },
       {
-        img: "images/hurghada.jpg",
+        img: "images_hurghada.jpg",
         titleAr: "الغردقة (Hurghada)",
         titleEn: "Hurghada",
         descAr: "توصيل خاص ومباشر بين الأقصر والغردقة وفنادق البحر الأحمر.",
@@ -990,7 +975,7 @@
         priceNum: 110
       },
       {
-        img: "images/cairo.jpg",
+        img: "images_Cairo.jpg",
         titleAr: "القاهرة (Cairo)",
         titleEn: "Cairo",
         descAr: "رحلات نقل خاصة ومريحة من أو إلى القاهرة بأمان تام.",
@@ -1001,7 +986,7 @@
         priceNum: 210
       },
       {
-        img: "images/marsa-alam.jpg",
+        img: "images_marsaalm.jpg",
         titleAr: "مرسى علم (Marsa Alam)",
         titleEn: "Marsa Alam",
         descAr: "توصيل خاص من أو إلى منتجعات وفنادق مرسى علم.",
@@ -1012,7 +997,7 @@
         priceNum: 160
       },
       {
-        img: "images/sharm.jpg",
+        img: "images_sham.jpg",
         titleAr: "شرم الشيخ (Sharm El Sheikh)",
         titleEn: "Sharm El Sheikh",
         descAr: "رحلات نقل خاصة طويلة ومريحة إلى شرم الشيخ.",
