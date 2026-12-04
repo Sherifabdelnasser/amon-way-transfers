@@ -410,6 +410,25 @@
       background-color: var(--accent-dark);
     }
 
+    .btn-outline {
+      display: inline-block;
+      background-color: #ffffff;
+      color: var(--navy);
+      border: 1.5px solid #cbd5e1;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--surface-soft);
+      border-color: var(--accent);
+    }
+
     .rating-summary {
       display: flex;
       flex-wrap: wrap;
@@ -490,6 +509,20 @@
       font-weight: bold;
     }
 
+    .sub-panel {
+      margin-top: 22px;
+      padding: 18px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .sub-panel h3 {
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -560,6 +593,30 @@
       color: var(--navy);
     }
 
+    .snippet-box {
+      margin-top: 14px;
+      background: var(--navy);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12.5px;
+    }
+
+    .snippet-box pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-top: 8px;
+      font-family: Consolas, Monaco, monospace;
+      color: #fde68a;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--success);
+    }
+
     .full-width {
       grid-column: 1 / -1;
     }
@@ -627,6 +684,7 @@
       <a href="#prices-section" class="top-btn" id="navPrices">قائمة الأسعار</a>
       <a href="#booking-section" class="top-btn" id="navBook">احجز الآن</a>
       <a href="#cities-section" class="top-btn secondary" id="navCities">الوجهات والصور</a>
+      <a href="#team-section" class="top-btn secondary" id="navTeam">فريق العمل والأفراد</a>
       <a href="#reviews-section" class="top-btn secondary" id="navReviews">آراء العملاء</a>
     </div>
   </header>
@@ -692,6 +750,103 @@
       <div class="grid-3" id="citiesGrid"></div>
     </section>
 
+    <!-- قسم فريق العمل والأفراد -->
+    <section class="box" id="team-section">
+      <div class="section-header">
+        <h2 id="teamTitle">فريق العمل والأفراد</h2>
+        <p class="section-desc" id="teamDesc">السائقون والمنسقون وفريق المرافقة لخدمة رحلاتك في الأقصر وبين المحافظات.</p>
+      </div>
+      <div class="grid-3" id="teamGrid"></div>
+    </section>
+
+    <!-- لوحة إضافة صور رحلات وأفراد من الصفحة نفسها (للأدمن) -->
+    <section class="box" id="admin-media-section">
+      <div class="section-header">
+        <h2 id="adminTitle">إضافة صور رحلات وأفراد من الصفحة</h2>
+        <p class="section-desc" id="adminDesc">أداة إدارة سريعة لإضافة رحلة جديدة أو فرد جديد بصورة مباشرة من الصفحة (محمية بكود الإدارة الافتراضي: amon2026).</p>
+      </div>
+
+      <div id="adminLockBox" class="form-grid" style="align-items: end;">
+        <div class="form-group">
+          <label for="adminPassInput" id="lblAdminPass">كود الدخول للإدارة</label>
+          <input type="password" id="adminPassInput" placeholder="أدخل كود الإدارة (amon2026)" />
+        </div>
+        <div class="form-group">
+          <button type="button" class="btn" id="unlockAdminBtn" onclick="unlockAdminPanel()">فتح لوحة إضافة الرحلات والأفراد</button>
+        </div>
+      </div>
+
+      <div id="adminUnlockedPanel" style="display: none; margin-top: 16px;">
+        <div class="sub-panel">
+          <h3 id="addTripHeading">إضافة رحلة / وجهة جديدة بصورة</h3>
+          <form id="addTripForm" class="form-grid" style="margin-top: 12px;">
+            <div class="form-group">
+              <label for="newTripTitle">اسم الرحلة أو الوجهة</label>
+              <input type="text" id="newTripTitle" placeholder="مثال: رحلة وادي الملوك الخاصة" required />
+            </div>
+            <div class="form-group">
+              <label for="newTripPrice">السعر لكل سيارة (USD)</label>
+              <input type="number" id="newTripPrice" min="1" step="0.01" placeholder="مثال: 60" required />
+            </div>
+            <div class="form-group">
+              <label for="newTripFile">اختر صورة من جهازك</label>
+              <input type="file" id="newTripFile" accept="image/*" />
+            </div>
+            <div class="form-group">
+              <label for="newTripImgName">أو اسم/رابط صورة في المستودع</label>
+              <input type="text" id="newTripImgName" placeholder="مثال: images_Luxor.jpg" />
+            </div>
+            <div class="form-group full-width">
+              <label for="newTripDesc">وصف مختصر للرحلة</label>
+              <input type="text" id="newTripDesc" placeholder="تفاصيل الرحلة أو خط السير" required />
+            </div>
+            <div class="form-group full-width">
+              <button type="submit" class="btn">إضافة الرحلة إلى الصفحة</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="sub-panel">
+          <h3 id="addMemberHeading">إضافة فرد (سائق / مرشد / عضو فريق) بصورة</h3>
+          <form id="addMemberForm" class="form-grid" style="margin-top: 12px;">
+            <div class="form-group">
+              <label for="newMemberName">اسم الفرد</label>
+              <input type="text" id="newMemberName" placeholder="مثال: محمود علي" required />
+            </div>
+            <div class="form-group">
+              <label for="newMemberRole">الدور / الصفة</label>
+              <input type="text" id="newMemberRole" placeholder="مثال: سائق رحلات طويلة" required />
+            </div>
+            <div class="form-group">
+              <label for="newMemberFile">اختر صورة الفرد من جهازك</label>
+              <input type="file" id="newMemberFile" accept="image/*" />
+            </div>
+            <div class="form-group">
+              <label for="newMemberImgName">أو اسم/رابط صورة في المستودع</label>
+              <input type="text" id="newMemberImgName" placeholder="مثال: 1796312364607.jpg" />
+            </div>
+            <div class="form-group full-width">
+              <label for="newMemberBio">نبذة مختصرة</label>
+              <input type="text" id="newMemberBio" placeholder="مثال: خبرة في طرق الصعيد والبحر الأحمر" required />
+            </div>
+            <div class="form-group full-width">
+              <button type="submit" class="btn">إضافة الفرد إلى الصفحة</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="adminExportBox" class="snippet-box" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <strong>كود الإضافة للتثبيت الدائم داخل index.html على GitHub:</strong>
+            <button type="button" class="btn-outline" onclick="copySnippet('adminExportCode', 'adminCopyStatus')">نسخ الكود</button>
+          </div>
+          <pre id="adminExportCode"></pre>
+          <div class="status-msg" id="adminCopyStatus"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- آراء وتقييمات العملاء + نموذج إرسال تقييم -->
     <section class="box" id="reviews-section">
       <div class="section-header">
         <h2 id="reviewsTitle">آراء وتقييمات العملاء</h2>
@@ -700,18 +855,57 @@
 
       <div class="rating-summary">
         <div class="rating-score">
-          <span class="score-num">4.9 / 5</span>
+          <span class="score-num" id="avgRatingScore">4.9 / 5</span>
           <div>
             <div class="stars">★★★★★</div>
             <div class="section-desc" style="font-size: 12.5px;" id="ratingBasedOn">بناءً على تجارب العملاء</div>
           </div>
         </div>
         <div class="sample-note" id="sampleNote">
-          نماذج تقييمات مقترحة — يمكنك تعديلها أو استبدالها بتقييمات عملائك الفعلية في أي وقت.
+          يمكن للعميل إضافة تقييمه مباشرة ليظهر فوراً، مع إمكانية نسخ كوده لتثبيته في الكود الأساسي.
         </div>
       </div>
 
       <div class="grid-3" id="reviewsGrid"></div>
+
+      <div class="sub-panel">
+        <h3 id="addReviewHeading">أضف تقييمك الآن</h3>
+        <p class="section-desc" style="margin-bottom: 12px;" id="addReviewDesc">شارك تجربتك مع Amon Way Transfers ليظهر تقييمك فوراً على الصفحة.</p>
+        <form id="addReviewForm" class="form-grid">
+          <div class="form-group">
+            <label for="revName" id="lblRevName">الاسم</label>
+            <input type="text" id="revName" placeholder="اكتب اسمك" required />
+          </div>
+          <div class="form-group">
+            <label for="revRoute" id="lblRevRoute">الرحلة أو المسار</label>
+            <input type="text" id="revRoute" placeholder="مثال: الأقصر ← أسوان" required />
+          </div>
+          <div class="form-group">
+            <label for="revStars" id="lblRevStars">التقييم</label>
+            <select id="revStars">
+              <option value="5">★★★★★ (5 / 5)</option>
+              <option value="4">★★★★☆ (4 / 5)</option>
+              <option value="3">★★★☆☆ (3 / 5)</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label for="revText" id="lblRevText">نص التقييم</label>
+            <textarea id="revText" rows="2" placeholder="اكتب رأيك في الخدمة والمواعيد والسيارة" required></textarea>
+          </div>
+          <div class="form-group full-width">
+            <button type="submit" class="btn" id="submitReviewBtn">إرسال التقييم وعرضه على الصفحة</button>
+          </div>
+        </form>
+
+        <div id="reviewExportBox" class="snippet-box" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <strong>كود التقييم لإضافته داخل reviewsData في index.html:</strong>
+            <button type="button" class="btn-outline" onclick="copySnippet('reviewExportCode', 'reviewCopyStatus')">نسخ كود التقييم</button>
+          </div>
+          <pre id="reviewExportCode"></pre>
+          <div class="status-msg" id="reviewCopyStatus"></div>
+        </div>
+      </div>
     </section>
 
     <section class="box" id="booking-section">
@@ -801,7 +995,14 @@
     const whatsappNumber = "201008663408";
     const instaPayNumber = "01008663408";
     const instaPayName = "Sherif abd elnasser";
+    const adminPasscode = "amon2026";
     const depositRate = 0.20;
+    const STORAGE_KEYS = {
+      reviews: "amon_custom_reviews_v1",
+      trips: "amon_custom_trips_v1",
+      team: "amon_custom_team_v1"
+    };
+
     let currentLang = "ar";
     let activeTotalUsd = 0;
 
@@ -1009,12 +1210,25 @@
       }
     ];
 
+    const teamData = [
+      {
+        img: "1796312364607.jpg",
+        nameAr: "شريف عبدالناصر",
+        nameEn: "Sherif Abd Elnasser",
+        roleAr: "تنسيق الرحلات والنقل الخاص",
+        roleEn: "Transfers & Tour Coordination",
+        bioAr: "متابعة الحجوزات وتجهيز رحلات الأقصر وبين المحافظات بأعلى درجات الالتزام.",
+        bioEn: "Coordinating Luxor and intercity transfers with punctual, attentive support."
+      }
+    ];
+
     const reviewsData = [
       {
         nameAr: "أحمد محمود",
         nameEn: "Ahmed Mahmoud",
         routeAr: "الأقصر ← الغردقة",
         routeEn: "Luxor → Hurghada",
+        stars: 5,
         textAr: "الرحلة من الأقصر للغردقة كانت مريحة جداً والالتزام بالموعد ممتاز، والسعر كان واضحاً من البداية للسيارة بالكامل.",
         textEn: "The transfer from Luxor to Hurghada was smooth, punctual, and clearly priced per vehicle from the start.",
         footerAr: "تجربة نقل بين المدن",
@@ -1025,6 +1239,7 @@
         nameEn: "Sarah Hassan",
         routeAr: "جولة الأقصر",
         routeEn: "Luxor Tour",
+        stars: 5,
         textAr: "أخذنا جولة البر الشرقي والغربي وكانت منظمة ومريحة جداً مع الأسرة، والحجز عبر واتساب تم بسرعة وسهولة.",
         textEn: "Our East and West Bank family tour was well-paced and comfortable, with fast WhatsApp confirmation.",
         footerAr: "تجربة جولة سياحية",
@@ -1035,12 +1250,43 @@
         nameEn: "Karim Adel",
         routeAr: "مطار الأقصر ← الفندق",
         routeEn: "Luxor Airport → Hotel",
+        stars: 5,
         textAr: "استقبال دقيق عند الوصول وتواصل واضح قبل الرحلة، تجربة موثوقة ومناسبة للعائلات والمسافرين.",
         textEn: "Timely pickup on arrival and clear communication beforehand—dependable for families and solo travelers.",
         footerAr: "تجربة توصيل مطار",
         footerEn: "Airport Transfer"
       }
     ];
+
+    function loadStoredArray(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveStoredArray(key, arr) {
+      try {
+        localStorage.setItem(key, JSON.stringify(arr));
+      } catch (err) {
+        // تجاهل خطأ امتلاء التخزين المحلي للصور الكبيرة إن وُجد
+      }
+    }
+
+    function getAllCities() {
+      return [...citiesData, ...loadStoredArray(STORAGE_KEYS.trips)];
+    }
+
+    function getAllTeam() {
+      return [...teamData, ...loadStoredArray(STORAGE_KEYS.team)];
+    }
+
+    function getAllReviews() {
+      return [...reviewsData, ...loadStoredArray(STORAGE_KEYS.reviews)];
+    }
 
     const uiText = {
       ar: {
@@ -1054,6 +1300,7 @@
         navPrices: "قائمة الأسعار",
         navBook: "احجز الآن",
         navCities: "الوجهات والصور",
+        navTeam: "فريق العمل والأفراد",
         navReviews: "آراء العملاء",
         hl1Title: "سعر واضح لكل سيارة",
         hl1Desc: "بدون مفاجآت أو حساب إضافي للراكب",
@@ -1079,10 +1326,19 @@
         bookNow: "احجز الآن",
         citiesTitle: "صور المدن والوجهات",
         citiesDesc: "استعرض الوجهات الرئيسية المتاحة للحجز والنقل الخاص.",
+        teamTitle: "فريق العمل والأفراد",
+        teamDesc: "السائقون والمنسقون وفريق المرافقة لخدمة رحلاتك في الأقصر وبين المحافظات.",
         reviewsTitle: "آراء وتقييمات العملاء",
         reviewsDesc: "انطباعات المسافرين حول سهولة الحجز والالتزام بالمواعيد وراحة التنقل.",
         ratingBasedOn: "بناءً على تجارب العملاء",
-        sampleNote: "نماذج تقييمات مقترحة — يمكنك تعديلها أو استبدالها بتقييمات عملائك الفعلية في أي وقت.",
+        sampleNote: "يمكن للعميل إضافة تقييمه مباشرة ليظهر فوراً، مع إمكانية نسخ كوده لتثبيته في الكود الأساسي.",
+        addReviewHeading: "أضف تقييمك الآن",
+        addReviewDesc: "شارك تجربتك مع Amon Way Transfers ليظهر تقييمك فوراً على الصفحة.",
+        lblRevName: "الاسم",
+        lblRevRoute: "الرحلة أو المسار",
+        lblRevStars: "التقييم",
+        lblRevText: "نص التقييم",
+        submitReviewBtn: "إرسال التقييم وعرضه على الصفحة",
         bookingTitle: "نموذج الحجز المباشر",
         bookingDesc: "املأ بيانات رحلتك وسيتم تجهيز رسالة الحجز شاملة مقدم الـ 20% عبر InstaPay وإرسالها مباشرة إلى واتساب.",
         lblName: "الاسم الكامل",
@@ -1121,6 +1377,7 @@
         navPrices: "Price List",
         navBook: "Book Now",
         navCities: "Destinations",
+        navTeam: "Team & Members",
         navReviews: "Reviews",
         hl1Title: "Fixed Price Per Vehicle",
         hl1Desc: "Transparent USD rates per vehicle, not per passenger",
@@ -1146,10 +1403,19 @@
         bookNow: "Book Now",
         citiesTitle: "Destinations & Cities",
         citiesDesc: "Explore key destinations available for private transfers and tours.",
+        teamTitle: "Team & Members",
+        teamDesc: "Drivers and coordinators supporting your trips in Luxor and across cities.",
         reviewsTitle: "Customer Reviews",
         reviewsDesc: "Traveler feedback on booking ease, punctuality, and comfort.",
         ratingBasedOn: "Based on traveler experiences",
-        sampleNote: "Sample review cards — replace or edit with verified customer reviews anytime.",
+        sampleNote: "Customers can submit reviews directly on the page and copy the code snippet to save permanently.",
+        addReviewHeading: "Submit Your Review",
+        addReviewDesc: "Share your experience with Amon Way Transfers to display it immediately.",
+        lblRevName: "Your Name",
+        lblRevRoute: "Trip or Route",
+        lblRevStars: "Rating",
+        lblRevText: "Review Comment",
+        submitReviewBtn: "Submit & Display Review",
         bookingTitle: "Direct Booking Request",
         bookingDesc: "Fill in your trip details to open a ready-to-send booking message on WhatsApp with the 20% InstaPay deposit.",
         lblName: "Full Name",
@@ -1206,12 +1472,13 @@
 
     function syncDepositFromDestination() {
       const destVal = document.getElementById("destination").value.trim().toLowerCase();
-      const matched = pricesData.find(item =>
-        item.bookingValue.toLowerCase() === destVal ||
-        item.titleEn.toLowerCase() === destVal ||
-        item.titleAr.toLowerCase() === destVal
+      const allTrips = [...pricesData, ...getAllCities()];
+      const matched = allTrips.find(item =>
+        (item.bookingValue && item.bookingValue.toLowerCase() === destVal) ||
+        (item.titleEn && item.titleEn.toLowerCase() === destVal) ||
+        (item.titleAr && item.titleAr.toLowerCase() === destVal)
       );
-      if (matched) {
+      if (matched && typeof matched.priceNum === "number") {
         activeTotalUsd = matched.priceNum;
         document.getElementById("customTotalUsd").value = matched.priceNum;
       }
@@ -1220,9 +1487,24 @@
 
     function populateDatalist() {
       const datalist = document.getElementById("tripsDatalist");
-      datalist.innerHTML = pricesData
-        .map(item => `<option value="${item.bookingValue}"></option>`)
+      const allTrips = [...pricesData, ...getAllCities()];
+      const uniqueValues = [...new Set(allTrips.map(item => item.bookingValue).filter(Boolean))];
+      datalist.innerHTML = uniqueValues
+        .map(val => `<option value="${val.replace(/"/g, "&quot;")}"></option>`)
         .join("");
+    }
+
+    function renderStars(count) {
+      const safe = Math.min(5, Math.max(1, Number(count) || 5));
+      return "★".repeat(safe) + "☆".repeat(5 - safe);
+    }
+
+    function updateRatingAverage() {
+      const list = getAllReviews();
+      if (!list.length) return;
+      const sum = list.reduce((acc, item) => acc + (Number(item.stars) || 5), 0);
+      const avg = (sum / list.length).toFixed(1);
+      document.getElementById("avgRatingScore").textContent = `${avg} / 5`;
     }
 
     function renderSections() {
@@ -1254,32 +1536,182 @@
       }).join("");
 
       const citiesGrid = document.getElementById("citiesGrid");
-      citiesGrid.innerHTML = citiesData.map(city => `
+      citiesGrid.innerHTML = getAllCities().map(city => `
         <div class="card-item">
           <img src="${city.img}" onerror="this.src='1796312364607.jpg'" alt="${currentLang === "ar" ? city.titleAr : city.titleEn}" />
           <div class="card-body">
             <h3>${currentLang === "ar" ? city.titleAr : city.titleEn}</h3>
             <p>${currentLang === "ar" ? city.descAr : city.descEn}</p>
-            <button type="button" class="btn" onclick="quickBook('${city.bookingValue.replace(/'/g, "\\'")}', ${city.priceNum})">${currentLang === "ar" ? city.btnAr : city.btnEn}</button>
+            <button type="button" class="btn" onclick="quickBook('${(city.bookingValue || city.titleEn).replace(/'/g, "\\'")}', ${city.priceNum || 0})">${currentLang === "ar" ? city.btnAr : city.btnEn}</button>
+          </div>
+        </div>
+      `).join("");
+
+      const teamGrid = document.getElementById("teamGrid");
+      teamGrid.innerHTML = getAllTeam().map(member => `
+        <div class="card-item">
+          <img src="${member.img}" onerror="this.src='1796312364607.jpg'" alt="${currentLang === "ar" ? member.nameAr : member.nameEn}" />
+          <div class="card-body">
+            <span class="card-tag">${currentLang === "ar" ? member.roleAr : member.roleEn}</span>
+            <h3>${currentLang === "ar" ? member.nameAr : member.nameEn}</h3>
+            <p>${currentLang === "ar" ? member.bioAr : member.bioEn}</p>
           </div>
         </div>
       `).join("");
 
       const reviewsGrid = document.getElementById("reviewsGrid");
-      reviewsGrid.innerHTML = reviewsData.map(rev => `
+      reviewsGrid.innerHTML = getAllReviews().map(rev => `
         <article class="review-card">
           <div>
             <div class="review-top">
               <span class="reviewer-name">${currentLang === "ar" ? rev.nameAr : rev.nameEn}</span>
               <span class="review-route">${currentLang === "ar" ? rev.routeAr : rev.routeEn}</span>
             </div>
-            <div class="stars" style="margin-bottom: 8px;">★★★★★</div>
+            <div class="stars" style="margin-bottom: 8px;">${renderStars(rev.stars || 5)}</div>
             <p class="review-text">"${currentLang === "ar" ? rev.textAr : rev.textEn}"</p>
           </div>
           <div class="review-footer">${currentLang === "ar" ? rev.footerAr : rev.footerEn}</div>
         </article>
       `).join("");
+
+      updateRatingAverage();
     }
+
+    function readImageSource(fileInput, fallbackText) {
+      return new Promise(resolve => {
+        const file = fileInput && fileInput.files && fileInput.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => resolve(fallbackText || "1796312364607.jpg");
+          reader.readAsDataURL(file);
+        } else {
+          resolve((fallbackText || "").trim() || "1796312364607.jpg");
+        }
+      });
+    }
+
+    function unlockAdminPanel() {
+      const entered = document.getElementById("adminPassInput").value.trim();
+      if (entered === adminPasscode) {
+        document.getElementById("adminLockBox").style.display = "none";
+        document.getElementById("adminUnlockedPanel").style.display = "block";
+      } else {
+        alert(currentLang === "ar" ? "كود الإدارة غير صحيح." : "Incorrect admin passcode.");
+      }
+    }
+
+    function showExportBox(boxId, codeId, statusId, codeText) {
+      document.getElementById(boxId).style.display = "block";
+      document.getElementById(codeId).textContent = codeText;
+      document.getElementById(statusId).textContent = "";
+    }
+
+    function copySnippet(codeId, statusId) {
+      const text = document.getElementById(codeId).textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          document.getElementById(statusId).textContent =
+            currentLang === "ar" ? "تم نسخ الكود بنجاح." : "Code copied to clipboard.";
+        });
+      }
+    }
+
+    document.getElementById("addTripForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const title = document.getElementById("newTripTitle").value.trim();
+      const priceNum = parseFloat(document.getElementById("newTripPrice").value);
+      const desc = document.getElementById("newTripDesc").value.trim();
+      const fileInput = document.getElementById("newTripFile");
+      const manualImg = document.getElementById("newTripImgName").value.trim();
+      const imgSrc = await readImageSource(fileInput, manualImg);
+
+      const safePrice = isNaN(priceNum) || priceNum < 0 ? 0 : priceNum;
+      const newCity = {
+        img: imgSrc,
+        titleAr: title,
+        titleEn: title,
+        descAr: desc,
+        descEn: desc,
+        btnAr: "احجز هذه الرحلة",
+        btnEn: "Book This Trip",
+        bookingValue: `${title} ($${safePrice})`,
+        priceNum: safePrice
+      };
+
+      const saved = loadStoredArray(STORAGE_KEYS.trips);
+      saved.push(newCity);
+      saveStoredArray(STORAGE_KEYS.trips, saved);
+
+      populateDatalist();
+      renderSections();
+      this.reset();
+
+      const repoImg = manualImg || "images_Luxor.jpg";
+      const snippet = JSON.stringify({ ...newCity, img: repoImg }, null, 2) + ",";
+      showExportBox("adminExportBox", "adminExportCode", "adminCopyStatus", snippet);
+    });
+
+    document.getElementById("addMemberForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("newMemberName").value.trim();
+      const role = document.getElementById("newMemberRole").value.trim();
+      const bio = document.getElementById("newMemberBio").value.trim();
+      const fileInput = document.getElementById("newMemberFile");
+      const manualImg = document.getElementById("newMemberImgName").value.trim();
+      const imgSrc = await readImageSource(fileInput, manualImg);
+
+      const newMember = {
+        img: imgSrc,
+        nameAr: name,
+        nameEn: name,
+        roleAr: role,
+        roleEn: role,
+        bioAr: bio,
+        bioEn: bio
+      };
+
+      const saved = loadStoredArray(STORAGE_KEYS.team);
+      saved.push(newMember);
+      saveStoredArray(STORAGE_KEYS.team, saved);
+
+      renderSections();
+      this.reset();
+
+      const repoImg = manualImg || "1796312364607.jpg";
+      const snippet = JSON.stringify({ ...newMember, img: repoImg }, null, 2) + ",";
+      showExportBox("adminExportBox", "adminExportCode", "adminCopyStatus", snippet);
+    });
+
+    document.getElementById("addReviewForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("revName").value.trim();
+      const route = document.getElementById("revRoute").value.trim();
+      const stars = parseInt(document.getElementById("revStars").value, 10) || 5;
+      const text = document.getElementById("revText").value.trim();
+
+      const newReview = {
+        nameAr: name,
+        nameEn: name,
+        routeAr: route,
+        routeEn: route,
+        stars,
+        textAr: text,
+        textEn: text,
+        footerAr: "تقييم عميل",
+        footerEn: "Customer Review"
+      };
+
+      const saved = loadStoredArray(STORAGE_KEYS.reviews);
+      saved.push(newReview);
+      saveStoredArray(STORAGE_KEYS.reviews, saved);
+
+      renderSections();
+      this.reset();
+
+      const snippet = JSON.stringify(newReview, null, 2) + ",";
+      showExportBox("reviewExportBox", "reviewExportCode", "reviewCopyStatus", snippet);
+    });
 
     function applyLanguage(lang) {
       currentLang = lang;
@@ -1297,6 +1729,7 @@
       document.getElementById("navPrices").textContent = t.navPrices;
       document.getElementById("navBook").textContent = t.navBook;
       document.getElementById("navCities").textContent = t.navCities;
+      document.getElementById("navTeam").textContent = t.navTeam;
       document.getElementById("navReviews").textContent = t.navReviews;
 
       document.getElementById("hl1Title").textContent = t.hl1Title;
@@ -1323,10 +1756,20 @@
       document.getElementById("citiesTitle").textContent = t.citiesTitle;
       document.getElementById("citiesDesc").textContent = t.citiesDesc;
 
+      document.getElementById("teamTitle").textContent = t.teamTitle;
+      document.getElementById("teamDesc").textContent = t.teamDesc;
+
       document.getElementById("reviewsTitle").textContent = t.reviewsTitle;
       document.getElementById("reviewsDesc").textContent = t.reviewsDesc;
       document.getElementById("ratingBasedOn").textContent = t.ratingBasedOn;
       document.getElementById("sampleNote").textContent = t.sampleNote;
+      document.getElementById("addReviewHeading").textContent = t.addReviewHeading;
+      document.getElementById("addReviewDesc").textContent = t.addReviewDesc;
+      document.getElementById("lblRevName").textContent = t.lblRevName;
+      document.getElementById("lblRevRoute").textContent = t.lblRevRoute;
+      document.getElementById("lblRevStars").textContent = t.lblRevStars;
+      document.getElementById("lblRevText").textContent = t.lblRevText;
+      document.getElementById("submitReviewBtn").textContent = t.submitReviewBtn;
 
       document.getElementById("bookingTitle").textContent = t.bookingTitle;
       document.getElementById("bookingDesc").textContent = t.bookingDesc;
