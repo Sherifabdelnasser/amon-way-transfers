@@ -212,7 +212,7 @@
       border-radius: 10px;
       font-size: 14px;
       font-weight: bold;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     html[dir="rtl"] .sub-note {
@@ -221,6 +221,20 @@
 
     html[dir="ltr"] .sub-note {
       border-left: 4px solid var(--accent);
+    }
+
+    .instapay-info-banner {
+      background-color: var(--surface-soft);
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 13.8px;
+      color: var(--navy);
+    }
+
+    .instapay-info-banner strong {
+      color: var(--accent-dark);
     }
 
     /* الصورة الرئيسية */
@@ -349,7 +363,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .price-tag {
@@ -366,6 +380,20 @@
       font-size: 12px;
       color: var(--muted);
       font-weight: bold;
+    }
+
+    .deposit-breakdown-mini {
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .deposit-breakdown-mini span {
+      display: block;
     }
 
     .btn {
@@ -502,6 +530,44 @@
       border-color: var(--accent);
     }
 
+    .deposit-summary-box {
+      background: var(--surface-soft);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .deposit-summary-box h3 {
+      font-size: 16px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 14px;
+    }
+
+    .summary-line.main-deposit {
+      background: var(--accent-soft);
+      color: #92400e;
+      font-weight: bold;
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin: 6px 0;
+    }
+
+    .instapay-account-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 13.5px;
+      color: var(--navy);
+    }
+
     .full-width {
       grid-column: 1 / -1;
     }
@@ -618,10 +684,13 @@
     <section class="box" id="prices-section">
       <div class="section-header">
         <h2 id="pricesTitle">Transportation & Private Tours – Price List</h2>
-        <p class="section-desc" id="pricesDesc">اختر الرحلة المناسبة لك واضغط «احجز الآن» ليتم تعبئة وجهتك تلقائياً في نموذج الحجز.</p>
+        <p class="section-desc" id="pricesDesc">اختر الرحلة المناسبة لك واضغط «احجز الآن» ليتم تعبئة وجهتك وحساب 20% مقدم حجز تلقائياً في نموذج الحجز.</p>
       </div>
       <div class="sub-note" id="pricesNote">
         جميع الأسعار بالدولار الأمريكي (USD) وهي لكل سيارة بالكامل وليس لكل راكب — All prices are per vehicle, not per passenger.
+      </div>
+      <div class="instapay-info-banner" id="instapayPolicyBanner">
+        <strong>مقدم الحجز (20% عبر InstaPay):</strong> يتم تحويل 20% من قيمة الرحلة على رقم <strong>01008663408</strong> باسم <strong>Sherif abd elnasser</strong> لتأكيد الحجز، ويتبقى <strong>80%</strong> يُسدّد لاحقاً.
       </div>
 
       <div class="grid-3" id="pricesGrid"></div>
@@ -663,7 +732,7 @@
     <section class="box" id="booking-section">
       <div class="section-header">
         <h2 id="bookingTitle">نموذج الحجز المباشر</h2>
-        <p class="section-desc" id="bookingDesc">املأ بيانات رحلتك وسيتم تجهيز رسالة الحجز وإرسالها مباشرة إلى واتساب.</p>
+        <p class="section-desc" id="bookingDesc">املأ بيانات رحلتك وسيتم تجهيز رسالة الحجز شاملة مقدم الـ 20% عبر InstaPay وإرسالها مباشرة إلى واتساب.</p>
       </div>
       <form id="bookingForm" class="form-grid">
         <div class="form-group">
@@ -678,7 +747,8 @@
 
         <div class="form-group">
           <label for="destination" id="lblDestination">الرحلة أو الوجهة المطلوبة</label>
-          <input type="text" id="destination" placeholder="اختر رحلة من القائمة أو اكتب وجهتك" required />
+          <input type="text" id="destination" list="tripsDatalist" placeholder="اختر رحلة من القائمة أو اكتب وجهتك" oninput="syncDepositFromDestination()" required />
+          <datalist id="tripsDatalist"></datalist>
         </div>
 
         <div class="form-group">
@@ -693,6 +763,33 @@
             <option value="3-4" id="opt2">3 - 4 ركاب</option>
             <option value="5-7" id="opt3">5 - 7 ركاب (عائلة)</option>
           </select>
+        </div>
+
+        <div class="form-group">
+          <label for="customTotalUsd" id="lblCustomTotal">إجمالي الرحلة المحدد (USD - اختياري لتعديل السعر يدوياً)</label>
+          <input type="number" id="customTotalUsd" min="0" step="0.01" placeholder="يُحتسب تلقائياً عند اختيار رحلة" oninput="updateDepositBox()" />
+        </div>
+
+        <div class="form-group full-width">
+          <div class="deposit-summary-box">
+            <h3 id="summaryHeading">تفاصيل مقدم الحجز عبر InstaPay (20%)</h3>
+            <div class="summary-line">
+              <span id="sumTotalLabel">السعر الإجمالي للرحلة:</span>
+              <strong id="sumTotalValue">$0</strong>
+            </div>
+            <div class="summary-line main-deposit">
+              <span id="sumDepositLabel">مقدم الحجز المطلوب الآن (20% InstaPay):</span>
+              <strong id="sumDepositValue">$0</strong>
+            </div>
+            <div class="summary-line">
+              <span id="sumRemainingLabel">المتبقي (80% يُسدّد لاحقاً):</span>
+              <strong id="sumRemainingValue">$0</strong>
+            </div>
+            <div class="instapay-account-box" id="instaAccountText">
+              <div><strong>InstaPay:</strong> <span dir="ltr">01008663408</span> — <strong>Sherif abd elnasser</strong></div>
+              <small id="instaReceiptNote">يرجى إرسال صورة إيصال التحويل عبر واتساب لتأكيد الحجز.</small>
+            </div>
+          </div>
         </div>
 
         <div class="form-group full-width">
@@ -717,7 +814,11 @@
 
   <script>
     const whatsappNumber = "201008663408";
+    const instaPayNumber = "01008663408";
+    const instaPayName = "Sherif abd elnasser";
+    const depositRate = 0.20;
     let currentLang = "ar";
+    let activeTotalUsd = 0;
 
     const pricesData = [
       {
@@ -728,6 +829,7 @@
         descAr: "توصيل من مطار الأقصر إلى فنادق البر الشرقي.",
         descEn: "Private transfer from Luxor Airport to East Bank hotels.",
         price: "$25",
+        priceNum: 25,
         bookingValue: "Luxor Airport to East Bank Hotels ($25)"
       },
       {
@@ -738,6 +840,7 @@
         descAr: "توصيل من مطار الأقصر إلى فنادق البر الغربي.",
         descEn: "Private transfer from Luxor Airport to West Bank hotels.",
         price: "$30",
+        priceNum: 30,
         bookingValue: "Luxor Airport to West Bank Hotels ($30)"
       },
       {
@@ -748,6 +851,7 @@
         descAr: "تنقلات وتوصيلات خاصة داخل مدينة الأقصر.",
         descEn: "Flexible private point-to-point transfers within Luxor.",
         price: "$20",
+        priceNum: 20,
         bookingValue: "Transfers داخل Luxor ($20)"
       },
       {
@@ -758,6 +862,7 @@
         descAr: "جولة سياحية شاملة لمعالم البر الشرقي والبر الغربي في الأقصر.",
         descEn: "Full-day private tour covering Luxor East and West Bank highlights.",
         price: "$50",
+        priceNum: 50,
         bookingValue: "East Bank & West Bank Tour ($50)"
       },
       {
@@ -768,6 +873,7 @@
         descAr: "رحلة ذهاب وعودة إلى معبد دندرة.",
         descEn: "Private round-trip excursion from Luxor to Dendera Temple.",
         price: "$50",
+        priceNum: 50,
         bookingValue: "Dendera Temple Round Trip ($50)"
       },
       {
@@ -778,6 +884,7 @@
         descAr: "رحلة سياحية إلى معبدي دندرة وأبيدوس.",
         descEn: "Private day trip visiting both Dendera and Abydos temples.",
         price: "$100",
+        priceNum: 100,
         bookingValue: "Dendera & Abydos Tour ($100)"
       },
       {
@@ -788,6 +895,7 @@
         descAr: "رحلة ذهاب وعودة إلى إدفو.",
         descEn: "Private round-trip transfer and excursion to Edfu.",
         price: "$70",
+        priceNum: 70,
         bookingValue: "Edfu Round Trip ($70)"
       },
       {
@@ -798,6 +906,7 @@
         descAr: "رحلة ذهاب وعودة من الأقصر إلى أسوان.",
         descEn: "Private round-trip journey between Luxor and Aswan.",
         price: "$120",
+        priceNum: 120,
         bookingValue: "Aswan Round Trip ($120)"
       },
       {
@@ -808,6 +917,7 @@
         descAr: "توصيل خاص من أو إلى الغردقة.",
         descEn: "Direct private transfer between Luxor and Hurghada resorts.",
         price: "$110",
+        priceNum: 110,
         bookingValue: "Hurghada Transfer ($110)"
       },
       {
@@ -818,6 +928,7 @@
         descAr: "توصيل خاص من أو إلى القاهرة.",
         descEn: "Long-distance private transfer to or from Cairo.",
         price: "$210",
+        priceNum: 210,
         bookingValue: "Cairo Transfer ($210)"
       },
       {
@@ -828,6 +939,7 @@
         descAr: "توصيل خاص من أو إلى منتجعات وفنادق مرسى علم.",
         descEn: "Direct private transfer to or from Marsa Alam hotels.",
         price: "$160",
+        priceNum: 160,
         bookingValue: "Marsa Alam Transfer ($160)"
       },
       {
@@ -838,70 +950,77 @@
         descAr: "رحلات نقل خاصة طويلة ومريحة إلى شرم الشيخ.",
         descEn: "Private long-distance transfer to Sharm El Sheikh.",
         price: "$300",
+        priceNum: 300,
         bookingValue: "Sharm El Sheikh Transfer ($300)"
       }
     ];
 
     const citiesData = [
       {
-        img: "luxor.jpg",
+        img: "images/luxor.jpg",
         titleAr: "الأقصر (Luxor)",
         titleEn: "Luxor",
         descAr: "البر الشرقي والغربي، المعابد الفرعونية، دندرة، أبيدوس وإدفو.",
         descEn: "East & West Bank temples, Dendera, Abydos, and Edfu.",
         btnAr: "احجز رحلة للأقصر",
         btnEn: "Book Luxor Trip",
-        bookingValue: "East Bank & West Bank Tour ($50)"
+        bookingValue: "East Bank & West Bank Tour ($50)",
+        priceNum: 50
       },
       {
-        img: "aswan.jpg",
+        img: "images/aswan.jpg",
         titleAr: "أسوان (Aswan)",
         titleEn: "Aswan",
         descAr: "رحلات ذهاب وعودة مريحة من الأقصر إلى أسوان ومعالمها.",
         descEn: "Comfortable round-trip transfers between Luxor and Aswan.",
         btnAr: "احجز رحلة لأسوان",
         btnEn: "Book Aswan Trip",
-        bookingValue: "Aswan Round Trip ($120)"
+        bookingValue: "Aswan Round Trip ($120)",
+        priceNum: 120
       },
       {
-        img: "hurghada.jpg",
+        img: "images/hurghada.jpg",
         titleAr: "الغردقة (Hurghada)",
         titleEn: "Hurghada",
         descAr: "توصيل خاص ومباشر بين الأقصر والغردقة وفنادق البحر الأحمر.",
         descEn: "Direct private transfers between Luxor and Red Sea resorts in Hurghada.",
         btnAr: "احجز رحلة للغردقة",
         btnEn: "Book Hurghada Transfer",
-        bookingValue: "Hurghada Transfer ($110)"
+        bookingValue: "Hurghada Transfer ($110)",
+        priceNum: 110
       },
       {
-        img: "cairo.jpg",
+        img: "images/cairo.jpg",
         titleAr: "القاهرة (Cairo)",
         titleEn: "Cairo",
         descAr: "رحلات نقل خاصة ومريحة من أو إلى القاهرة بأمان تام.",
         descEn: "Safe and comfortable private transfers to or from Cairo.",
         btnAr: "احجز رحلة للقاهرة",
         btnEn: "Book Cairo Transfer",
-        bookingValue: "Cairo Transfer ($210)"
+        bookingValue: "Cairo Transfer ($210)",
+        priceNum: 210
       },
       {
-        img: "marsa-alam.jpg",
+        img: "images/marsa-alam.jpg",
         titleAr: "مرسى علم (Marsa Alam)",
         titleEn: "Marsa Alam",
         descAr: "توصيل خاص من أو إلى منتجعات وفنادق مرسى علم.",
         descEn: "Private point-to-point transfers to or from Marsa Alam resorts.",
         btnAr: "احجز رحلة لمرسى علم",
         btnEn: "Book Marsa Alam Transfer",
-        bookingValue: "Marsa Alam Transfer ($160)"
+        bookingValue: "Marsa Alam Transfer ($160)",
+        priceNum: 160
       },
       {
-        img: "sharm.jpg",
+        img: "images/sharm.jpg",
         titleAr: "شرم الشيخ (Sharm El Sheikh)",
         titleEn: "Sharm El Sheikh",
         descAr: "رحلات نقل خاصة طويلة ومريحة إلى شرم الشيخ.",
         descEn: "Reliable private transfers to Sharm El Sheikh.",
         btnAr: "احجز رحلة لشرم الشيخ",
         btnEn: "Book Sharm El Sheikh Transfer",
-        bookingValue: "Sharm El Sheikh Transfer ($300)"
+        bookingValue: "Sharm El Sheikh Transfer ($300)",
+        priceNum: 300
       }
     ];
 
@@ -966,9 +1085,12 @@
         feat3: "نقل خاص إلى أسوان والغردقة والقاهرة ومرسى علم وشرم الشيخ",
         aboutCtaBtn: "ابدأ حجز رحلتك الآن",
         pricesTitle: "Transportation & Private Tours – Price List",
-        pricesDesc: "اختر الرحلة المناسبة لك واضغط «احجز الآن» ليتم تعبئة وجهتك تلقائياً في نموذج الحجز.",
+        pricesDesc: "اختر الرحلة المناسبة لك واضغط «احجز الآن» ليتم تعبئة وجهتك وحساب 20% مقدم حجز تلقائياً في نموذج الحجز.",
         pricesNote: "جميع الأسعار بالدولار الأمريكي (USD) وهي لكل سيارة بالكامل وليس لكل راكب — All prices are per vehicle, not per passenger.",
+        instapayPolicyBanner: "<strong>مقدم الحجز (20% عبر InstaPay):</strong> يتم تحويل 20% من قيمة الرحلة على رقم <strong>01008663408</strong> باسم <strong>Sherif abd elnasser</strong> لتأكيد الحجز، ويتبقى <strong>80%</strong> يُسدّد لاحقاً.",
         perCar: "لكل سيارة",
+        depositLinePrefix: "مقدم 20% (InstaPay): ",
+        remainingLinePrefix: "المتبقي 80%: ",
         bookNow: "احجز الآن",
         citiesTitle: "صور المدن والوجهات",
         citiesDesc: "استعرض الوجهات الرئيسية المتاحة للحجز والنقل الخاص.",
@@ -977,7 +1099,7 @@
         ratingBasedOn: "بناءً على تجارب العملاء",
         sampleNote: "نماذج تقييمات مقترحة — يمكنك تعديلها أو استبدالها بتقييمات عملائك الفعلية في أي وقت.",
         bookingTitle: "نموذج الحجز المباشر",
-        bookingDesc: "املأ بيانات رحلتك وسيتم تجهيز رسالة الحجز وإرسالها مباشرة إلى واتساب.",
+        bookingDesc: "املأ بيانات رحلتك وسيتم تجهيز رسالة الحجز شاملة مقدم الـ 20% عبر InstaPay وإرسالها مباشرة إلى واتساب.",
         lblName: "الاسم الكامل",
         phName: "اكتب اسمك",
         lblPickup: "نقطة الانطلاق",
@@ -990,6 +1112,13 @@
         opt1: "1 - 2 ركاب",
         opt2: "3 - 4 ركاب",
         opt3: "5 - 7 ركاب (عائلة)",
+        lblCustomTotal: "إجمالي الرحلة المحدد (USD - اختياري لتعديل السعر يدوياً)",
+        phCustomTotal: "يُحتسب تلقائياً عند اختيار رحلة",
+        summaryHeading: "تفاصيل مقدم الحجز عبر InstaPay (20%)",
+        sumTotalLabel: "السعر الإجمالي للرحلة:",
+        sumDepositLabel: "مقدم الحجز المطلوب الآن (20% InstaPay):",
+        sumRemainingLabel: "المتبقي (80% يُسدّد لاحقاً):",
+        instaReceiptNote: "يرجى إرسال صورة إيصال التحويل عبر واتساب لتأكيد الحجز.",
         lblNotes: "ملاحظات إضافية",
         phNotes: "أي تفاصيل إضافية مثل رقم الرحلة أو الحقائب",
         submitBtn: "إرسال طلب الحجز عبر واتساب",
@@ -1023,9 +1152,12 @@
         feat3: "Private transfers to Aswan, Hurghada, Cairo, Marsa Alam & Sharm El Sheikh",
         aboutCtaBtn: "Start Your Booking",
         pricesTitle: "Transportation & Private Tours – Price List",
-        pricesDesc: "Select your route and click Book Now to pre-fill your destination in the booking form.",
+        pricesDesc: "Select your route and click Book Now to fill your destination and calculate the 20% deposit automatically.",
         pricesNote: "All prices are in USD and apply per vehicle, not per passenger — جميع الأسعار بالدولار الأمريكي وهي لكل سيارة بالكامل وليس لكل راكب.",
+        instapayPolicyBanner: "<strong>20% Deposit via InstaPay:</strong> Transfer 20% of the trip total to <strong>01008663408</strong> (Name: <strong>Sherif abd elnasser</strong>) to confirm booking; the remaining <strong>80%</strong> is paid later.",
         perCar: "Per Vehicle",
+        depositLinePrefix: "20% Deposit (InstaPay): ",
+        remainingLinePrefix: "Remaining 80%: ",
         bookNow: "Book Now",
         citiesTitle: "Destinations & Cities",
         citiesDesc: "Explore key destinations available for private transfers and tours.",
@@ -1034,7 +1166,7 @@
         ratingBasedOn: "Based on traveler experiences",
         sampleNote: "Sample review cards — replace or edit with verified customer reviews anytime.",
         bookingTitle: "Direct Booking Request",
-        bookingDesc: "Fill in your trip details to open a ready-to-send booking message on WhatsApp.",
+        bookingDesc: "Fill in your trip details to open a ready-to-send booking message on WhatsApp with the 20% InstaPay deposit.",
         lblName: "Full Name",
         phName: "Enter your name",
         lblPickup: "Pickup Location",
@@ -1047,6 +1179,13 @@
         opt1: "1 - 2 Passengers",
         opt2: "3 - 4 Passengers",
         opt3: "5 - 7 Passengers (Family)",
+        lblCustomTotal: "Trip Total (USD - Optional manual override)",
+        phCustomTotal: "Auto-filled when choosing a trip",
+        summaryHeading: "InstaPay Deposit Breakdown (20%)",
+        sumTotalLabel: "Total Trip Price:",
+        sumDepositLabel: "Deposit Due Now (20% InstaPay):",
+        sumRemainingLabel: "Remaining Balance (80% later):",
+        instaReceiptNote: "Please send a screenshot of the transfer receipt via WhatsApp to confirm your booking.",
         lblNotes: "Additional Notes",
         phNotes: "Flight number, luggage details, or special requests",
         submitBtn: "Send Booking Request via WhatsApp",
@@ -1055,26 +1194,79 @@
       }
     };
 
+    function formatUsd(amount) {
+      const clean = Number.isInteger(amount) ? amount : amount.toFixed(2);
+      return `$${clean}`;
+    }
+
+    function computeDeposit(total) {
+      const safeTotal = Math.max(0, Number(total) || 0);
+      const deposit = +(safeTotal * depositRate).toFixed(2);
+      const remaining = +(safeTotal - deposit).toFixed(2);
+      return { safeTotal, deposit, remaining };
+    }
+
+    function updateDepositBox() {
+      const customInput = document.getElementById("customTotalUsd");
+      const customVal = parseFloat(customInput.value);
+      const totalToUse = !isNaN(customVal) && customVal >= 0 && customInput.value !== ""
+        ? customVal
+        : activeTotalUsd;
+
+      const { safeTotal, deposit, remaining } = computeDeposit(totalToUse);
+      document.getElementById("sumTotalValue").textContent = formatUsd(safeTotal);
+      document.getElementById("sumDepositValue").textContent = formatUsd(deposit);
+      document.getElementById("sumRemainingValue").textContent = formatUsd(remaining);
+    }
+
+    function syncDepositFromDestination() {
+      const destVal = document.getElementById("destination").value.trim().toLowerCase();
+      const matched = pricesData.find(item =>
+        item.bookingValue.toLowerCase() === destVal ||
+        item.titleEn.toLowerCase() === destVal ||
+        item.titleAr.toLowerCase() === destVal
+      );
+      if (matched) {
+        activeTotalUsd = matched.priceNum;
+        document.getElementById("customTotalUsd").value = matched.priceNum;
+      }
+      updateDepositBox();
+    }
+
+    function populateDatalist() {
+      const datalist = document.getElementById("tripsDatalist");
+      datalist.innerHTML = pricesData
+        .map(item => `<option value="${item.bookingValue}"></option>`)
+        .join("");
+    }
+
     function renderSections() {
       const t = uiText[currentLang];
 
       const pricesGrid = document.getElementById("pricesGrid");
-      pricesGrid.innerHTML = pricesData.map(item => `
-        <div class="card-item">
-          <div class="card-body">
-            <span class="card-tag">${currentLang === "ar" ? item.tagAr : item.tagEn}</span>
-            <h3>${currentLang === "ar" ? item.titleAr : item.titleEn}</h3>
-            <p>${currentLang === "ar" ? item.descAr : item.descEn}</p>
-            <div class="price-row">
-              <span class="price-tag">${item.price}</span>
-              <span class="per-car">${t.perCar}</span>
+      pricesGrid.innerHTML = pricesData.map(item => {
+        const { deposit, remaining } = computeDeposit(item.priceNum);
+        return `
+          <div class="card-item">
+            <div class="card-body">
+              <span class="card-tag">${currentLang === "ar" ? item.tagAr : item.tagEn}</span>
+              <h3>${currentLang === "ar" ? item.titleAr : item.titleEn}</h3>
+              <p>${currentLang === "ar" ? item.descAr : item.descEn}</p>
+              <div class="price-row">
+                <span class="price-tag">${item.price}</span>
+                <span class="per-car">${t.perCar}</span>
+              </div>
+              <div class="deposit-breakdown-mini">
+                <span><strong>${t.depositLinePrefix}</strong>${formatUsd(deposit)}</span>
+                <span><strong>${t.remainingLinePrefix}</strong>${formatUsd(remaining)}</span>
+              </div>
+            </div>
+            <div class="card-body" style="padding-top: 0;">
+              <button type="button" class="btn" onclick="quickBook('${item.bookingValue.replace(/'/g, "\\'")}', ${item.priceNum})">${t.bookNow}</button>
             </div>
           </div>
-          <div class="card-body" style="padding-top: 0;">
-            <button type="button" class="btn" onclick="quickBook('${item.bookingValue.replace(/'/g, "\\'")}')">${t.bookNow}</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
       const citiesGrid = document.getElementById("citiesGrid");
       citiesGrid.innerHTML = citiesData.map(city => `
@@ -1083,7 +1275,7 @@
           <div class="card-body">
             <h3>${currentLang === "ar" ? city.titleAr : city.titleEn}</h3>
             <p>${currentLang === "ar" ? city.descAr : city.descEn}</p>
-            <button type="button" class="btn" onclick="quickBook('${city.bookingValue.replace(/'/g, "\\'")}')">${currentLang === "ar" ? city.btnAr : city.btnEn}</button>
+            <button type="button" class="btn" onclick="quickBook('${city.bookingValue.replace(/'/g, "\\'")}', ${city.priceNum})">${currentLang === "ar" ? city.btnAr : city.btnEn}</button>
           </div>
         </div>
       `).join("");
@@ -1141,6 +1333,7 @@
       document.getElementById("pricesTitle").textContent = t.pricesTitle;
       document.getElementById("pricesDesc").textContent = t.pricesDesc;
       document.getElementById("pricesNote").textContent = t.pricesNote;
+      document.getElementById("instapayPolicyBanner").innerHTML = t.instapayPolicyBanner;
 
       document.getElementById("citiesTitle").textContent = t.citiesTitle;
       document.getElementById("citiesDesc").textContent = t.citiesDesc;
@@ -1164,6 +1357,13 @@
       document.getElementById("opt1").textContent = t.opt1;
       document.getElementById("opt2").textContent = t.opt2;
       document.getElementById("opt3").textContent = t.opt3;
+      document.getElementById("lblCustomTotal").textContent = t.lblCustomTotal;
+      document.getElementById("customTotalUsd").placeholder = t.phCustomTotal;
+      document.getElementById("summaryHeading").textContent = t.summaryHeading;
+      document.getElementById("sumTotalLabel").textContent = t.sumTotalLabel;
+      document.getElementById("sumDepositLabel").textContent = t.sumDepositLabel;
+      document.getElementById("sumRemainingLabel").textContent = t.sumRemainingLabel;
+      document.getElementById("instaReceiptNote").textContent = t.instaReceiptNote;
       document.getElementById("lblNotes").textContent = t.lblNotes;
       document.getElementById("notes").placeholder = t.phNotes;
       document.getElementById("submitBtn").textContent = t.submitBtn;
@@ -1172,14 +1372,20 @@
       document.getElementById("footerText").textContent = t.footerText;
 
       renderSections();
+      updateDepositBox();
     }
 
     function toggleLanguage() {
       applyLanguage(currentLang === "ar" ? "en" : "ar");
     }
 
-    function quickBook(tripName) {
+    function quickBook(tripName, priceNum) {
       document.getElementById("destination").value = tripName;
+      if (typeof priceNum === "number") {
+        activeTotalUsd = priceNum;
+        document.getElementById("customTotalUsd").value = priceNum;
+      }
+      updateDepositBox();
       document.getElementById("booking-section").scrollIntoView({ behavior: "smooth" });
     }
 
@@ -1193,6 +1399,12 @@
       const passengersText = document.getElementById("passengers").options[document.getElementById("passengers").selectedIndex].text;
       const notes = document.getElementById("notes").value.trim();
 
+      const customVal = parseFloat(document.getElementById("customTotalUsd").value);
+      const totalToUse = !isNaN(customVal) && customVal >= 0 && document.getElementById("customTotalUsd").value !== ""
+        ? customVal
+        : activeTotalUsd;
+      const { safeTotal, deposit, remaining } = computeDeposit(totalToUse);
+
       const message =
         currentLang === "ar"
           ? `مرحباً Amon Way Transfers (LUXOR TRANSPORT)، أود تأكيد حجز:\n` +
@@ -1200,20 +1412,31 @@
             `• من: ${pickup}\n` +
             `• الرحلة / الوجهة: ${destination}\n` +
             `• الموعد: ${tripDate}\n` +
-            `• عدد الركاب: ${passengersText} (السعر لكل سيارة)` +
+            `• عدد الركاب: ${passengersText} (السعر لكل سيارة)\n` +
+            `• السعر الإجمالي: ${formatUsd(safeTotal)}\n` +
+            `• مقدم الحجز (20% عبر InstaPay): ${formatUsd(deposit)}\n` +
+            `• المتبقي (80%): ${formatUsd(remaining)}\n` +
+            `• بيانات InstaPay: ${instaPayNumber} (${instaPayName})\n` +
+            `• سأقوم بإرسال صورة إيصال التحويل لتأكيد الحجز.` +
             (notes ? `\n• ملاحظات: ${notes}` : "")
           : `Hello Amon Way Transfers (LUXOR TRANSPORT), I would like to book a transfer:\n` +
             `• Name: ${name}\n` +
             `• Pickup: ${pickup}\n` +
             `• Route / Destination: ${destination}\n` +
             `• Date & Time: ${tripDate}\n` +
-            `• Passengers: ${passengersText} (Per Vehicle)` +
+            `• Passengers: ${passengersText} (Per Vehicle)\n` +
+            `• Total Price: ${formatUsd(safeTotal)}\n` +
+            `• 20% Deposit (InstaPay): ${formatUsd(deposit)}\n` +
+            `• Remaining Balance (80%): ${formatUsd(remaining)}\n` +
+            `• InstaPay Details: ${instaPayNumber} (${instaPayName})\n` +
+            `• I will send the transfer receipt screenshot to confirm.` +
             (notes ? `\n• Notes: ${notes}` : "");
 
       const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank", "noopener,noreferrer");
     });
 
+    populateDatalist();
     applyLanguage("ar");
   </script>
 </body>
