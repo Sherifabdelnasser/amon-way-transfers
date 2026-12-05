@@ -228,6 +228,7 @@
       margin-bottom: 20px;
       font-size: 13.8px;
       color: var(--navy);
+      line-height: 1.8;
     }
 
     .instapay-info-banner strong {
@@ -592,6 +593,7 @@
       border-top: 1px dashed #cbd5e1;
       font-size: 13.5px;
       color: var(--navy);
+      line-height: 1.75;
     }
 
     .snippet-box {
@@ -730,14 +732,17 @@
 
     <section class="box" id="prices-section">
       <div class="section-header">
-        <h2 id="pricesTitle">Transportation & Private Tours – Price List</h2>
+        <h2 id="pricesTitle">LUXOR TRANSPORT – PRICE LIST</h2>
         <p class="section-desc" id="pricesDesc">اختر الرحلة المناسبة لك واضغط «احجز الآن» ليتم تعبئة وجهتك وحساب 20% مقدم حجز تلقائياً في نموذج الحجز.</p>
       </div>
       <div class="sub-note" id="pricesNote">
-        جميع الأسعار بالدولار الأمريكي (USD) وهي لكل سيارة خاصة وليس للفرد، والرحلات بين المدن ذهاب فقط (One Way) ما لم يُذكر خلاف ذلك — All prices are per private car, not per person.
+        جميع الأسعار بالدولار الأمريكي (USD) وهي لكل سيارة خاصة وليس للفرد، والرحلات بين المدن ذهاب فقط (One Way) ما لم يُذكر خلاف ذلك، مع توفر أسعار خاصة لشركات السياحة والحجوزات المستمرة.
       </div>
       <div class="instapay-info-banner" id="instapayPolicyBanner">
-        <strong>مقدم الحجز (20% عبر InstaPay):</strong> يتم تحويل 20% من قيمة الرحلة على رقم <strong>01008663408</strong> باسم <strong>Sherif abd elnasser</strong> لتأكيد الحجز، ويتبقى <strong>80%</strong> يُسدّد لاحقاً.
+        <div><strong>وسائل الدفع المتاحة (مقدم 20% لتأكيد الحجز):</strong></div>
+        <div>1. <strong>InstaPay (داخل مصر):</strong> تحويل 20% على رقم <strong>01008663408</strong> باسم <strong>Sherif abd elnasser</strong>.</div>
+        <div>2. <strong>تحويل بنكي دولي — البنك الأهلي المصري (NBE) / Wise / Revolut:</strong> للعملاء من أوروبا وأمريكا وخارج مصر (SWIFT: <strong>NBEGEGCXXXX</strong> — يُرسل رقم <strong>IBAN</strong> مباشرة عبر واتساب عند الحجز).</div>
+        <div>3. <strong>الدفع نقداً عند الاستقبال (Cash on Pickup):</strong> متاح لتوصيلات المطار والتنقلات القصيرة داخل الأقصر.</div>
       </div>
 
       <div class="grid-3" id="pricesGrid"></div>
@@ -912,7 +917,7 @@
     <section class="box" id="booking-section">
       <div class="section-header">
         <h2 id="bookingTitle">نموذج الحجز المباشر</h2>
-        <p class="section-desc" id="bookingDesc">املأ بيانات رحلتك وسيتم تجهيز رسالة الحجز شاملة مقدم الـ 20% عبر InstaPay وإرسالها مباشرة إلى واتساب.</p>
+        <p class="section-desc" id="bookingDesc">املأ بيانات رحلتك واختر وسيلة الدفع المناسبة (InstaPay أو تحويل البنك الأهلي المصري NBE أو نقداً للتنقلات القصيرة) لإرسال الطلب إلى واتساب.</p>
       </div>
       <form id="bookingForm" class="form-grid">
         <div class="form-group">
@@ -937,7 +942,7 @@
         </div>
 
         <div class="form-group">
-          <label for="passengers" id="lblPassengers">عدد الركاب (السعر لكل سيارة)</label>
+          <label for="passengers" id="lblPassengers">عدد الركاب (السعر لكل سيارة خاصة)</label>
           <select id="passengers">
             <option value="1-2" id="opt1">1 - 2 ركاب</option>
             <option value="3-4" id="opt2">3 - 4 ركاب</option>
@@ -946,26 +951,35 @@
         </div>
 
         <div class="form-group">
-          <label for="customTotalUsd" id="lblCustomTotal">إجمالي الرحلة المحدد (USD - اختياري لتعديل السعر يدوياً)</label>
+          <label for="paymentMethod" id="lblPaymentMethod">وسيلة الدفع المفضلة</label>
+          <select id="paymentMethod" onchange="updateDepositBox()">
+            <option value="instapay" id="payOptInsta">InstaPay — مقدم 20% (داخل مصر)</option>
+            <option value="nbe_bank" id="payOptNbe">تحويل بنكي — البنك الأهلي المصري NBE / Wise (طلب IBAN عبر واتساب)</option>
+            <option value="cash_short" id="payOptCash">نقداً عند الاستقبال (متاح لتوصيلات المطار والتنقلات القصيرة داخل الأقصر)</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="customTotalUsd" id="lblCustomTotal">إجمالي الرحلة المحدد (USD - اختياري لتعديل السعر أو إضافة +$10 مبيت شرم الشيخ)</label>
           <input type="number" id="customTotalUsd" min="0" step="0.01" placeholder="يُحتسب تلقائياً عند اختيار رحلة" oninput="updateDepositBox()" />
         </div>
 
         <div class="form-group full-width">
           <div class="deposit-summary-box">
-            <h3 id="summaryHeading">تفاصيل مقدم الحجز عبر InstaPay (20%)</h3>
+            <h3 id="summaryHeading">تفاصيل الدفع ومقدم الحجز (20%)</h3>
             <div class="summary-line">
               <span id="sumTotalLabel">السعر الإجمالي للرحلة:</span>
               <strong id="sumTotalValue">$0</strong>
             </div>
             <div class="summary-line main-deposit">
-              <span id="sumDepositLabel">مقدم الحجز المطلوب الآن (20% InstaPay):</span>
+              <span id="sumDepositLabel">المطلوب الآن لتأكيد الحجز:</span>
               <strong id="sumDepositValue">$0</strong>
             </div>
             <div class="summary-line">
-              <span id="sumRemainingLabel">المتبقي (80% يُسدّد لاحقاً):</span>
+              <span id="sumRemainingLabel">المتبقي عند الخدمة:</span>
               <strong id="sumRemainingValue">$0</strong>
             </div>
-            <div class="instapay-account-box" id="instaAccountText">
+            <div class="instapay-account-box" id="paymentDetailsBox">
               <div><strong>InstaPay:</strong> <span dir="ltr">01008663408</span> — <strong>Sherif abd elnasser</strong></div>
               <small id="instaReceiptNote">يرجى إرسال صورة إيصال التحويل عبر واتساب لتأكيد الحجز.</small>
             </div>
@@ -996,6 +1010,9 @@
     const whatsappNumber = "201008663408";
     const instaPayNumber = "01008663408";
     const instaPayName = "Sherif abd elnasser";
+    const nbeBankName = "National Bank of Egypt (NBE)";
+    const nbeBeneficiary = "Sherif Abd Elnasser";
+    const nbeSwift = "NBEGEGCXXXX";
     const adminPasscode = "amon2026";
     const depositRate = 0.20;
     const STORAGE_KEYS = {
@@ -1331,9 +1348,14 @@
         pricesTitle: "LUXOR TRANSPORT – PRICE LIST",
         pricesDesc: "اختر الرحلة المناسبة لك واضغط «احجز الآن» ليتم تعبئة وجهتك وحساب 20% مقدم حجز تلقائياً في نموذج الحجز.",
         pricesNote: "جميع الأسعار بالدولار الأمريكي (USD) وهي لكل سيارة خاصة وليس للفرد، والرحلات بين المدن ذهاب فقط (One Way) ما لم يُذكر خلاف ذلك، مع توفر أسعار خاصة لشركات السياحة والحجوزات المستمرة.",
-        instapayPolicyBanner: "<strong>مقدم الحجز (20% عبر InstaPay):</strong> يتم تحويل 20% من قيمة الرحلة على رقم <strong>01008663408</strong> باسم <strong>Sherif abd elnasser</strong> لتأكيد الحجز، ويتبقى <strong>80%</strong> يُسدّد لاحقاً.",
+        instapayPolicyBanner: `
+          <div><strong>وسائل الدفع المتاحة (مقدم 20% لتأكيد الحجز):</strong></div>
+          <div>1. <strong>InstaPay (داخل مصر):</strong> تحويل 20% على رقم <strong>01008663408</strong> باسم <strong>Sherif abd elnasser</strong>.</div>
+          <div>2. <strong>تحويل بنكي دولي — البنك الأهلي المصري (NBE) / Wise / Revolut:</strong> للعملاء من أوروبا وأمريكا وخارج مصر (SWIFT: <strong>NBEGEGCXXXX</strong> — يُرسل رقم <strong>IBAN</strong> مباشرة عبر واتساب عند الحجز).</div>
+          <div>3. <strong>الدفع نقداً عند الاستقبال (Cash on Pickup):</strong> متاح لتوصيلات المطار والتنقلات القصيرة داخل الأقصر.</div>
+        `,
         perCar: "لكل سيارة خاصة",
-        depositLinePrefix: "مقدم 20% (InstaPay): ",
+        depositLinePrefix: "مقدم 20%: ",
         remainingLinePrefix: "المتبقي 80%: ",
         bookNow: "احجز الآن",
         citiesTitle: "صور المدن والوجهات",
@@ -1352,7 +1374,7 @@
         lblRevText: "نص التقييم",
         submitReviewBtn: "إرسال التقييم وعرضه على الصفحة",
         bookingTitle: "نموذج الحجز المباشر",
-        bookingDesc: "املأ بيانات رحلتك وسيتم تجهيز رسالة الحجز شاملة مقدم الـ 20% عبر InstaPay وإرسالها مباشرة إلى واتساب.",
+        bookingDesc: "املأ بيانات رحلتك واختر وسيلة الدفع المناسبة (InstaPay أو تحويل البنك الأهلي المصري NBE أو نقداً للتنقلات القصيرة) لإرسال الطلب إلى واتساب.",
         lblName: "الاسم الكامل",
         phName: "اكتب اسمك",
         lblPickup: "نقطة الانطلاق",
@@ -1365,13 +1387,18 @@
         opt1: "1 - 2 ركاب",
         opt2: "3 - 4 ركاب",
         opt3: "5 - 7 ركاب (عائلة)",
+        lblPaymentMethod: "وسيلة الدفع المفضلة",
+        payOptInsta: "InstaPay — مقدم 20% (داخل مصر)",
+        payOptNbe: "تحويل بنكي — البنك الأهلي المصري NBE / Wise (طلب IBAN عبر واتساب)",
+        payOptCash: "نقداً عند الاستقبال (متاح لتوصيلات المطار والتنقلات القصيرة داخل الأقصر)",
         lblCustomTotal: "إجمالي الرحلة المحدد (USD - اختياري لتعديل السعر أو إضافة +$10 مبيت شرم الشيخ)",
         phCustomTotal: "يُحتسب تلقائياً عند اختيار رحلة",
-        summaryHeading: "تفاصيل مقدم الحجز عبر InstaPay (20%)",
+        summaryHeading: "تفاصيل الدفع ومقدم الحجز (20%)",
         sumTotalLabel: "السعر الإجمالي للرحلة:",
-        sumDepositLabel: "مقدم الحجز المطلوب الآن (20% InstaPay):",
+        sumDepositLabel: "مقدم الحجز المطلوب الآن (20%):",
+        sumDepositLabelCash: "المقدم المطلوب الآن (دفع نقدي عند الاستقبال):",
         sumRemainingLabel: "المتبقي (80% يُسدّد لاحقاً):",
-        instaReceiptNote: "يرجى إرسال صورة إيصال التحويل عبر واتساب لتأكيد الحجز.",
+        sumRemainingLabelCash: "المبلغ المستحق نقداً عند الاستقبال (100%):",
         lblNotes: "ملاحظات إضافية",
         phNotes: "أي تفاصيل إضافية مثل رقم الرحلة أو الحقائب أو المبيت (+$10 لشرم الشيخ)",
         submitBtn: "إرسال طلب الحجز عبر واتساب",
@@ -1408,9 +1435,14 @@
         pricesTitle: "LUXOR TRANSPORT – PRICE LIST",
         pricesDesc: "Select your route and click Book Now to fill your destination and calculate the 20% deposit automatically.",
         pricesNote: "All prices are per private car, not per person. Intercity transfers are one way unless otherwise specified. Special rates are available for travel companies and regular bookings.",
-        instapayPolicyBanner: "<strong>20% Deposit via InstaPay:</strong> Transfer 20% of the trip total to <strong>01008663408</strong> (Name: <strong>Sherif abd elnasser</strong>) to confirm booking; the remaining <strong>80%</strong> is paid later.",
+        instapayPolicyBanner: `
+          <div><strong>Available Payment Methods (20% Deposit to Confirm):</strong></div>
+          <div>1. <strong>InstaPay (Within Egypt):</strong> Transfer 20% to <strong>01008663408</strong> (Name: <strong>Sherif abd elnasser</strong>).</div>
+          <div>2. <strong>International Bank Transfer — National Bank of Egypt (NBE) / Wise / Revolut:</strong> Ideal for Europe & USA travelers (SWIFT: <strong>NBEGEGCXXXX</strong> — <strong>IBAN</strong> is sent directly via WhatsApp upon booking).</div>
+          <div>3. <strong>Cash on Pickup:</strong> Available for Luxor Airport transfers & short local transfers within Luxor.</div>
+        `,
         perCar: "Per Private Car",
-        depositLinePrefix: "20% Deposit (InstaPay): ",
+        depositLinePrefix: "20% Deposit: ",
         remainingLinePrefix: "Remaining 80%: ",
         bookNow: "Book Now",
         citiesTitle: "Destinations & Cities",
@@ -1429,7 +1461,7 @@
         lblRevText: "Review Comment",
         submitReviewBtn: "Submit & Display Review",
         bookingTitle: "Direct Booking Request",
-        bookingDesc: "Fill in your trip details to open a ready-to-send booking message on WhatsApp with the 20% InstaPay deposit.",
+        bookingDesc: "Fill in your trip details and choose your preferred payment method (InstaPay, National Bank of Egypt NBE transfer, or Cash for short transfers) to send via WhatsApp.",
         lblName: "Full Name",
         phName: "Enter your name",
         lblPickup: "Pickup Location",
@@ -1442,13 +1474,18 @@
         opt1: "1 - 2 Passengers",
         opt2: "3 - 4 Passengers",
         opt3: "5 - 7 Passengers (Family)",
+        lblPaymentMethod: "Preferred Payment Method",
+        payOptInsta: "InstaPay — 20% Deposit (Within Egypt)",
+        payOptNbe: "Bank Transfer — National Bank of Egypt (NBE) / Wise (Request IBAN via WhatsApp)",
+        payOptCash: "Cash on Pickup (Available for Luxor Airport & short local Luxor transfers)",
         lblCustomTotal: "Trip Total (USD - Optional override or +$10 Sharm overnight)",
         phCustomTotal: "Auto-filled when choosing a trip",
-        summaryHeading: "InstaPay Deposit Breakdown (20%)",
+        summaryHeading: "Payment & Deposit Breakdown (20%)",
         sumTotalLabel: "Total Trip Price:",
-        sumDepositLabel: "Deposit Due Now (20% InstaPay):",
+        sumDepositLabel: "Deposit Due Now (20%):",
+        sumDepositLabelCash: "Deposit Due Now (Cash on Pickup):",
         sumRemainingLabel: "Remaining Balance (80% later):",
-        instaReceiptNote: "Please send a screenshot of the transfer receipt via WhatsApp to confirm your booking.",
+        sumRemainingLabelCash: "Amount Due in Cash on Pickup (100%):",
         lblNotes: "Additional Notes",
         phNotes: "Flight number, luggage details, or overnight stay (+$10 for Sharm El Sheikh)",
         submitBtn: "Send Booking Request via WhatsApp",
@@ -1470,16 +1507,55 @@
     }
 
     function updateDepositBox() {
+      const t = uiText[currentLang];
       const customInput = document.getElementById("customTotalUsd");
       const customVal = parseFloat(customInput.value);
       const totalToUse = !isNaN(customVal) && customVal >= 0 && customInput.value !== ""
         ? customVal
         : activeTotalUsd;
 
+      const method = document.getElementById("paymentMethod").value;
       const { safeTotal, deposit, remaining } = computeDeposit(totalToUse);
+      const detailsBox = document.getElementById("paymentDetailsBox");
+
       document.getElementById("sumTotalValue").textContent = formatUsd(safeTotal);
-      document.getElementById("sumDepositValue").textContent = formatUsd(deposit);
-      document.getElementById("sumRemainingValue").textContent = formatUsd(remaining);
+
+      if (method === "cash_short") {
+        document.getElementById("sumDepositLabel").textContent = t.sumDepositLabelCash;
+        document.getElementById("sumRemainingLabel").textContent = t.sumRemainingLabelCash;
+        document.getElementById("sumDepositValue").textContent = "$0";
+        document.getElementById("sumRemainingValue").textContent = formatUsd(safeTotal);
+
+        detailsBox.innerHTML = currentLang === "ar"
+          ? `<div><strong>الدفع نقداً عند الاستقبال (Cash on Pickup):</strong> متاح لتوصيلات مطار الأقصر والتنقلات القصيرة داخل الأقصر ($15 – $17).</div>
+             <small>يتم تأكيد الحجز مباشرة عبر واتساب (يفضل إرسال رقم رحلة الطيران للاستقبال من المطار).</small>`
+          : `<div><strong>Cash on Pickup:</strong> Available for Luxor Airport transfers & short local transfers within Luxor ($15 – $17).</div>
+             <small>Booking is confirmed directly via WhatsApp (please share your flight number for airport pickups).</small>`;
+      } else if (method === "nbe_bank") {
+        document.getElementById("sumDepositLabel").textContent = t.sumDepositLabel;
+        document.getElementById("sumRemainingLabel").textContent = t.sumRemainingLabel;
+        document.getElementById("sumDepositValue").textContent = formatUsd(deposit);
+        document.getElementById("sumRemainingValue").textContent = formatUsd(remaining);
+
+        detailsBox.innerHTML = currentLang === "ar"
+          ? `<div><strong>البنك:</strong> ${nbeBankName} — <strong>المستفيد:</strong> ${nbeBeneficiary}</div>
+             <div><strong>SWIFT / BIC:</strong> <span dir="ltr">${nbeSwift}</span> (يدعم التحويلات البنكية الدولية و Wise و Revolut)</div>
+             <small>عند إرسال الطلب على واتساب سيتم تزويدك برقم الـ <strong>IBAN</strong> مباشرة لإتمام تحويل مقدم الـ 20%.</small>`
+          : `<div><strong>Bank:</strong> ${nbeBankName} — <strong>Beneficiary:</strong> ${nbeBeneficiary}</div>
+             <div><strong>SWIFT / BIC:</strong> <span dir="ltr">${nbeSwift}</span> (Supports international bank transfers, Wise & Revolut)</div>
+             <small>Upon sending your booking request on WhatsApp, we will immediately send you the <strong>IBAN</strong> to complete the 20% deposit.</small>`;
+      } else {
+        document.getElementById("sumDepositLabel").textContent = t.sumDepositLabel;
+        document.getElementById("sumRemainingLabel").textContent = t.sumRemainingLabel;
+        document.getElementById("sumDepositValue").textContent = formatUsd(deposit);
+        document.getElementById("sumRemainingValue").textContent = formatUsd(remaining);
+
+        detailsBox.innerHTML = currentLang === "ar"
+          ? `<div><strong>InstaPay:</strong> <span dir="ltr">${instaPayNumber}</span> — <strong>${instaPayName}</strong></div>
+             <small>يرجى إرسال صورة إيصال التحويل عبر واتساب لتأكيد الحجز.</small>`
+          : `<div><strong>InstaPay:</strong> <span dir="ltr">${instaPayNumber}</span> — <strong>${instaPayName}</strong></div>
+             <small>Please send a screenshot of the transfer receipt via WhatsApp to confirm your booking.</small>`;
+      }
     }
 
     function syncDepositFromDestination() {
@@ -1797,13 +1873,13 @@
       document.getElementById("opt1").textContent = t.opt1;
       document.getElementById("opt2").textContent = t.opt2;
       document.getElementById("opt3").textContent = t.opt3;
+      document.getElementById("lblPaymentMethod").textContent = t.lblPaymentMethod;
+      document.getElementById("payOptInsta").textContent = t.payOptInsta;
+      document.getElementById("payOptNbe").textContent = t.payOptNbe;
+      document.getElementById("payOptCash").textContent = t.payOptCash;
       document.getElementById("lblCustomTotal").textContent = t.lblCustomTotal;
       document.getElementById("customTotalUsd").placeholder = t.phCustomTotal;
       document.getElementById("summaryHeading").textContent = t.summaryHeading;
-      document.getElementById("sumTotalLabel").textContent = t.sumTotalLabel;
-      document.getElementById("sumDepositLabel").textContent = t.sumDepositLabel;
-      document.getElementById("sumRemainingLabel").textContent = t.sumRemainingLabel;
-      document.getElementById("instaReceiptNote").textContent = t.instaReceiptNote;
       document.getElementById("lblNotes").textContent = t.lblNotes;
       document.getElementById("notes").placeholder = t.phNotes;
       document.getElementById("submitBtn").textContent = t.submitBtn;
@@ -1837,6 +1913,7 @@
       const destination = document.getElementById("destination").value.trim();
       const tripDate = document.getElementById("tripDate").value.trim();
       const passengersText = document.getElementById("passengers").options[document.getElementById("passengers").selectedIndex].text;
+      const paymentMethod = document.getElementById("paymentMethod").value;
       const notes = document.getElementById("notes").value.trim();
 
       const customVal = parseFloat(document.getElementById("customTotalUsd").value);
@@ -1844,6 +1921,47 @@
         ? customVal
         : activeTotalUsd;
       const { safeTotal, deposit, remaining } = computeDeposit(totalToUse);
+
+      let paymentBlockAr = "";
+      let paymentBlockEn = "";
+
+      if (paymentMethod === "nbe_bank") {
+        paymentBlockAr =
+          `• وسيلة الدفع: تحويل بنكي دولي — البنك الأهلي المصري (${nbeBankName})\n` +
+          `• مقدم الحجز (20%): ${formatUsd(deposit)}\n` +
+          `• المتبقي (80%): ${formatUsd(remaining)}\n` +
+          `• كود SWIFT: ${nbeSwift} (${nbeBeneficiary})\n` +
+          `• يرجى إرسال رقم الـ IBAN لإتمام تحويل مقدم الحجز.`;
+
+        paymentBlockEn =
+          `• Payment Method: International Bank Transfer — ${nbeBankName}\n` +
+          `• 20% Deposit: ${formatUsd(deposit)}\n` +
+          `• Remaining Balance (80%): ${formatUsd(remaining)}\n` +
+          `• SWIFT Code: ${nbeSwift} (${nbeBeneficiary})\n` +
+          `• Please share the IBAN so I can complete the 20% deposit transfer.`;
+      } else if (paymentMethod === "cash_short") {
+        paymentBlockAr =
+          `• وسيلة الدفع: نقداً عند الاستقبال (Cash on Pickup)\n` +
+          `• المبلغ المستحق عند الاستقبال: ${formatUsd(safeTotal)}`;
+
+        paymentBlockEn =
+          `• Payment Method: Cash on Pickup\n` +
+          `• Amount Due on Pickup: ${formatUsd(safeTotal)}`;
+      } else {
+        paymentBlockAr =
+          `• وسيلة الدفع: InstaPay\n` +
+          `• مقدم الحجز (20%): ${formatUsd(deposit)}\n` +
+          `• المتبقي (80%): ${formatUsd(remaining)}\n` +
+          `• بيانات InstaPay: ${instaPayNumber} (${instaPayName})\n` +
+          `• سأقوم بإرسال صورة إيصال التحويل لتأكيد الحجز.`;
+
+        paymentBlockEn =
+          `• Payment Method: InstaPay\n` +
+          `• 20% Deposit: ${formatUsd(deposit)}\n` +
+          `• Remaining Balance (80%): ${formatUsd(remaining)}\n` +
+          `• InstaPay Details: ${instaPayNumber} (${instaPayName})\n` +
+          `• I will send the transfer receipt screenshot to confirm.`;
+      }
 
       const message =
         currentLang === "ar"
@@ -1854,10 +1972,7 @@
             `• الموعد: ${tripDate}\n` +
             `• عدد الركاب: ${passengersText} (السعر لكل سيارة خاصة)\n` +
             `• السعر الإجمالي: ${formatUsd(safeTotal)}\n` +
-            `• مقدم الحجز (20% عبر InstaPay): ${formatUsd(deposit)}\n` +
-            `• المتبقي (80%): ${formatUsd(remaining)}\n` +
-            `• بيانات InstaPay: ${instaPayNumber} (${instaPayName})\n` +
-            `• سأقوم بإرسال صورة إيصال التحويل لتأكيد الحجز.` +
+            paymentBlockAr +
             (notes ? `\n• ملاحظات: ${notes}` : "")
           : `Hello Amon Way Transfers (LUXOR TRANSPORT), I would like to book a transfer:\n` +
             `• Name: ${name}\n` +
@@ -1866,10 +1981,7 @@
             `• Date & Time: ${tripDate}\n` +
             `• Passengers: ${passengersText} (Per Private Car)\n` +
             `• Total Price: ${formatUsd(safeTotal)}\n` +
-            `• 20% Deposit (InstaPay): ${formatUsd(deposit)}\n` +
-            `• Remaining Balance (80%): ${formatUsd(remaining)}\n` +
-            `• InstaPay Details: ${instaPayNumber} (${instaPayName})\n` +
-            `• I will send the transfer receipt screenshot to confirm.` +
+            paymentBlockEn +
             (notes ? `\n• Notes: ${notes}` : "");
 
       const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
