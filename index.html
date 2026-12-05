@@ -734,7 +734,7 @@
         <p class="section-desc" id="pricesDesc">اختر الرحلة المناسبة لك واضغط «احجز الآن» ليتم تعبئة وجهتك وحساب 20% مقدم حجز تلقائياً في نموذج الحجز.</p>
       </div>
       <div class="sub-note" id="pricesNote">
-        جميع الأسعار بالدولار الأمريكي (USD) وهي لكل سيارة بالكامل وليس لكل راكب — All prices are per vehicle, not per passenger.
+        جميع الأسعار بالدولار الأمريكي (USD) وهي لكل سيارة خاصة وليس للفرد، والرحلات بين المدن ذهاب فقط (One Way) ما لم يُذكر خلاف ذلك — All prices are per private car, not per person.
       </div>
       <div class="instapay-info-banner" id="instapayPolicyBanner">
         <strong>مقدم الحجز (20% عبر InstaPay):</strong> يتم تحويل 20% من قيمة الرحلة على رقم <strong>01008663408</strong> باسم <strong>Sherif abd elnasser</strong> لتأكيد الحجز، ويتبقى <strong>80%</strong> يُسدّد لاحقاً.
@@ -974,7 +974,7 @@
 
         <div class="form-group full-width">
           <label for="notes" id="lblNotes">ملاحظات إضافية</label>
-          <textarea id="notes" rows="3" placeholder="أي تفاصيل إضافية مثل رقم الرحلة أو الحقائب"></textarea>
+          <textarea id="notes" rows="3" placeholder="أي تفاصيل إضافية مثل رقم الرحلة أو الحقائب أو المبيت (+$10 لشرم الشيخ)"></textarea>
         </div>
 
         <div class="form-group full-width">
@@ -1011,134 +1011,145 @@
       {
         tagAr: "توصيل مطار",
         tagEn: "Airport Transfer",
-        titleAr: "Luxor Airport to East Bank Hotels",
-        titleEn: "Luxor Airport to East Bank Hotels",
-        descAr: "توصيل من مطار الأقصر إلى فنادق البر الشرقي.",
-        descEn: "Private transfer from Luxor Airport to East Bank hotels.",
-        price: "$25",
-        priceNum: 25,
-        bookingValue: "Luxor Airport to East Bank Hotels ($25)"
+        titleAr: "Luxor Airport – East Bank Hotels",
+        titleEn: "Luxor Airport – East Bank Hotels",
+        descAr: "توصيل خاص من مطار الأقصر إلى فنادق البر الشرقي (لكل سيارة).",
+        descEn: "Private transfer from Luxor Airport to East Bank hotels (per private car).",
+        price: "$15",
+        priceNum: 15,
+        bookingValue: "Luxor Airport – East Bank Hotels ($15)"
       },
       {
         tagAr: "توصيل مطار",
         tagEn: "Airport Transfer",
-        titleAr: "Luxor Airport to West Bank Hotels",
-        titleEn: "Luxor Airport to West Bank Hotels",
-        descAr: "توصيل من مطار الأقصر إلى فنادق البر الغربي.",
-        descEn: "Private transfer from Luxor Airport to West Bank hotels.",
-        price: "$30",
-        priceNum: 30,
-        bookingValue: "Luxor Airport to West Bank Hotels ($30)"
+        titleAr: "Luxor Airport – West Bank Hotels",
+        titleEn: "Luxor Airport – West Bank Hotels",
+        descAr: "توصيل خاص من مطار الأقصر إلى فنادق البر الغربي (لكل سيارة).",
+        descEn: "Private transfer from Luxor Airport to West Bank hotels (per private car).",
+        price: "$17",
+        priceNum: 17,
+        bookingValue: "Luxor Airport – West Bank Hotels ($17)"
       },
       {
-        tagAr: "تنقل داخل المدينة",
-        tagEn: "City Transfer",
-        titleAr: "Transfers داخل Luxor",
-        titleEn: "Private Transfers inside Luxor",
-        descAr: "تنقلات وتوصيلات خاصة داخل مدينة الأقصر.",
-        descEn: "Flexible private point-to-point transfers within Luxor.",
-        price: "$20",
-        priceNum: 20,
-        bookingValue: "Transfers داخل Luxor ($20)"
+        tagAr: "تنقل داخل الأقصر",
+        tagEn: "Luxor Transfer",
+        titleAr: "Transfers within Luxor",
+        titleEn: "Transfers within Luxor",
+        descAr: "تنقلات خاصة داخل مدينة الأقصر (لكل سيارة).",
+        descEn: "Private transfers within Luxor (per private car).",
+        price: "$15",
+        priceNum: 15,
+        bookingValue: "Transfers within Luxor ($15)"
       },
       {
         tagAr: "جولة سياحية",
         tagEn: "Private Tour",
         titleAr: "East Bank & West Bank Tour",
         titleEn: "East Bank & West Bank Tour",
-        descAr: "جولة سياحية شاملة لمعالم البر الشرقي والبر الغربي في الأقصر.",
-        descEn: "Full-day private tour covering Luxor East and West Bank highlights.",
-        price: "$50",
-        priceNum: 50,
-        bookingValue: "East Bank & West Bank Tour ($50)"
+        descAr: "جولة سياحية لمعالم البر الشرقي والغربي في الأقصر (لكل سيارة).",
+        descEn: "Private tour covering Luxor East Bank & West Bank (per private car).",
+        price: "$40",
+        priceNum: 40,
+        bookingValue: "East Bank & West Bank Tour ($40)"
       },
       {
-        tagAr: "رحلة ذهاب وعودة",
-        tagEn: "Round Trip Tour",
-        titleAr: "Dendera Temple Round Trip",
-        titleEn: "Dendera Temple Round Trip",
-        descAr: "رحلة ذهاب وعودة إلى معبد دندرة.",
-        descEn: "Private round-trip excursion from Luxor to Dendera Temple.",
-        price: "$50",
-        priceNum: 50,
-        bookingValue: "Dendera Temple Round Trip ($50)"
+        tagAr: "رحلة سياحية",
+        tagEn: "Private Excursion",
+        titleAr: "Dendera Temple",
+        titleEn: "Dendera Temple",
+        descAr: "رحلة خاصة إلى معبد دندرة (لكل سيارة).",
+        descEn: "Private trip to Dendera Temple (per private car).",
+        price: "$45",
+        priceNum: 45,
+        bookingValue: "Dendera Temple ($45)"
       },
       {
-        tagAr: "جولة سياحية",
-        tagEn: "Private Tour",
-        titleAr: "Dendera & Abydos Tour",
-        titleEn: "Dendera & Abydos Tour",
-        descAr: "رحلة سياحية إلى معبدي دندرة وأبيدوس.",
-        descEn: "Private day trip visiting both Dendera and Abydos temples.",
-        price: "$100",
-        priceNum: 100,
-        bookingValue: "Dendera & Abydos Tour ($100)"
+        tagAr: "رحلة سياحية",
+        tagEn: "Private Excursion",
+        titleAr: "Dendera & Abydos",
+        titleEn: "Dendera & Abydos",
+        descAr: "رحلة خاصة إلى معبدي دندرة وأبيدوس (لكل سيارة).",
+        descEn: "Private trip to Dendera & Abydos (per private car).",
+        price: "$80",
+        priceNum: 80,
+        bookingValue: "Dendera & Abydos ($80)"
       },
       {
-        tagAr: "رحلة ذهاب وعودة",
-        tagEn: "Round Trip Tour",
+        tagAr: "ذهاب وعودة",
+        tagEn: "Round Trip",
         titleAr: "Edfu Round Trip",
         titleEn: "Edfu Round Trip",
-        descAr: "رحلة ذهاب وعودة إلى إدفو.",
-        descEn: "Private round-trip transfer and excursion to Edfu.",
-        price: "$70",
-        priceNum: 70,
-        bookingValue: "Edfu Round Trip ($70)"
+        descAr: "رحلة ذهاب وعودة إلى إدفو (لكل سيارة).",
+        descEn: "Round trip to Edfu (per private car).",
+        price: "$60",
+        priceNum: 60,
+        bookingValue: "Edfu Round Trip ($60)"
       },
       {
-        tagAr: "رحلة بين المدن",
-        tagEn: "Intercity Trip",
-        titleAr: "Aswan Round Trip",
-        titleEn: "Aswan Round Trip",
-        descAr: "رحلة ذهاب وعودة من الأقصر إلى أسوان.",
-        descEn: "Private round-trip journey between Luxor and Aswan.",
-        price: "$120",
-        priceNum: 120,
-        bookingValue: "Aswan Round Trip ($120)"
+        tagAr: "ذهاب فقط • مباشر",
+        tagEn: "One Way • Direct",
+        titleAr: "Luxor – Aswan Direct (One Way)",
+        titleEn: "Luxor – Aswan Direct (One Way)",
+        descAr: "نقل مباشر ذهاب فقط من الأقصر إلى أسوان (لكل سيارة).",
+        descEn: "Direct one-way transfer from Luxor to Aswan (per private car).",
+        price: "$95",
+        priceNum: 95,
+        bookingValue: "Luxor – Aswan Direct (One Way) ($95)"
       },
       {
-        tagAr: "نقل بين المدن",
-        tagEn: "Intercity Transfer",
-        titleAr: "Hurghada Transfer",
-        titleEn: "Hurghada Transfer",
-        descAr: "توصيل خاص من أو إلى الغردقة.",
-        descEn: "Direct private transfer between Luxor and Hurghada resorts.",
-        price: "$110",
-        priceNum: 110,
-        bookingValue: "Hurghada Transfer ($110)"
+        tagAr: "ذهاب فقط • بتوقفات",
+        tagEn: "One Way • Sightseeing",
+        titleAr: "Luxor – Aswan with Sightseeing Stops (One Way)",
+        titleEn: "Luxor – Aswan with Sightseeing Stops (One Way)",
+        descAr: "نقل ذهاب فقط من الأقصر إلى أسوان مع توقفات سياحية (لكل سيارة).",
+        descEn: "One-way transfer from Luxor to Aswan with sightseeing stops (per private car).",
+        price: "$115",
+        priceNum: 115,
+        bookingValue: "Luxor – Aswan with Sightseeing Stops (One Way) ($115)"
       },
       {
-        tagAr: "نقل بين المدن",
-        tagEn: "Intercity Transfer",
-        titleAr: "Cairo Transfer",
-        titleEn: "Cairo Transfer",
-        descAr: "توصيل خاص من أو إلى القاهرة.",
-        descEn: "Long-distance private transfer to or from Cairo.",
+        tagAr: "ذهاب فقط",
+        tagEn: "One Way",
+        titleAr: "Luxor – Hurghada (One Way)",
+        titleEn: "Luxor – Hurghada (One Way)",
+        descAr: "نقل خاص ذهاب فقط من الأقصر إلى الغردقة (لكل سيارة).",
+        descEn: "One-way private transfer from Luxor to Hurghada (per private car).",
+        price: "$100",
+        priceNum: 100,
+        bookingValue: "Luxor – Hurghada (One Way) ($100)"
+      },
+      {
+        tagAr: "ذهاب فقط",
+        tagEn: "One Way",
+        titleAr: "Luxor – Marsa Alam (One Way)",
+        titleEn: "Luxor – Marsa Alam (One Way)",
+        descAr: "نقل خاص ذهاب فقط من الأقصر إلى مرسى علم (لكل سيارة).",
+        descEn: "One-way private transfer from Luxor to Marsa Alam (per private car).",
+        price: "$150",
+        priceNum: 150,
+        bookingValue: "Luxor – Marsa Alam (One Way) ($150)"
+      },
+      {
+        tagAr: "ذهاب فقط",
+        tagEn: "One Way",
+        titleAr: "Luxor – Cairo (One Way)",
+        titleEn: "Luxor – Cairo (One Way)",
+        descAr: "نقل خاص ذهاب فقط من الأقصر إلى القاهرة (لكل سيارة).",
+        descEn: "One-way private transfer from Luxor to Cairo (per private car).",
         price: "$210",
         priceNum: 210,
-        bookingValue: "Cairo Transfer ($210)"
+        bookingValue: "Luxor – Cairo (One Way) ($210)"
       },
       {
-        tagAr: "نقل بين المدن",
-        tagEn: "Intercity Transfer",
-        titleAr: "Marsa Alam Transfer",
-        titleEn: "Marsa Alam Transfer",
-        descAr: "توصيل خاص من أو إلى منتجعات وفنادق مرسى علم.",
-        descEn: "Direct private transfer to or from Marsa Alam hotels.",
-        price: "$160",
-        priceNum: 160,
-        bookingValue: "Marsa Alam Transfer ($160)"
-      },
-      {
-        tagAr: "نقل بين المدن",
-        tagEn: "Intercity Transfer",
-        titleAr: "Sharm El Sheikh Transfer",
-        titleEn: "Sharm El Sheikh Transfer",
-        descAr: "رحلات نقل خاصة طويلة ومريحة إلى شرم الشيخ.",
-        descEn: "Private long-distance transfer to Sharm El Sheikh.",
-        price: "$300",
-        priceNum: 300,
-        bookingValue: "Sharm El Sheikh Transfer ($300)"
+        tagAr: "ذهاب فقط (+$10 للمبيت)",
+        tagEn: "One Way (+$10 Overnight)",
+        titleAr: "Luxor – Sharm El Sheikh (One Way)",
+        titleEn: "Luxor – Sharm El Sheikh (One Way)",
+        descAr: "نقل خاص ذهاب فقط من الأقصر إلى شرم الشيخ (يضاف $10 في حالة المبيت).",
+        descEn: "One-way private transfer from Luxor to Sharm El Sheikh (+$10 if overnight stay).",
+        price: "$400",
+        priceNum: 400,
+        bookingValue: "Luxor – Sharm El Sheikh (One Way) ($400, +$10 overnight)"
       }
     ];
 
@@ -1151,63 +1162,63 @@
         descEn: "East & West Bank temples, Dendera, Abydos, and Edfu.",
         btnAr: "احجز رحلة للأقصر",
         btnEn: "Book Luxor Trip",
-        bookingValue: "East Bank & West Bank Tour ($50)",
-        priceNum: 50
+        bookingValue: "East Bank & West Bank Tour ($40)",
+        priceNum: 40
       },
       {
         img: "images_aswan.jpg",
         titleAr: "أسوان (Aswan)",
         titleEn: "Aswan",
-        descAr: "رحلات ذهاب وعودة مريحة من الأقصر إلى أسوان ومعالمها.",
-        descEn: "Comfortable round-trip transfers between Luxor and Aswan.",
+        descAr: "نقل خاص ذهاب فقط من الأقصر إلى أسوان (مباشر $95 أو مع توقفات $115).",
+        descEn: "One-way private transfers from Luxor to Aswan ($95 direct or $115 with stops).",
         btnAr: "احجز رحلة لأسوان",
         btnEn: "Book Aswan Trip",
-        bookingValue: "Aswan Round Trip ($120)",
-        priceNum: 120
+        bookingValue: "Luxor – Aswan Direct (One Way) ($95)",
+        priceNum: 95
       },
       {
         img: "images_hurghada.jpg",
         titleAr: "الغردقة (Hurghada)",
         titleEn: "Hurghada",
-        descAr: "توصيل خاص ومباشر بين الأقصر والغردقة وفنادق البحر الأحمر.",
-        descEn: "Direct private transfers between Luxor and Red Sea resorts in Hurghada.",
+        descAr: "نقل خاص ذهاب فقط من الأقصر إلى الغردقة وفنادق البحر الأحمر.",
+        descEn: "One-way private transfers from Luxor to Hurghada resorts.",
         btnAr: "احجز رحلة للغردقة",
         btnEn: "Book Hurghada Transfer",
-        bookingValue: "Hurghada Transfer ($110)",
-        priceNum: 110
+        bookingValue: "Luxor – Hurghada (One Way) ($100)",
+        priceNum: 100
       },
       {
         img: "images_Cairo.jpg",
         titleAr: "القاهرة (Cairo)",
         titleEn: "Cairo",
-        descAr: "رحلات نقل خاصة ومريحة من أو إلى القاهرة بأمان تام.",
-        descEn: "Safe and comfortable private transfers to or from Cairo.",
+        descAr: "نقل خاص ذهاب فقط من الأقصر إلى القاهرة لكل سيارة خاصة.",
+        descEn: "One-way private transfer from Luxor to Cairo per private car.",
         btnAr: "احجز رحلة للقاهرة",
         btnEn: "Book Cairo Transfer",
-        bookingValue: "Cairo Transfer ($210)",
+        bookingValue: "Luxor – Cairo (One Way) ($210)",
         priceNum: 210
       },
       {
         img: "images_marsaalm.jpg",
         titleAr: "مرسى علم (Marsa Alam)",
         titleEn: "Marsa Alam",
-        descAr: "توصيل خاص من أو إلى منتجعات وفنادق مرسى علم.",
-        descEn: "Private point-to-point transfers to or from Marsa Alam resorts.",
+        descAr: "نقل خاص ذهاب فقط من الأقصر إلى منتجعات وفنادق مرسى علم.",
+        descEn: "One-way private transfer from Luxor to Marsa Alam resorts.",
         btnAr: "احجز رحلة لمرسى علم",
         btnEn: "Book Marsa Alam Transfer",
-        bookingValue: "Marsa Alam Transfer ($160)",
-        priceNum: 160
+        bookingValue: "Luxor – Marsa Alam (One Way) ($150)",
+        priceNum: 150
       },
       {
         img: "images_sham.jpg",
         titleAr: "شرم الشيخ (Sharm El Sheikh)",
         titleEn: "Sharm El Sheikh",
-        descAr: "رحلات نقل خاصة طويلة ومريحة إلى شرم الشيخ.",
-        descEn: "Reliable private transfers to Sharm El Sheikh.",
+        descAr: "نقل خاص ذهاب فقط إلى شرم الشيخ (يضاف $10 في حالة المبيت).",
+        descEn: "One-way private transfer to Sharm El Sheikh (+$10 if overnight stay).",
         btnAr: "احجز رحلة لشرم الشيخ",
         btnEn: "Book Sharm El Sheikh Transfer",
-        bookingValue: "Sharm El Sheikh Transfer ($300)",
-        priceNum: 300
+        bookingValue: "Luxor – Sharm El Sheikh (One Way) ($400, +$10 overnight)",
+        priceNum: 400
       }
     ];
 
@@ -1304,7 +1315,7 @@
         navTeam: "فريق العمل والأفراد",
         navReviews: "آراء العملاء",
         hl1Title: "سعر واضح لكل سيارة",
-        hl1Desc: "بدون مفاجآت أو حساب إضافي للراكب",
+        hl1Desc: "لكل سيارة خاصة وليس للفرد، وتتوفر أسعار خاصة لشركات السياحة",
         hl2Title: "التزام بالمواعيد والراحة",
         hl2Desc: "استقبال من المطار أو الفندق وخط سير مريح",
         hl3Title: "رحلات محلية وبين المحافظات",
@@ -1317,11 +1328,11 @@
         feat2: "جولات البر الشرقي والغربي ودندرة وأبيدوس وإدفو",
         feat3: "نقل خاص إلى أسوان والغردقة والقاهرة ومرسى علم وشرم الشيخ",
         aboutCtaBtn: "ابدأ حجز رحلتك الآن",
-        pricesTitle: "Transportation & Private Tours – Price List",
+        pricesTitle: "LUXOR TRANSPORT – PRICE LIST",
         pricesDesc: "اختر الرحلة المناسبة لك واضغط «احجز الآن» ليتم تعبئة وجهتك وحساب 20% مقدم حجز تلقائياً في نموذج الحجز.",
-        pricesNote: "جميع الأسعار بالدولار الأمريكي (USD) وهي لكل سيارة بالكامل وليس لكل راكب — All prices are per vehicle, not per passenger.",
+        pricesNote: "جميع الأسعار بالدولار الأمريكي (USD) وهي لكل سيارة خاصة وليس للفرد، والرحلات بين المدن ذهاب فقط (One Way) ما لم يُذكر خلاف ذلك، مع توفر أسعار خاصة لشركات السياحة والحجوزات المستمرة.",
         instapayPolicyBanner: "<strong>مقدم الحجز (20% عبر InstaPay):</strong> يتم تحويل 20% من قيمة الرحلة على رقم <strong>01008663408</strong> باسم <strong>Sherif abd elnasser</strong> لتأكيد الحجز، ويتبقى <strong>80%</strong> يُسدّد لاحقاً.",
-        perCar: "لكل سيارة",
+        perCar: "لكل سيارة خاصة",
         depositLinePrefix: "مقدم 20% (InstaPay): ",
         remainingLinePrefix: "المتبقي 80%: ",
         bookNow: "احجز الآن",
@@ -1350,11 +1361,11 @@
         phDestination: "اختر رحلة من القائمة أو اكتب وجهتك",
         lblDate: "تاريخ ووقت الرحلة",
         phDate: "مثال: غداً الساعة 8 صباحاً",
-        lblPassengers: "عدد الركاب (السعر لكل سيارة)",
+        lblPassengers: "عدد الركاب (السعر لكل سيارة خاصة)",
         opt1: "1 - 2 ركاب",
         opt2: "3 - 4 ركاب",
         opt3: "5 - 7 ركاب (عائلة)",
-        lblCustomTotal: "إجمالي الرحلة المحدد (USD - اختياري لتعديل السعر يدوياً)",
+        lblCustomTotal: "إجمالي الرحلة المحدد (USD - اختياري لتعديل السعر أو إضافة +$10 مبيت شرم الشيخ)",
         phCustomTotal: "يُحتسب تلقائياً عند اختيار رحلة",
         summaryHeading: "تفاصيل مقدم الحجز عبر InstaPay (20%)",
         sumTotalLabel: "السعر الإجمالي للرحلة:",
@@ -1362,7 +1373,7 @@
         sumRemainingLabel: "المتبقي (80% يُسدّد لاحقاً):",
         instaReceiptNote: "يرجى إرسال صورة إيصال التحويل عبر واتساب لتأكيد الحجز.",
         lblNotes: "ملاحظات إضافية",
-        phNotes: "أي تفاصيل إضافية مثل رقم الرحلة أو الحقائب",
+        phNotes: "أي تفاصيل إضافية مثل رقم الرحلة أو الحقائب أو المبيت (+$10 لشرم الشيخ)",
         submitBtn: "إرسال طلب الحجز عبر واتساب",
         waFloat: "واتساب: 01008663408",
         footerText: "جميع الحقوق محفوظة © Amon Way Transfers | LUXOR TRANSPORT — واتساب: 01008663408"
@@ -1374,14 +1385,14 @@
         pageTitle: "Amon Way Transfers | LUXOR TRANSPORT - Private Transfers & Tours",
         brandBadge: "LUXOR TRANSPORT • PRIVATE TRANSFERS & TOURS",
         heroTitle: "Amon Way Transfers",
-        heroSubtitle: "Reliable private transfers and tours in Luxor and to Aswan, Hurghada, Cairo, Marsa Alam, and Sharm El Sheikh with clear per-vehicle pricing",
+        heroSubtitle: "Reliable private transfers and tours in Luxor and to Aswan, Hurghada, Cairo, Marsa Alam, and Sharm El Sheikh per private car",
         navPrices: "Price List",
         navBook: "Book Now",
         navCities: "Destinations",
         navTeam: "Team & Members",
         navReviews: "Reviews",
-        hl1Title: "Fixed Price Per Vehicle",
-        hl1Desc: "Transparent USD rates per vehicle, not per passenger",
+        hl1Title: "Per Private Car",
+        hl1Desc: "Priced per private car, not per person; special rates for travel companies",
         hl2Title: "Punctual & Comfortable",
         hl2Desc: "Direct airport or hotel pickup with smooth coordination",
         hl3Title: "Local & Intercity Routes",
@@ -1394,11 +1405,11 @@
         feat2: "East & West Bank tours plus Dendera, Abydos, and Edfu",
         feat3: "Private transfers to Aswan, Hurghada, Cairo, Marsa Alam & Sharm El Sheikh",
         aboutCtaBtn: "Start Your Booking",
-        pricesTitle: "Transportation & Private Tours – Price List",
+        pricesTitle: "LUXOR TRANSPORT – PRICE LIST",
         pricesDesc: "Select your route and click Book Now to fill your destination and calculate the 20% deposit automatically.",
-        pricesNote: "All prices are in USD and apply per vehicle, not per passenger — جميع الأسعار بالدولار الأمريكي وهي لكل سيارة بالكامل وليس لكل راكب.",
+        pricesNote: "All prices are per private car, not per person. Intercity transfers are one way unless otherwise specified. Special rates are available for travel companies and regular bookings.",
         instapayPolicyBanner: "<strong>20% Deposit via InstaPay:</strong> Transfer 20% of the trip total to <strong>01008663408</strong> (Name: <strong>Sherif abd elnasser</strong>) to confirm booking; the remaining <strong>80%</strong> is paid later.",
-        perCar: "Per Vehicle",
+        perCar: "Per Private Car",
         depositLinePrefix: "20% Deposit (InstaPay): ",
         remainingLinePrefix: "Remaining 80%: ",
         bookNow: "Book Now",
@@ -1427,11 +1438,11 @@
         phDestination: "Select from list or type your route",
         lblDate: "Date & Pickup Time",
         phDate: "e.g. Tomorrow at 8:00 AM",
-        lblPassengers: "Passengers (Price is per vehicle)",
+        lblPassengers: "Passengers (Price is per private car)",
         opt1: "1 - 2 Passengers",
         opt2: "3 - 4 Passengers",
         opt3: "5 - 7 Passengers (Family)",
-        lblCustomTotal: "Trip Total (USD - Optional manual override)",
+        lblCustomTotal: "Trip Total (USD - Optional override or +$10 Sharm overnight)",
         phCustomTotal: "Auto-filled when choosing a trip",
         summaryHeading: "InstaPay Deposit Breakdown (20%)",
         sumTotalLabel: "Total Trip Price:",
@@ -1439,7 +1450,7 @@
         sumRemainingLabel: "Remaining Balance (80% later):",
         instaReceiptNote: "Please send a screenshot of the transfer receipt via WhatsApp to confirm your booking.",
         lblNotes: "Additional Notes",
-        phNotes: "Flight number, luggage details, or special requests",
+        phNotes: "Flight number, luggage details, or overnight stay (+$10 for Sharm El Sheikh)",
         submitBtn: "Send Booking Request via WhatsApp",
         waFloat: "WhatsApp: +20 100 866 3408",
         footerText: "© Amon Way Transfers | LUXOR TRANSPORT — WhatsApp: +20 100 866 3408"
@@ -1841,7 +1852,7 @@
             `• من: ${pickup}\n` +
             `• الرحلة / الوجهة: ${destination}\n` +
             `• الموعد: ${tripDate}\n` +
-            `• عدد الركاب: ${passengersText} (السعر لكل سيارة)\n` +
+            `• عدد الركاب: ${passengersText} (السعر لكل سيارة خاصة)\n` +
             `• السعر الإجمالي: ${formatUsd(safeTotal)}\n` +
             `• مقدم الحجز (20% عبر InstaPay): ${formatUsd(deposit)}\n` +
             `• المتبقي (80%): ${formatUsd(remaining)}\n` +
@@ -1853,7 +1864,7 @@
             `• Pickup: ${pickup}\n` +
             `• Route / Destination: ${destination}\n` +
             `• Date & Time: ${tripDate}\n` +
-            `• Passengers: ${passengersText} (Per Vehicle)\n` +
+            `• Passengers: ${passengersText} (Per Private Car)\n` +
             `• Total Price: ${formatUsd(safeTotal)}\n` +
             `• 20% Deposit (InstaPay): ${formatUsd(deposit)}\n` +
             `• Remaining Balance (80%): ${formatUsd(remaining)}\n` +
